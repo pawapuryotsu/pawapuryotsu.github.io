@@ -39,7 +39,7 @@ th,td{border:3px solid #d5dbe3;padding:.16em .6em;text-align:center;line-height:
 thead th{background:#24324a;color:#fff;font-size:.82em}
 tbody th{background:#f3f6f9;text-align:left;white-space:nowrap}
 td.n{color:#bbb}
-table.wide{width:100%;table-layout:auto}table.wide td{white-space:nowrap}
+table.wide{width:100%;table-layout:auto}tr.sum>*{border-top:6px solid #1f2d45 !important}table.wide td{white-space:nowrap}
 .two{flex:1;display:flex;gap:60px;justify-content:center;align-items:flex-start;min-height:0}
 .two .shot img{max-height:500px}.two .shot{height:auto}
 .cover .panel{justify-content:flex-end;align-items:center;text-align:center;padding-bottom:80px}
@@ -79,7 +79,7 @@ S.append(("計算式", page('<div class="row" style="flex-direction:column;justi
 base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―","2055","4110"],["走塁","2055","2055","―","―","4110"],
         ["肩力","2055","1230","820","―","4105"],["守備","―","820","2055","1230","4105"],["メンタル","―","―","410","2055",'<span class="r">2465</span>']]
 baseT = [[["筋力","敏捷","技術","精神","合計"][j]] + [r[j+1] for r in base] for j in range(5)]
-S.append(("本なしで入る量", page('<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px"><div style="display:flex;flex-direction:column;gap:14px;align-items:center">' + tbl(["","打撃","筋力","走塁","肩力","守備","メンタル"], baseT, 46).replace("<table ", '<table class="wide" ') + '<div style="font-size:34px;font-weight:800">本の総数8冊・誰もいない練習・やる気普通の時</div></div>'
+S.append(("本なしで入る量", page('<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px"><div style="display:flex;flex-direction:column;gap:14px;align-items:center">' + tbl(["","打撃","筋力","走塁","肩力","守備","メンタル"], baseT, 46).replace("<table ", '<table class="wide" ').replace("<tr><th>合計", '<tr class="sum"><th>合計') + '<div style="font-size:34px;font-weight:800">本の総数8冊・誰もいない練習・やる気普通の時</div></div>'
     '<div class="pts" style="flex-direction:row;font-size:34px;gap:20px;flex:none"><div class="pt" style="flex:1">その練習でもらえる<br>経験点にだけ入る</div>'
     '<div class="pt" style="flex:1"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt" style="flex:1"><span class="b">指南書の+の分は<br>メンタルでも下がらない</span></div></div></div>', "本なしで入る量")))
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
