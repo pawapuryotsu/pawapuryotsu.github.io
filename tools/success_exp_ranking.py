@@ -26,7 +26,7 @@ LVS = [("PSR50", "PSR", 50), ("SR45", "SR", 45), ("SR35", "SR", 35)]
 # PSR覚醒で基礎・コツが付くキャラだけ、「全部」に PSR46・PSR40 も入れる（2026-11-29 管理人）
 AWAKE_LVS = [("PSR46", "PSR", 46), ("PSR40", "PSR", 40)]
 LV_ORDER = ["PSR50", "PSR46", "PSR40", "SR45", "SR35"]
-TOP = 30
+TOP = 50
 # 練習に来た時のコツイベントボーナスの分（ギミック詳細検証で測った値。260%は曙緋緒の例）
 KOTSU = [(120, 0.0), (140, 1.8), (150, 3.0), (160, 4.3), (175, 7.1), (200, 9.8), (250, 17.0), (260, 17.9)]
 
@@ -80,7 +80,7 @@ def table(rows, kind, show_lv=False):
             rank, prev = i, score
         lvcell = ('<td><div class="xr-lvs">' + "".join(f'<span class="xr-lv xr-lv-{x}">{x}</span>' for x in lab) + '</div></td>') if show_lv else ""
         body += (f'<tr><td class="xr-rk">{rank}</td><th>{name_cell(c)}</th>{lvcell}<td>{ki}</td><td>{ko}%</td>'
-                 f'<td class="xr-sc">{"+" if score >= 0 else ""}{score:.1f}%</td></tr>')
+                 f'<td class="xr-sc{" xr-neg" if score < 0 else ""}">{"+" if score >= 0 else "−"}{abs(score):.1f}%</td></tr>')
     return ('<div class="cp-tbl-wrap"><table class="cp-tbl xr-tbl"><thead><tr><th>順位</th><th>キャラ</th>' + ("<th>Lv</th>" if show_lv else "") + '<th>基礎</th><th>コツ</th>'
             f'<th>{kind}</th></tr></thead><tbody>{body}</tbody></table></div>')
 
@@ -150,7 +150,7 @@ noindex: yes
 <!-- 中身は tools/success_exp_ranking.py が作る（手で書き換えない）。 -->
 <style>.xr-tabs{{display:flex;gap:6px;margin:8px 0}}.xr-tab{{flex:1;padding:8px 0;border:2px solid #1f6f3a;background:#fff;color:#1f6f3a;font-weight:700;border-radius:6px;font-size:15px}}.xr-tab.on{{background:#1f6f3a;color:#fff}}
 .xr-tbl td,.xr-tbl th{{text-align:center;vertical-align:middle;padding-left:3px;padding-right:3px}}.xr-tbl tbody th{{text-align:left}}.xr-nm{{display:flex;align-items:center;gap:6px}}.xr-nm img,.xr-noicon{{width:36px;height:36px;flex:none;border-radius:6px}}.xr-noicon{{display:inline-block;background:#e5e7eb}}
-.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
+.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-sc.xr-neg{{color:#d22}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
 <section class="phead"><p class="eyebrow">サクセス 古書館高校</p><h1><span class="mk"><i>練習経験点を増やすイベキャラ</i></span></h1><p>古書館高校で、メインデッキに入れると<span class="cp-nw">練習経験点を大きく増やす</span><span class="cp-nw">イベキャラのランキングです。</span></p></section>
 <div class="prose">
   <p>古書館高校では、メインデッキのイベキャラの<b>基礎ボーナス</b>と<b>コツイベントボーナス</b>で、練習のギミック分（指南書などの効果で増える経験点）が増えます。増え方は2つあるので、2部門に分けています。</p>
