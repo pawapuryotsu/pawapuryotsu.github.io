@@ -18,7 +18,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;white-space:nowrap}
 .panel{position:absolute;left:100px;top:118px;width:1720px;height:942px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:36px 60px;overflow:hidden;display:flex;flex-direction:column}
 .panel h2{font-weight:900;font-size:60px;line-height:1.2;padding-left:26px;border-left:14px solid #2e7d32;margin-bottom:26px;white-space:nowrap}
-.b{color:#1a5fd0}.o{color:#e8730c}.r{color:#d6303a}.g{color:#2e7d32}
+.b{color:#1a5fd0}.o{color:#e8730c}.r{color:#d6303a}.g{color:#2e7d32}.y{color:#a87900}
 .row{flex:1;display:flex;gap:50px;align-items:center;min-height:0}
 .shot{height:100%;max-height:760px;display:flex;flex-direction:column;align-items:center}
 .shot img{height:100%;max-height:700px;width:auto;border:3px solid #d5dbe3;border-radius:6px;display:block}
@@ -64,7 +64,7 @@ def tbl(head, rows, fs=50):
 S = []
 S.append(("表紙", page('<h1><small>パワプロアプリ 古書館高校</small>練習経験点のしくみ</h1><p>ギミック詳細検証（340枚以上の練習画面から）</p>', cls="cover")))
 S.append(("練習画面の見方", page('<div class="row">' + shot("screen", "肩力練習・メインデッキ無し") +
-    '<div class="pts"><div class="pt"><span class="b">1つ目（青）</span>＝素点<small>指南書と関係なくもらえる経験点</small></div>'
+    '<div class="pts"><div class="pt"><span class="y">1つ目（黄）</span>＝素点<small>指南書と関係なくもらえる経験点</small></div>'
     '<div class="pt"><span class="o">2つ目（橙）</span>＝ギミック分<small>指南書などの効果で増える経験点</small></div>'
     '<div class="pt">本が無くても入る<small>元からもらえる経験点だけ<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
 S.append(("計算式", page('<div class="row" style="flex-direction:column;justify-content:center;gap:50px">'
@@ -101,7 +101,7 @@ S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075
 bai = [["やる気 絶不調","約0.98倍"],["やる気 不調","約0.99倍"],["やる気 普通","1倍"],["やる気 好調","約1.01倍"],["やる気 絶好調","約1.02倍"],
        ["練習効果アップ（年中無キュン）",'<span class="b">約1.30倍</span>'],["練習Lv1","1倍"],["練習Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
 S.append(("倍率", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["条件","ギミック分の倍率"], bai, 46) +
-    '<div style="font-size:40px;font-weight:800">やる気は素点（青）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習効果アップ・練習Lv")))
+    '<div style="font-size:40px;font-weight:800">やる気は素点（黄）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習効果アップ・練習Lv")))
 S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
     '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
     '<div class="pt">本なしで入る量は約0.1倍<small>8冊なら約200 → 改の敏捷 +202</small></div>'
