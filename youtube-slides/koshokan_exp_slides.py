@@ -78,9 +78,10 @@ S.append(("計算式", page('<div class="row" style="flex-direction:column;justi
     '</div>', "計算式（結論）")))
 base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―","2055","4110"],["走塁","2055","2055","―","―","4110"],
         ["肩力","2055","1230","820","―","4105"],["守備","―","820","2055","1230","4105"],["メンタル","―","―","410","2055",'<span class="r">2465</span>']]
-S.append(("本なしで入る量", page('<div class="row"><div style="display:flex;flex-direction:column;gap:16px;align-items:center">' + tbl(["練習","筋力","敏捷","技術","精神","合計"], base, 40) + '<div style="font-size:36px;font-weight:800">本の総数8冊・誰もいない練習・やる気普通の時</div></div>' +
-    '<div class="pts" style="font-size:36px;gap:20px;flex:0 0 400px"><div class="pt">元からもらえる<br>経験点だけ<small>もらえない<br>経験点は0</small></div>'
-    '<div class="pt"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt"><span class="b">指南書の経験点は<br>メンタルでも<br>下がらない</span></div></div></div>', "本なしで入る量")))
+baseT = [[["筋力","敏捷","技術","精神","合計"][j]] + [r[j+1] for r in base] for j in range(5)]
+S.append(("本なしで入る量", page('<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px"><div style="display:flex;flex-direction:column;gap:14px;align-items:center">' + tbl(["","打撃","筋力","走塁","肩力","守備","メンタル"], baseT, 46).replace("<table ", '<table class="wide" ') + '<div style="font-size:34px;font-weight:800">本の総数8冊・誰もいない練習・やる気普通の時</div></div>'
+    '<div class="pts" style="flex-direction:row;font-size:34px;gap:20px;flex:none"><div class="pt" style="flex:1">元からもらえる経験点だけ<small>もらえない経験点は0</small></div>'
+    '<div class="pt" style="flex:1"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt" style="flex:1"><span class="b">指南書の経験点は<br>メンタルでも下がらない</span></div></div></div>', "本なしで入る量")))
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
