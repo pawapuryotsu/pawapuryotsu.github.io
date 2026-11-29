@@ -74,7 +74,7 @@ S.append(("練習画面の見方", page('<div class="row">' + shot("screen", "�
     '<div class="pt"><span class="o">2つ目（橙）</span>＝ギミック分<small>指南書などの効果で増える経験点</small></div>'
     '<div class="pt"><span class="o">ギミック分</span>は本が無くても入る<small>練習で元からもらえる経験点なら<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
 S.append(("計算式", page('<div class="row" style="flex-direction:column;justify-content:center;gap:50px">'
-    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × +1あたりの量）<br>× 人数 × やる気 × 年中無キュン × 練習Lv<br>× <span class="o">デッキの倍率</span></div>'
+    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の+の合計</span> × +1あたりの量）<br>× 人数 × やる気 × 年中無キュン × 練習Lv<br>× <span class="o">デッキの倍率</span></div>'
     '</div>', "計算式（結論）")))
 base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―","2055","4110"],["走塁","2055","2055","―","―","4110"],
         ["肩力","2055","1230","820","―","4105"],["守備","―","820","2055","1230","4105"],["メンタル","―","―","410","2055",'<span class="r">2465</span>']]
@@ -96,10 +96,9 @@ S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打
     shot("match_non", "打撃で敏捷+6（<span class=\"r\">不一致</span>）<br>敏捷 +5447<br><small style=\"font-size:32px\">本なしの分 0 ＋ <span class=\"r\">本の分 5447</span></small>").replace(IMG + "match_non", DECO + "match_non").replace("<img ", "<img style=\"max-height:420px\" ") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の経験点が半分")))
 S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
-    '<div class="pt">アイコンの下の数字＝点数</div>'
     '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で+18</small></div>'
     '<div class="pt">「+3 全種類」＝全部の経験点に+3<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
-    '</div>', "指南書の点数")))
+    '</div>', "指南書の+の数え方")))
 S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
 bai = [["絶不調","約0.98倍"],["不調","約0.99倍"],["普通","1倍"],["好調","約1.01倍"],["絶好調","約1.02倍"]]
