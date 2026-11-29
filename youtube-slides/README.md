@@ -93,3 +93,7 @@ ranking.json に無いTier表（過去の月のランキングの画像など）
 ページ（src/pages/pawaque-saikyuki-niji.html）の文章・表・色をそのまま使って、1見出し（または表）ごとに1枚にする（22枚）。
 `python3 youtube-slides/niji_slides.py /mnt/project-files/youtube-slides` → `niji/niji_01.png …` と order.txt。
 ページを直したら流し直せばスライドも同じになる。どのブロックを何枚目にするかは SLIDES の表で決める。
+
+## 古書館高校 練習経験点のしくみ（ギミック詳細検証ページの要点）
+`python3 youtube-slides/koshokan_exp_slides.py /mnt/project-files/youtube-slides` → koshokan_exp/kexp_01.png〜kexp_13.png と order.txt。
+画像は src/img/success/koshokan_exp/ を使う。数値はページ（success-koshokan-gimmick-detail.html）と同じにしてあるので、ページを直したらこのスクリプトの数値も合わせる。

@@ -1,0 +1,125 @@
+"""古書館高校「ギミック詳細検証」ページ（src/pages/success-koshokan-gimmick-detail.html）の内容を
+YouTube 動画用スライド（1920×1080 PNG）にする。画像主体・文章は短く。数値はページと同じ。
+使い方：python3 youtube-slides/koshokan_exp_slides.py [出力先フォルダ] → <出力先>/koshokan_exp/kexp_01.png … と order.txt
+"""
+import json, subprocess, shutil, sys, tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SITE = HERE.parent
+DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out"
+IMG = (SITE / "src/img/success/koshokan_exp").as_uri() + "/"
+TITLE = "古書館高校 練習経験点のしくみ"
+
+FONT = '<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800;900&display=swap" rel="stylesheet">'
+CSS = """
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'M PLUS 1p',sans-serif;color:#14233a}
+.title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;white-space:nowrap}
+.panel{position:absolute;left:100px;top:118px;width:1720px;height:942px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:36px 60px;overflow:hidden;display:flex;flex-direction:column}
+.panel h2{font-weight:900;font-size:60px;line-height:1.2;padding-left:26px;border-left:14px solid #2e7d32;margin-bottom:26px;white-space:nowrap}
+.b{color:#1a5fd0}.o{color:#e8730c}.r{color:#d6303a}.g{color:#2e7d32}
+.row{flex:1;display:flex;gap:50px;align-items:center;min-height:0}
+.shot{height:100%;max-height:760px;display:flex;flex-direction:column;align-items:center}
+.shot img{height:100%;max-height:700px;width:auto;border:3px solid #d5dbe3;border-radius:6px;display:block}
+.shot .cap{font-size:42px;font-weight:900;margin-top:14px;text-align:center;line-height:1.3;white-space:nowrap}
+.pts{flex:1;display:flex;flex-direction:column;gap:30px;font-size:46px;font-weight:900;line-height:1.35}
+.pt{padding:22px 30px;border-radius:12px;background:#f3f6f9;border-left:12px solid #2e7d32}
+.pt small{display:block;font-size:36px;font-weight:800;color:#33415c;margin-top:6px}
+.big{border:6px solid #1a5fd0;border-radius:14px;padding:22px 36px;text-align:center;font-size:56px;font-weight:900;line-height:1.4}
+.big small{display:block;font-size:38px;color:#33415c}
+table{border-collapse:collapse;font-weight:800}
+th,td{border:3px solid #d5dbe3;padding:.16em .6em;text-align:center;line-height:1.25}
+thead th{background:#24324a;color:#fff;font-size:.82em}
+tbody th{background:#f3f6f9;text-align:left;white-space:nowrap}
+td.n{color:#bbb}
+.two{flex:1;display:flex;gap:60px;justify-content:center;align-items:flex-start;min-height:0}
+.two .shot img{max-height:500px}.two .shot{height:auto}
+.cover .panel{justify-content:center;align-items:center;text-align:center}
+.cover h1{font-size:118px;font-weight:900;line-height:1.3}.cover h1 small{display:block;font-size:64px;color:#2e7d32}
+.cover p{font-size:52px;font-weight:800;margin-top:50px;line-height:1.6}
+.cover .title{display:none}
+.list{font-size:54px;font-weight:900;line-height:1.4;list-style:none}
+.list li{padding:.35em 0 .35em 1.2em;border-top:3px solid #e3e6ea;position:relative}.list li:first-child{border-top:none}
+.list li::before{content:"×";position:absolute;left:0;color:#d6303a}
+.list li small{display:block;font-size:.66em;color:#33415c;font-weight:800}
+"""
+FIT_JS = """<script>window.fit=()=>{const h=document.querySelector('.panel h2');if(!h)return;let s=60;while(h.scrollWidth>h.clientWidth&&s>36){s-=2;h.style.fontSize=s+'px'}};</script>"""
+
+def page(inner, head=None, cls=""):
+    h = f"<h2>{head}</h2>" if head else ""
+    return (f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}</style>{FIT_JS}</head>'
+            f'<body class="{cls}"><div class="title">{TITLE}</div><div class="panel">{h}{inner}</div></body></html>')
+
+def shot(name, cap=""):
+    c = f'<div class="cap">{cap}</div>' if cap else ""
+    return f'<div class="shot"><img src="{IMG}{name}.jpg">{c}</div>'
+
+def tbl(head, rows, fs=50):
+    th = "".join(f"<th>{x}</th>" for x in head)
+    tr = "".join("<tr><th>" + r[0] + "</th>" + "".join(f'<td class="n">―</td>' if v == "―" else f"<td>{v}</td>" for v in r[1:]) + "</tr>" for r in rows)
+    return f'<table style="font-size:{fs}px"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
+
+S = []
+S.append(("表紙", page('<h1><small>パワプロアプリ 古書館高校</small>練習経験点のしくみ</h1><p>ギミック詳細検証（メインデッキ無し）</p>', cls="cover")))
+S.append(("練習画面の見方", page('<div class="row">' + shot("screen", "肩力練習・メインデッキ無し") +
+    '<div class="pts"><div class="pt"><span class="b">1つ目（青）</span>＝素点<small>指南書と関係なくもらえる経験点</small></div>'
+    '<div class="pt"><span class="o">2つ目（橙）</span>＝ギミック分<small>指南書などの効果で増える経験点</small></div>'
+    '<div class="pt">本が無くても入る<small>元からもらえる経験点だけ<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
+S.append(("計算式", page('<div class="row" style="flex-direction:column;justify-content:center;gap:50px">'
+    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × 1点あたりの量）<br>× 人数 × やる気 × 練習効果アップ × 練習Lv</div>'
+    '<div style="font-size:44px;font-weight:800;text-align:center">メインデッキ無しの130枚以上の画面で、差は数点</div></div>', "計算式（結論）")))
+base = [["打撃","820","―","2055","1230"],["筋力","2055","―","―","2055"],["走塁","2055","2055","―","―"],
+        ["肩力","2055","1230","820","―"],["守備","―","820","2055","1230"],["メンタル","―","―","410","2055"]]
+S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋力","敏捷","技術","精神"], base, 54) +
+    '<div class="pts" style="font-size:40px"><div class="pt">元からもらえる<br>経験点だけ<small>もらえない経験点は0</small></div>'
+    '<div class="pt">2055を1とすると<br>1230≒0.6・820≒0.4<br>410≒0.2<small>8冊・1人・やる気普通</small></div></div></div>', "本なしで入る量")))
+S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
+    '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
+    '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
+sousu = [["8冊","2055"],["9冊","2070"],["10冊","2086"],["11冊","約2102"],["19冊","約2234"],["20冊","約2250"],
+         ["21冊","約2267"],["22冊","約2284"],["26冊","約2348"],["27冊","約2363"],["28冊","約2379"]]
+S.append(("本の総数", page('<div class="row">' +
+    '<div style="display:flex;gap:30px">' + tbl(["本の総数","2055の段"], sousu[:6], 46) + tbl(["本の総数","2055の段"], sousu[6:], 46) + '</div>'
+    '<div class="pts" style="font-size:48px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える</div>'
+    '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div><div class="pt">40冊まで上限なし</div></div></div>', "本の総数（書庫＋ポスト）")))
+S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・練習効果アップ中") +
+    '<div class="pts" style="font-size:44px"><div class="pt">「1冊ごとの約16」を<br>何倍にもする<small>熱狂フィーバー・呪物の歴史</small></div>'
+    '<div class="pt">1点あたり 26冊 約423<br>27冊 約439・28冊 約456<small>本が多いほど強い</small></div>'
+    '<div class="pt">本の無い筋力にも <span class="b">+5497</span></div></div></div>', "本の総数経験点アップ")))
+S.append(("一致・不一致", page('<div class="two">' + shot("match", "走塁で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12995") +
+    shot("ppl1", "筋力で敏捷+7（不一致）<br>敏捷 +6294") + '</div>'
+    '<div class="big" style="margin-top:10px;font-size:48px">1点あたり <span class="b">一致 約1781</span> ／ 不一致 約890（ちょうど2倍）</div>', "指南書：一致する本は2倍")))
+S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
+    '<div class="pt">アイコンの下の数字＝点数<small>本のレベルはこの数字を通してだけ効く</small></div>'
+    '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で18点</small></div>'
+    '<div class="pt">「+3 全種類」＝全部の経験点に3点<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
+    '<div class="pt">叩き上げの強化は強化後の点数で入る</div></div>', "指南書の点数")))
+S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
+    '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
+bai = [["やる気 普通","1倍"],["やる気 好調","約1.01倍"],["やる気 絶好調","約1.02倍"],
+       ["練習効果アップ（年中無キュン）",'<span class="b">約1.30倍</span>'],["練習Lv1","1倍"],["練習Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
+S.append(("倍率", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["条件","ギミック分の倍率"], bai, 54) +
+    '<div style="font-size:40px;font-weight:800">やる気は素点（青）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習効果アップ・練習Lv")))
+S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
+    '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
+    '<div class="pt">本なしで入る量は約0.1倍<small>8冊なら約200 → 改の敏捷 +202</small></div>'
+    '<div class="pt">本は<span class="b">「一致」扱い</span><br>（1点 約1781）<small>本の効果を受けられるのがメリット</small></div></div></div>', "練習改革")))
+S.append(("影響しない効果", page('<ul class="list"><li>知恵アップ <small>失敗の軌跡</small></li>'
+    '<li>コツ獲得・得意練習率アップ <small>模写と観察力・団結！応援団</small></li>'
+    '<li>本の補充・返却・除外 <small>新陳代謝の原理・UFO式求心力・国外脱出録・捨てる覚悟など</small></li>'
+    '<li>ケガ率ダウン・能力アップ <small>魔物ｏｆ甲子園</small></li></ul>', "練習経験点に影響しない効果")))
+
+WORK = Path(tempfile.mkdtemp())
+OUT = DEST / "koshokan_exp"
+OUT.mkdir(parents=True, exist_ok=True)
+for f in OUT.glob("*.png"): f.unlink()
+jobs, order = [], []
+for n, (head, html) in enumerate(S, 1):
+    fn = WORK / f"{n}.html"; fn.write_text(html, encoding="utf-8")
+    jobs.append([str(fn), str(OUT / f"kexp_{n:02d}.png")]); order.append(f"kexp_{n:02d}.png  {head}")
+(WORK / "jobs.json").write_text(json.dumps(jobs))
+subprocess.run(["node", str(HERE / "shot.js"), str(WORK / "jobs.json")], check=True)
+(OUT / "order.txt").write_text("\n".join(order) + "\n", encoding="utf-8")
+shutil.rmtree(WORK)
+print("\n".join(order)); print("できあがり:", OUT)
