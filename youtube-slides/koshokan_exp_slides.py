@@ -95,9 +95,9 @@ S.append(("本の総数経験点アップ", page('<div class="row">' + shot("sou
 S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打撃で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12208<br><small style=\"font-size:32px\">本なしの分 約880 ＋ <span class=\"b\">本の分 約11330</span></small>").replace(IMG + "match_ok", DECO + "match_ok").replace("<img ", "<img style=\"max-height:420px\" ") +
     shot("match_non", "打撃で敏捷+6（<span class=\"r\">不一致</span>）<br>敏捷 +5447<br><small style=\"font-size:32px\">本なしの分 0 ＋ <span class=\"r\">本の分 5447</span></small>").replace(IMG + "match_non", DECO + "match_non").replace("<img ", "<img style=\"max-height:420px\" ") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の経験点が半分")))
-S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
-    '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で+18</small></div>'
-    '<div class="pt">「+3 全種類」＝全部の経験点に+3<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
+S.append(("指南書の補足", page('<div class="two">' +
+    shot("add_same", "同じ経験点の本は足す<br>精神+1と精神+6で<span class=\"b\">+7</span>").replace(IMG + "add_same", DECO + "add_same").replace("<img ", "<img style=\"max-height:600px\" ") +
+    shot("all_types", "「ALL+3」＝全部の経験点に<span class=\"b\">+3</span><br>本の無い敏捷・技術にも +2830").replace(IMG + "all_types", DECO + "all_types").replace("<img ", "<img style=\"max-height:600px\" ") +
     '</div>', "指南書の+の数え方")))
 S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
