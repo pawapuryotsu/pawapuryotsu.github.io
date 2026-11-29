@@ -65,7 +65,7 @@
       "名前": "ギミック詳細検証",
       "説明": "",
       "画像": "img/success/koshokan_exp/thumb.jpg",
-      "準備OK": true,
+      "準備OK": false,
       "表示名": "ギミック<span class=\"cp-nw\">詳細検証</span>"
     },
     {
