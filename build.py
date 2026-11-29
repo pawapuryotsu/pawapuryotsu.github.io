@@ -512,4 +512,16 @@ if ADSENSE_CLIENT:
 if CUSTOM_DOMAIN:
     (out / "CNAME").write_text(CUSTOM_DOMAIN + "\n", encoding="utf-8")
 (out / ".nojekyll").write_text("", encoding="utf-8")
+# 作りかけチェック（2026-11-29 管理人「これから作るページのルールも厳格化しろ」）：
+# 検索に出していて広告コードの入ったページに、作りかけの文字が残っていたら警告を出す
+_WIP_WORDS = ("原稿待ち", "管理人の原稿", "準備中です", "画像準備中", "（準備中）")
+for _f in sorted(out.rglob("*.html")):
+    _h = _f.read_text(encoding="utf-8")
+    if "pagead2" not in _h or 'content="noindex"' in _h:
+        continue
+    _m = re.search(r"<main.*?</main>", _h, re.S)
+    _t = re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>|<style.*?</style>", "", _m.group(0) if _m else _h, flags=re.S))
+    _hit = [w for w in _WIP_WORDS if w in _t]
+    if _hit:
+        print(f"【作りかけチェック】{_f.relative_to(out).as_posix()} に {'・'.join(_hit)} があります（広告コード入り・検索に出すページ）。公開前に管理人に確認")
 print(f"docs/ を作りました（{len(urls)}ページ）")
