@@ -56,18 +56,11 @@
 
 <main><div class="wrap" id="page">
 <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../../">トップ</a></li><li aria-current="page">古書館高校</li></ol></nav>
-<!-- 下書き（2026-11-20）：新シナリオ（11/26配信見込み）の土台。シナリオ名が分かってから公開（管理人）。
-     公開する時：①src/success_data/new_scenario.json に名前・読み・配信日時を入れる ②このファイルと子ページの名前・path を正式名に（URLは _ ）
-     ③title・description・h1 を正式名に ④noindex: yes を消し、recent_title・recent_scenario: yes を足す ⑤python3 tools/success_scenario_top.py → build。
-     文章は管理人の原稿どおり（推測で書かない）。 -->
 <section class="phead"><p class="eyebrow">サクセス</p><h1><span class="mk"><i>古書館高校の攻略</i></span></h1><p>サクセスの新シナリオ「古書館高校」の攻略を<span class="cp-nw">まとめるページです。</span></p></section>
 <div class="prose">
-  <!-- 2026-11-26 管理人：ページ上部に動画を埋め込む -->
   <p class="sc-yt-note"><span class="tx-g tx-bold">※11/26 超基本解説動画アップしました</span></p>
-  <!-- スマホ：タップで YouTube アプリが開く普通のリンク。PC：クリックでその場で再生（デッキページと同じ仕組み） -->
   <a class="yt sc-yt" href="https://www.youtube.com/watch?v=zhCclEL0-5s" data-id="zhCclEL0-5s" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/zhCclEL0-5s/hqdefault.jpg" alt="古書館高校の超基本解説動画のサムネイル"><span class="play">▶</span></a>
   <script>(function(){var a=document.querySelector('a.sc-yt[data-id]');if(!a||matchMedia('(hover: none) and (pointer: coarse)').matches)return;a.target='_blank';a.rel='noopener';a.addEventListener('click',function(e){e.preventDefault();var d=document.createElement('div');d.className='ytframe sc-yt';d.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+a.getAttribute('data-id')+'?autoplay=1" title="古書館高校の超基本解説動画" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';a.replaceWith(d)})})();</script>
-  <!-- SCTOP:START -->
   <section class="sk-nav" aria-label="古書館高校の関連ページ">
   <p class="sk-nav-h">古書館高校の攻略ページ</p>
   <div class="sk-grid sk-sp3">
@@ -80,9 +73,7 @@
   </div>
   <script>(function(){var n=Date.now();document.querySelectorAll('.sk-upd[data-end]').forEach(function(e){if(n>=Date.parse(e.getAttribute('data-end')))e.parentNode.removeChild(e)})})();</script>
   </section>
-  <!-- SCTOP:END -->
 
-  <!-- 所属キャラの欄（2026-11-26 管理人「このページに表示させたかった」）。アイコンは img/chars/0043〜0045 -->
   <section class="sk-nav" aria-label="古書館高校の所属キャラ">
   <p class="sk-nav-h">古書館高校の所属キャラ</p>
   <div class="sk-grid sk-sp3 sk-k3">
@@ -103,7 +94,6 @@
   </nav>
 
   <h2 id="about">シナリオの概要</h2>
-  <!-- SCABOUT:START -->
   <table class="sa-t">
   <tbody>
     <tr><th>実装日</th><td>2026/11/26</td></tr>
@@ -114,16 +104,12 @@
     <tr><th>シナリオ<span class="cp-nw">所属キャラ</span></th><td><span class="sa-list"><span class="sa-i">本谷静人</span><span class="sa-i">柳瀬カリカ</span><span class="sa-i">立野創史</span></span></td></tr>
   </tbody>
   </table>
-  <!-- SCABOUT:END -->
 
   <h2 id="merit">シナリオ所属キャラを<span class="cp-nw">デッキに入れた時の恩恵</span></h2>
-  <!-- SCMERIT:START -->
   <h3 class="sm-h">メインデッキに入れた時</h3>
   <ul class="sm-l"><li>サクセス開始時、そのキャラが持ち込む本の指南書レベルが最初から上がっています。<img class="pq-img sk-howto" src="../../img/success/koshokan_book_lv.jpg" alt="Lv.6の指南書『筋トレ大全』（+11 筋力経験点アップ）" loading="lazy"></li><li><span class="tx-b tx-bold">シナリオの金特のコツを取得したときに、筋力/敏捷(変化球)/技術/精神経験点がそれぞれ+10000されます。6回発生するので、合計24万点プラスになります。</span><img class="pq-img sk-howto" src="../../img/success/koshokan_super_kotsu.jpg" alt="筋力・敏捷・技術・精神ポイントが10000ずつ上がり、看破のコツを少しつかんだ画面" loading="lazy"></li><li>矢部くんとの特別なイベントが起きます。<br><span class="sm-note">※イベキャラのイベントと同時に発生する事があります</span><img class="pq-img sk-howto" src="../../img/success/koshokan_yabe_event.jpg" alt="矢部くんが急に立ち止まり「もう一度問いかける」「先に行く」の選択肢が出る画面" loading="lazy"><section class="cp-sec sc-rnd sm-ev"><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">もう一度問いかける</th><td><div><span class="tx-b tx-bold">ムフフな本がポストに加わる</span></div></td></tr><tr><th class="">先に行く</th><td><div><span class="tx-b tx-bold">筋力+20000</span></div><div><span class="tx-b tx-bold">敏捷+20000</span></div><div><span class="tx-b tx-bold">技術+20000</span></div><div><span class="tx-b tx-bold">精神+20000</span></div></td></tr></tbody></table></div></section></li></ul>
-  <!-- SCMERIT:END -->
 
   <h2 id="event">固定イベント</h2>
-  <!-- SCEVENT:START -->
   <details class="se-d"><summary>セクション1<span class="se-r">（8月1週〜10月4週）</span></summary>
   <table class="se-t">
   <thead><tr><th class="se-w"></th><th class="se-mae">前</th><th class="se-ato">後</th></tr></thead>
@@ -203,19 +189,14 @@
   </tbody>
   </table>
   </details>
-  <!-- SCEVENT:END -->
 
   <h2 id="random">ランダムイベント</h2>
-  <!-- SCRANDOM:START -->
   <h3 class="se-h se-h-mae">前イベント</h3>
   <section class="cp-sec sc-rnd sc-rnd-mae"><h3 class="cp-ev">誰かの様子を見に行こうかな・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">都書さん</th><td><div>敏捷(変化球)+10</div><div>技術+10</div></td></tr><tr><th class="">立野と柳瀬さん</th><td><div>精神+20</div></td></tr><tr><th class="">本谷</th><td><div>筋力+10</div><div>精神+10</div></td></tr></tbody></table></div><h3 class="cp-ev">いつも来てるってことだよな・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">オレも負けてられないぞ</th><td><div>敏捷(変化球)+20</div></td></tr><tr><th class="">声をかけてみるか</th><td><div>精神+20</div></td></tr><tr><th class="">都書さんに話してみよう</th><td><div>筋力+20</div></td></tr></tbody></table></div></section>
   <h3 class="se-h se-h-ato">後イベント</h3>
   <section class="cp-sec sc-rnd sc-rnd-ato"><h3 class="cp-ev">アイデアがあるとすれば・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">しおりを配る</th><td><div>精神+20</div></td></tr><tr><th class="">声かけ運動をする</th><td><div>技術+20</div></td></tr></tbody></table></div><h3 class="cp-ev">ちょっと待っていてくれる？</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">はい、待ってます</th><td><div>精神+20</div></td></tr><tr><th class="">手伝いましょうか？</th><td><div>筋力+10</div><div>敏捷(変化球)+10</div></td></tr></tbody></table></div><h3 class="cp-ev">あそこにいる人・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">本谷じゃないか？</th><td><div>精神+20</div></td></tr><tr><th class="">柳瀬さんじゃないか？</th><td><div>敏捷(変化球)+20</div></td></tr></tbody></table></div><h3 class="cp-ev">話を聞いてみようかな</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">本谷に聞く</th><td><div>精神+20</div></td></tr><tr><th class="">立野に聞く</th><td><div>調査中</div></td></tr><tr><th class="">柳瀬さんに聞く</th><td><div>敏捷(変化球)+10</div></td></tr></tbody></table></div></section>
-  <!-- SCRANDOM:END -->
 
-  <!-- SCGOLD:START -->
 
-  <!-- SCGOLD:END -->
 </div>
 
 </div></main>

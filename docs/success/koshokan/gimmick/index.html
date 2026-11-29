@@ -78,35 +78,28 @@
   <figure class="kc-fig">
   <svg viewBox="0 0 340 425" role="img" aria-label="カードゲームに例えた図：書庫（自分の山札）から課題図書を2枚、場にある別の山札から自由図書を1枚引き、練習するとポスト（墓地）へ送られる。書庫がなくなったらポストのカードが全て書庫へ戻る。" font-family="'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif">
     <defs><marker id="kc-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5b6676"/></marker></defs>
-    <!-- 書庫 -->
     <image href="../../../img/success/koshokan_ic_shoko.jpg" x="70" y="12" width="52" height="65"/>
     <text x="96" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#14233a">書庫</text>
     <text x="96" y="111" text-anchor="middle" font-size="10" fill="#5b6676">（自分の山札）</text>
-    <!-- 場の山札 -->
     <g stroke="#fff" stroke-width="1.5"><rect x="242" y="14" width="64" height="84" rx="6" fill="#c98157"/><rect x="238" y="18" width="64" height="84" rx="6" fill="#b86b3f"/><rect x="234" y="22" width="64" height="84" rx="6" fill="#a8572c"/></g>
     <text x="266" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">場の山札</text>
     <text x="266" y="72" text-anchor="middle" font-size="9.5" fill="#fff">練習場所で</text>
     <text x="266" y="85" text-anchor="middle" font-size="9.5" fill="#fff">異なる</text>
-    <!-- 引く矢印 -->
     <g stroke="#5b6676" stroke-width="2" fill="none" marker-end="url(#kc-ar)"><path d="M96,120L96,168"/><path d="M266,114L266,168"/></g>
     <text x="104" y="148" font-size="12" font-weight="700" fill="#14233a">2枚引く</text>
     <text x="274" y="148" font-size="12" font-weight="700" fill="#14233a">1枚引く</text>
-    <!-- 引いたカード（ゲーム画面） -->
     <image href="../../../img/success/koshokan_card_kadai1.jpg" x="28" y="176" width="66" height="77"/>
     <image href="../../../img/success/koshokan_card_kadai2.jpg" x="98" y="176" width="66" height="77"/>
     <image href="../../../img/success/koshokan_card_jiyu.jpg" x="233" y="176" width="66" height="78"/>
     <text x="96" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#1d5e43">課題図書</text>
     <text x="266" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="#a8572c">自由図書</text>
-    <!-- 練習 -->
     <path d="M28,280L28,290L299,290L299,280" stroke="#5b6676" stroke-width="2" fill="none"/>
     <path d="M170,290L170,336" stroke="#5b6676" stroke-width="2" fill="none" marker-end="url(#kc-ar)"/>
     <text x="178" y="310" font-size="12" font-weight="700" fill="#14233a">練習を行うと</text>
     <text x="178" y="326" font-size="12" font-weight="700" fill="#14233a">3枚ともポストへ</text>
-    <!-- ポスト -->
     <image href="../../../img/success/koshokan_ic_post.jpg" x="144" y="342" width="53" height="64"/>
     <text x="206" y="372" font-size="14" font-weight="700" fill="#14233a">ポスト</text>
     <text x="206" y="388" font-size="10" fill="#5b6676">（墓地）</text>
-    <!-- 戻る -->
     <path d="M138,378L12,378L12,44L62,44" stroke="#1d5e43" stroke-width="2.5" fill="none" stroke-dasharray="6 4" marker-end="url(#kc-ar)"/>
     <text x="20" y="346" font-size="11" font-weight="700" fill="#1d5e43">書庫がなくなったら</text>
     <text x="20" y="362" font-size="11" font-weight="700" fill="#1d5e43">全て書庫へ戻る</text>
@@ -118,7 +111,6 @@
   <p>自由図書として出てくる本は、ゲーム内では「出現本」で確認できます。</p>
   <img class="pq-img sk-howto" src="../../../img/success/koshokan_shutsugenbon.jpg" width="630" height="780" alt="ゲーム内の「出現本」の画面。現在の知恵レベルで出現する指南書を確認できる" loading="lazy">
   <ul class="sm-l"><li>課題図書は書庫の本から選ばれ、どの練習場所でも同じ本が並びます。</li><li>自由図書は練習すると手持ちに加わり、その後は書庫とポストを行き来して、くり返し読めます。</li></ul>
-  <!-- 2026-11-26 2〜6は Claude の下書き（公式「育成のコツ」「指南書の効果詳細」・ゲーム内の遊び方より）。管理人が手直し予定 -->
   <h3 class="sm-h" id="shoko">2.最初の書庫</h3>
   <p>サクセス開始時の書庫は、メインデッキのイベキャラが1人1冊ずつ持ち込む本と、固定の2冊でできています。持ち込む本はイベキャラの役割で決まります。</p>
   <div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th>役割</th><th>持ち込む本</th></tr></thead><tbody><tr class="kr-g"><th>ガード</th><td>筋トレ大全（筋力）</td></tr><tr class="kr-r"><th>レンジャー</th><td>野手：タカの一日（敏捷）<br>投手：手品師ジャン（変化球）</td></tr><tr class="kr-b"><th>バウンサー</th><td>町工場物語（技術）</td></tr><tr class="kr-s"><th>スナイパー</th><td>ワンニャン辞典（精神）</td></tr><tr class="kr-y"><th>選手以外</th><td>スイーツ紀行（体力回復）</td></tr></tbody></table></div>
@@ -129,7 +121,6 @@
   <h3 class="sm-h" id="book">3.指南書の見方と効果一覧</h3>
   <img class="pq-img kc-wide" src="../../../img/success/koshokan_book_lv.jpg" width="573" height="191" alt="Lv.6の指南書『筋トレ大全』（+11 筋力経験点アップ）" loading="lazy">
   <ul class="sm-l"><li>指南書1冊には、効果が1〜2個付いています。</li><li><s><b class="em-blue">同じ本をくり返し読むと指南書レベルが上がり、効果も高くなります。</b></s> <b class="em-red">同じ本を読んでもレベルは上がりませんでした。<br>遊び方に書いてある、同じ本を繰り返し読むと理解が深まり、効果も高くなる、という内容は要検証です。</b></li></ul>
-  <!-- 本の左上の数字・アイコン下の数字の意味は、公式の説明が見つからないため未記載（管理人に確認） -->
   <details class="se-d kc-effd"><summary>効果の詳細はコチラをタップ</summary>
   <div class="cp-tbl-wrap"><table class="cp-tbl kc-eff"><thead><tr><th>効果</th><th>内容</th></tr></thead><tbody>
   <tr><th><span class="kc-ics"><img src="../../../img/success/koshokan_eff/kinryoku.jpg" width="30" height="30" alt="筋力" loading="lazy"><img src="../../../img/success/koshokan_eff/binsho.jpg" width="30" height="30" alt="敏捷" loading="lazy"><img src="../../../img/success/koshokan_eff/gijutsu.jpg" width="30" height="30" alt="技術" loading="lazy"><img src="../../../img/success/koshokan_eff/henka.jpg" width="30" height="30" alt="変化球" loading="lazy"><img src="../../../img/success/koshokan_eff/seishin.jpg" width="30" height="30" alt="精神" loading="lazy"><img src="../../../img/success/koshokan_eff/all.jpg" width="30" height="30" alt="ALL" loading="lazy"></span>経験点アップ</th><td>対応する経験点がもらえます。<br>「全経験点アップ」は、野手は変化球、投手は敏捷以外の経験点が全て上がります。<br>「本の総数経験点アップ」は、その練習場所で元からもらえる種類の経験点が全て上がります。</td></tr>
@@ -173,7 +164,6 @@
   <ul class="sm-l"><li>2年9月1週から3年7月1週まで、毎月1回発生します。</li><li>3つの選択肢から1つ選びます。知恵アップは知恵+10です。</li></ul>
   <img class="pq-img kc-wide" src="../../../img/success/koshokan_dokusho_keikaku.jpg" width="750" height="406" alt="読書計画イベントの選択肢「指南書1冊を強化」「指南書1冊を除外」「知恵をアップ」" loading="lazy">
 
-  <!-- SKNAV:START -->
   <section class="sk-nav sk-nav-btm" aria-label="古書館高校の関連ページ">
   <p class="sk-nav-h">古書館高校の攻略ページ</p>
   <div class="sk-grid sk-sp3">
@@ -186,7 +176,6 @@
   </div>
   <script>(function(){var n=Date.now();document.querySelectorAll('.sk-upd[data-end]').forEach(function(e){if(n>=Date.parse(e.getAttribute('data-end')))e.parentNode.removeChild(e)})})();</script>
   </section>
-  <!-- SKNAV:END -->
 
   <p><a href="../../../success/koshokan/">古書館高校の攻略（トップ）</a>に<span class="cp-nw">戻る</span></p>
 </div>
