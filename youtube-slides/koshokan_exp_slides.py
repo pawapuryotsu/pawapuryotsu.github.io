@@ -90,7 +90,7 @@ S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jub
     '<div class="pt">本の無い筋力にも <span class="b">+5497</span></div></div></div>', "本の総数経験点アップ")))
 S.append(("一致・不一致", page('<div class="two">' + shot("match", "走塁で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12995") +
     shot("ppl1", "筋力で敏捷+7（不一致）<br>敏捷 +6294") + '</div>'
-    '<div class="big" style="margin-top:10px;font-size:48px">1点あたり <span class="b">一致 約1781</span> ／ 不一致 約890（ちょうど2倍）</div>', "指南書：一致する本は2倍")))
+    '<div class="big" style="margin-top:10px;font-size:48px">1点あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "もともと稼げない経験点は本が半分")))
 S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
     '<div class="pt">アイコンの下の数字＝点数<small>本のレベルはこの数字を通してだけ効く</small></div>'
     '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で18点</small></div>'
