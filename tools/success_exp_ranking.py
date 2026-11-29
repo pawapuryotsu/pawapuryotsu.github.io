@@ -75,10 +75,10 @@ def table(rows, kind, show_lv=False):
     for i, (score, c, ki, ko, lab) in enumerate(rows, 1):
         if score != prev:
             rank, prev = i, score
-        tag = f'<em class="xr-lv">{lab}</em>' if show_lv else ""
-        body += (f'<tr><td class="xr-rk">{rank}</td><th>{name_cell(c, tag)}</th><td>{ki}</td><td>{ko}%</td>'
+        lvcell = f'<td><span class="xr-lv xr-lv-{lab}">{lab}</span></td>' if show_lv else ""
+        body += (f'<tr><td class="xr-rk">{rank}</td><th>{name_cell(c)}</th>{lvcell}<td>{ki}</td><td>{ko}%</td>'
                  f'<td class="xr-sc">{"+" if score >= 0 else ""}{score:.1f}%</td></tr>')
-    return ('<div class="cp-tbl-wrap"><table class="cp-tbl xr-tbl"><thead><tr><th>順位</th><th>キャラ</th><th>基礎</th><th>コツ</th>'
+    return ('<div class="cp-tbl-wrap"><table class="cp-tbl xr-tbl"><thead><tr><th>順位</th><th>キャラ</th>' + ("<th>Lv</th>" if show_lv else "") + '<th>基礎</th><th>コツ</th>'
             f'<th>{kind}</th></tr></thead><tbody>{body}</tbody></table></div>')
 
 
@@ -126,8 +126,8 @@ noindex: yes
 -->
 <!-- 中身は tools/success_exp_ranking.py が作る（手で書き換えない）。 -->
 <style>.xr-tabs{{display:flex;gap:6px;margin:8px 0}}.xr-tab{{flex:1;padding:8px 0;border:2px solid #1f6f3a;background:#fff;color:#1f6f3a;font-weight:700;border-radius:6px;font-size:15px}}.xr-tab.on{{background:#1f6f3a;color:#fff}}
-.xr-tbl td,.xr-tbl th{{text-align:center;vertical-align:middle}}.xr-tbl tbody th{{text-align:left}}.xr-nm{{display:flex;align-items:center;gap:6px}}.xr-nm img,.xr-noicon{{width:40px;height:40px;flex:none;border-radius:6px}}.xr-noicon{{display:inline-block;background:#e5e7eb}}
-.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-lv{{display:table;margin-top:2px;padding:0 6px;border-radius:4px;background:#1f6f3a;color:#fff;font-style:normal;font-size:11px;font-weight:700}}</style>
+.xr-tbl td,.xr-tbl th{{text-align:center;vertical-align:middle;padding-left:3px;padding-right:3px}}.xr-tbl tbody th{{text-align:left}}.xr-nm{{display:flex;align-items:center;gap:6px}}.xr-nm img,.xr-noicon{{width:36px;height:36px;flex:none;border-radius:6px}}.xr-noicon{{display:inline-block;background:#e5e7eb}}
+.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
 <section class="phead"><p class="eyebrow">サクセス 古書館高校</p><h1><span class="mk"><i>練習経験点を増やすイベキャラ</i></span></h1><p>古書館高校で、メインデッキに入れると<span class="cp-nw">練習経験点を大きく増やす</span><span class="cp-nw">イベキャラのランキングです。</span></p></section>
 <div class="prose">
   <p>古書館高校では、メインデッキのイベキャラの<b>基礎ボーナス</b>と<b>コツイベントボーナス</b>で、練習のギミック分（指南書などの効果で増える経験点）が増えます。増え方は2つあるので、2部門に分けています。</p>
