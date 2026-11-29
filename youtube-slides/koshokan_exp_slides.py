@@ -97,8 +97,8 @@ S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打
     '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の経験点が半分")))
 S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
     '<div class="pt">アイコンの下の数字＝点数</div>'
-    '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で18点</small></div>'
-    '<div class="pt">「+3 全種類」＝全部の経験点に3点<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
+    '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で+18</small></div>'
+    '<div class="pt">「+3 全種類」＝全部の経験点に+3<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
     '<div class="pt">叩き上げの強化は強化後の点数で入る</div></div>', "指南書の点数")))
 S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
@@ -114,7 +114,7 @@ S.append(("年中無キュン", page('<div class="row" style="flex-direction:col
 S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
     '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
     '<div class="pt">本なしで入る量は約0.1倍<small>8冊なら約200 → 改の敏捷 +202</small></div>'
-    '<div class="pt">本は<span class="b">「一致」扱い</span><br>（1点 約1781）<small>本の効果を受けられるのがメリット</small></div></div></div>', "練習改革")))
+    '<div class="pt">本は<span class="b">「一致」扱い</span><br>（+1あたり 約1781）<small>本の効果を受けられるのがメリット</small></div></div></div>', "練習改革")))
 S.append(("影響しない効果", page('<ul class="list"><li>知恵アップ <small>失敗の軌跡</small></li>'
     '<li>コツ獲得・得意練習率アップ <small>模写と観察力・団結！応援団</small></li>'
     '<li>本の補充・返却・除外 <small>新陳代謝の原理・UFO式求心力・国外脱出録・捨てる覚悟など</small></li>'
