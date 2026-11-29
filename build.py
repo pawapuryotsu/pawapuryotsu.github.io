@@ -512,16 +512,23 @@ if ADSENSE_CLIENT:
 if CUSTOM_DOMAIN:
     (out / "CNAME").write_text(CUSTOM_DOMAIN + "\n", encoding="utf-8")
 (out / ".nojekyll").write_text("", encoding="utf-8")
-# 作りかけチェック（2026-11-29 管理人「これから作るページのルールも厳格化しろ」）：
-# 検索に出していて広告コードの入ったページに、作りかけの文字が残っていたら警告を出す
+# 広告コードの最終チェック（2026-11-29 管理人「これから作るページのルールも厳格化しろ」）：
+# 広告コードを入れてよいのは、①検索に出す（noindex でない）②404・お問い合わせでない ③作りかけの文字が無い、の3つを全部満たすページだけ。
+# ①②は上の adsense_head の所で外している。ここで③を見て、作りかけの文字が残るページからは広告コードを自動で外す（警告も出す）。
+# 作りかけの文字を消せば、次の build で自動で広告コードが戻る。
 _WIP_WORDS = ("原稿待ち", "管理人の原稿", "準備中です", "画像準備中", "（準備中）")
+_AD_LINES = (f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n',
+             f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
 for _f in sorted(out.rglob("*.html")):
     _h = _f.read_text(encoding="utf-8")
-    if "pagead2" not in _h or 'content="noindex"' in _h:
+    if "pagead2" not in _h:
         continue
     _m = re.search(r"<main.*?</main>", _h, re.S)
     _t = re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>|<style.*?</style>", "", _m.group(0) if _m else _h, flags=re.S))
     _hit = [w for w in _WIP_WORDS if w in _t]
     if _hit:
-        print(f"【作りかけチェック】{_f.relative_to(out).as_posix()} に {'・'.join(_hit)} があります（広告コード入り・検索に出すページ）。公開前に管理人に確認")
+        for _l in _AD_LINES:
+            _h = _h.replace(_l + "\n", "").replace(_l, "")
+        _f.write_text(_h, encoding="utf-8")
+        print(f"【作りかけチェック】{_f.relative_to(out).as_posix()} に {'・'.join(_hit)} があるので広告コードを外しました")
 print(f"docs/ を作りました（{len(urls)}ページ）")
