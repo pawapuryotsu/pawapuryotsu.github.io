@@ -133,7 +133,7 @@ S.append(("まとめ", page('<div class="pts" style="justify-content:center;font
     '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える<small>平均200%で約1.4倍</small></div>'
     '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える<small>平均35で約1.35倍・コツと足し算</small></div>'
     '<div class="pt">練習と同じ種類の本は<span class="b">2倍</span>・本は多いほど少し増える</div>'
-    '<div class="pt">年中無キュン <span class="b">約1.30倍</span><small>やる気・練習Lv・人数の差は小さめ</small></div></div>', "まとめ")))
+    '<div class="pt">年中無キュン <span class="b">約1.30倍</span><small>やる気・練習Lv・人数は小さめだが影響あり</small></div></div>', "まとめ")))
 
 WORK = Path(tempfile.mkdtemp())
 OUT = DEST / "koshokan_exp"
