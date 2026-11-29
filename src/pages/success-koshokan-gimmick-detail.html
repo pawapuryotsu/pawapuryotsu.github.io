@@ -52,7 +52,7 @@ crumb: ギミック詳細検証
   <p>上の画面では、筋力の本が無いのに筋力にもギミック分（+2075）が入っています。<b class="em-blue">本が無くても、練習で元からもらえる経験点にはギミック分が入ります。</b></p>
 
   <h3 class="sm-h" id="shiki">2.計算式（結論）</h3>
-  <div class="gx-box"><p>ギミック分 ＝（本なしで入る量 ＋ 指南書の点数 × +1あたりの量）<br>× 人数 × やる気 × 年中無キュン × 練習Lv × <span class="em-blue">デッキの倍率</span></p></div>
+  <div class="gx-box"><p>ギミック分 ＝（本なしで入る量 ＋ 指南書の+の合計 × +1あたりの量）<br>× 人数 × やる気 × 年中無キュン × 練習Lv × <span class="em-blue">デッキの倍率</span></p></div>
   <p>メインデッキ無しの130枚以上の画面で、この式で計算した値と実際の値がほぼぴったり（差は数点）合いました。メインデッキ無しの時、デッキの倍率は1倍です。メインデッキの影響は<a href="#deck">12章</a>で説明します。ここから、1つずつ説明します。</p>
 
   <h3 class="sm-h" id="kihon">3.本なしで入る量</h3>
@@ -102,21 +102,20 @@ crumb: ギミック詳細検証
   <p class="gx-cap">呪物の歴史（+18）を読む打撃練習（27冊・年中無キュンの練習効果アップ中）。本の無い筋力にも <b>+5497</b> 入っています。</p>
 
   <h3 class="sm-h" id="hon">5.指南書の経験点</h3>
-  <p>指南書のアイコンの下の数字（+6など）が、そのまま「点数」になります。</p>
-  <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>本の経験点の種類</th><th>+1あたり</th><th>+6の本<br>なら</th></tr></thead><tbody>
+  <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>指南書の経験点の種類</th><th>+1あたり</th><th>+6の本<br>なら</th></tr></thead><tbody>
     <tr><th class="gx-wrap">練習で元からもらえる<br>経験点と<b class="em-blue">一致</b></th><td>約1781</td><td>約10686</td></tr>
     <tr><th><b class="em-red">一致しない</b></th><td>約890</td><td>約5343</td></tr>
   </tbody></table></div>
-  <p><b class="em-red">もともと練習で稼げない経験点は、本の経験点が半分になります。</b></p>
+  <p><b class="em-red">もともと練習で稼げない経験点は、指南書の経験点が半分になります。</b></p>
   <p><b class="em-blue">指南書の経験点は、メンタル練習でも下がりません。</b></p>
   <div class="gx-two">
     <figure><img src="{{root}}img/success/koshokan_exp/match.jpg" width="750" height="665" alt="走塁練習で筋トレ大全+6、筋力+12995" loading="lazy"><figcaption>走塁で筋力+6（一致）<br>筋力 +12995</figcaption></figure>
     <figure><img src="{{root}}img/success/koshokan_exp/ppl1.jpg" width="750" height="665" alt="筋力練習でタカの一日+7、敏捷+6294" loading="lazy"><figcaption>筋力で敏捷+7（不一致）<br>敏捷 +6294</figcaption></figure>
   </div>
   <ul>
-    <li>同じ経験点の本が2冊あれば、点数を足します（例：精神+7と精神+11で+18）。</li>
+    <li>同じ経験点の本が2冊あれば、+を足します（例：精神+7と精神+11で+18）。</li>
     <li>「+3 全種類の経験点がアップ」（裏コードX・マンガ西遊記・国外脱出録など）は、全部の経験点に+3の本があるのと同じです。一致する経験点は1点約1781、一致しない経験点は1点約890で入ります。</li>
-    <li>叩き上げで強化された本は、強化後の点数で、その練習の経験点に入ります。</li>
+    <li>叩き上げで強化された本は、強化後の+で、その練習の経験点に入ります。</li>
     <li>野手育成では、変化球にはギミック分は入りません。</li>
   </ul>
 
