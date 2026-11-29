@@ -78,8 +78,8 @@ S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
-sousu = [["8冊（初期）","2055","―"],["20冊","約2250","約+9.5%"],["30冊","約2413","約+17%"],["40冊","約2576",'<span class="b">約+25%</span>']]
-S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","本なしで入る量","8冊と比べて"], sousu, 54) +
+sousu = [["8冊（初期）","約4110","―"],["20冊","約4501","約+9.5%"],["30冊","約4826","約+17%"],["40冊","約5152",'<span class="b">約+25%</span>']]
+S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メンタル以外の経験点","8冊と比べて"], sousu, 54) +
     '<div class="pts" style="font-size:46px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える<small>40冊まで上限なし</small></div>'
     '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・年中無キュン中") +
