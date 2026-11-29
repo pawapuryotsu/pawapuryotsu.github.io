@@ -103,13 +103,13 @@ S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
 bai = [["絶不調","約0.98倍"],["不調","約0.99倍"],["普通","1倍"],["好調","約1.01倍"],["絶好調","約1.02倍"]]
 S.append(("やる気", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["やる気","ギミック分の倍率"], bai, 50) +
-    '<div style="font-size:36px;font-weight:800;line-height:1.5">やる気は素点（黄）には大きく効く（絶好調で約1.10倍）<br><span class="r">終盤は1ターン10万点以上 → 累積で数万点の差／不眠症・サボりぐせは1回で2段階ダウン</span></div></div>', "やる気")))
+    '<div style="font-size:36px;font-weight:800;line-height:1.5"><span class="r">終盤は1ターン10万点以上 → 累積で数万点の差／不眠症・サボりぐせは1回で2段階ダウン</span></div></div>', "やる気")))
 lv = [["Lv1","1倍"],["Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
 S.append(("練習Lv", page('<div class="row" style="justify-content:center">' + tbl(["練習Lv","ギミック分の倍率"], lv, 60) + '</div>', "練習Lv")))
 S.append(("年中無キュン", page('<div class="row" style="flex-direction:column;justify-content:center;gap:40px">'
     '<div class="big" style="font-size:72px">年中無キュン（練習効果アップ）<br>ギミック分 <span class="b">約1.30倍</span></div>'
     '<div class="pts" style="flex:none;font-size:46px">'
-    '<div class="pt">読んだ<span class="b">次のターンから</span>効く<small>イベキャラのボーナスの「練習効果アップ」とは別の効果</small></div></div></div>', "年中無キュンは非常に強力")))
+    '<div class="pt">読んだ<span class="b">次のターンから</span>効く</div></div></div>', "年中無キュンは非常に強力")))
 S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
     '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
     '<div class="pt">本なしで入る量は約0.1倍<small>8冊なら約200 → 改の敏捷 +202</small></div>'
