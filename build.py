@@ -28,6 +28,12 @@ chars = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "pawa-
 pub = ADSENSE_CLIENT.replace("ca-", "")
 
 
+# AdSense のコードを入れないページ（2026-11-29 管理人）：作りかけ・中身の無いページには広告コードを入れない。
+# noindex のページ（準備中のイベキャラ・原稿待ち・過去のガチャなど）は自動で外し、noindex が外れれば自動で入る。
+# 404 とお問い合わせは中身が無い・操作用のページなので常に外す。トップには残す（所有権の確認に使っている）。
+NO_AD_PAGES = {"404.html", "contact/"}
+
+
 def adsense_head():
     if not ADSENSE_CLIENT:
         return ""
@@ -397,7 +403,7 @@ for meta, body in _parsed:
     # noindex_until: 2026-11-26T14:00（日本時間）と書くと、その時刻より前のビルドだけ noindex（2026-11-25 管理人「noindexは自動で外れるようにして」）
     noindex = meta.get("noindex") == "yes" or (bool(meta.get("noindex_until")) and _NOW_JST < meta["noindex_until"])
     rep = {"title": meta["title"], "description": meta["description"], "canonical": f"{SITE_URL}/{path}",
-           "robots": '<meta name="robots" content="noindex">' if noindex else "", "adsense_head": adsense_head(),
+           "robots": '<meta name="robots" content="noindex">' if noindex else "", "adsense_head": "" if (noindex or path in NO_AD_PAGES) else adsense_head(),
            "analytics_note": analytics_note(), "head_extra": ga_head() + '<meta name="google-site-verification" content="ZgxID967oum-2Mm1F5BCX9gvQE_vNl2ZDbXXWfyYP10" />', "nav": nav, "scripts": scripts, "operator": OPERATOR, "operator_intro": OPERATOR_INTRO,
            "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": ad_block(), "gacha_cards": _gacha_cards, "pawaque_cards": pq_cards(), "pawaque_tips_cards": pq_cards(True),
            "og_image": og_image(meta, path)}
