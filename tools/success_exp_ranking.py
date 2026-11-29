@@ -21,6 +21,7 @@ IMG_OUT = here / "src/img/success/koshokan_rank"
 PAGE = here / "src/pages/success-koshokan-exp-ranking.html"
 BASE = ["筋力ボーナス", "敏捷ボーナス", "技術ボーナス", "精神ボーナス"]
 PITCH = {"球速", "コントロール", "スタミナ", "変化球", "メンタル(投手)", "守備(投手)"}   # 投手の練習しか持たないキャラは除外（2026-11-29 管理人）
+ALL = "全部"   # PSR50・SR45・SR35 をまぜたランキングのボタン名
 LVS = [("PSR50", "PSR", 50), ("SR45", "SR", 45), ("SR35", "SR", 35)]
 TOP = 30
 # 練習に来た時のコツイベントボーナスの分（ギミック詳細検証で測った値。260%は曙緋緒の例）
@@ -63,25 +64,26 @@ def icon(c):
     return '<span class="xr-noicon"></span>'
 
 
-def name_cell(c):
+def name_cell(c, tag=""):
     nick = f'<small>[{e(c["二つ名"])}]</small>' if c.get("二つ名") else ""
-    return f'<div class="xr-nm">{icon(c)}<div>{nick}<span>{e(c["苗字"] + (c["名前"] or ""))}</span></div></div>'
+    return f'<div class="xr-nm">{icon(c)}<div>{nick}<span>{e(c["苗字"] + (c["名前"] or ""))}</span>{tag}</div></div>'
 
 
-def table(rows, kind):
+def table(rows, kind, show_lv=False):
     body = ""
     rank, prev = 0, None
-    for i, (score, c, ki, ko) in enumerate(rows, 1):
+    for i, (score, c, ki, ko, lab) in enumerate(rows, 1):
         if score != prev:
             rank, prev = i, score
-        body += (f'<tr><td class="xr-rk">{rank}</td><th>{name_cell(c)}</th><td>{ki}</td><td>{ko}%</td>'
+        tag = f'<em class="xr-lv">{lab}</em>' if show_lv else ""
+        body += (f'<tr><td class="xr-rk">{rank}</td><th>{name_cell(c, tag)}</th><td>{ki}</td><td>{ko}%</td>'
                  f'<td class="xr-sc">{"+" if score >= 0 else ""}{score:.1f}%</td></tr>')
     return ('<div class="cp-tbl-wrap"><table class="cp-tbl xr-tbl"><thead><tr><th>順位</th><th>キャラ</th><th>基礎</th><th>コツ</th>'
             f'<th>{kind}</th></tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def ranking(score_of):
-    out = {}
+    out, every = {}, []
     for label, rare, lv in LVS:
         rows = []
         for c in chars:
@@ -92,9 +94,13 @@ def ranking(score_of):
             ko = at(b.get("コツイベントボーナス"), rare, lv)
             s = round(score_of(ki, ko), 1)
             if ki or ko:
-                rows.append((s, c, ki, ko))
+                rows.append((s, c, ki, ko, label))
         rows.sort(key=lambda r: (-r[0], -r[3], -r[2], r[1]["読み"] or ""))
         out[label] = rows[:TOP]
+        every += rows
+    # PSR50・SR45・SR35 を全部まぜたランキング（同じキャラがLv違いで何度も出る。2026-11-29 管理人）
+    every.sort(key=lambda r: (-r[0], -r[3], -r[2], r[1]["読み"] or "", [x[0] for x in LVS].index(r[4])))
+    out[ALL] = every[:TOP]
     return out
 
 
@@ -103,8 +109,9 @@ here_ = ranking(lambda ki, ko: max(0, ki - 20) * 0.55 + kotsu_here(ko))
 
 
 def section(sid, title, lead, notes, data, kind):
-    tabs = "".join(f'<button type="button" class="xr-tab{" on" if i == 0 else ""}" data-lv="{lab}">{lab}</button>' for i, (lab, _, _) in enumerate(LVS))
-    panes = "".join(f'<div class="xr-pane" data-lv="{lab}"{"" if i == 0 else " hidden"}>{table(data[lab], kind)}</div>' for i, (lab, _, _) in enumerate(LVS))
+    labs = [x[0] for x in LVS] + [ALL]
+    tabs = "".join(f'<button type="button" class="xr-tab{" on" if i == 0 else ""}" data-lv="{lab}">{lab}</button>' for i, lab in enumerate(labs))
+    panes = "".join(f'<div class="xr-pane" data-lv="{lab}"{"" if i == 0 else " hidden"}>{table(data[lab], kind, lab == ALL)}</div>' for i, lab in enumerate(labs))
     return (f'<h3 class="sm-h" id="{sid}">{title}</h3>\n<p>{lead}</p>\n<div class="xr-box" data-sec="{sid}"><div class="xr-tabs">{tabs}</div>{panes}</div>\n'
             f'<p class="gx-note">{notes}</p>\n')
 
@@ -120,7 +127,7 @@ noindex: yes
 <!-- 中身は tools/success_exp_ranking.py が作る（手で書き換えない）。 -->
 <style>.xr-tabs{{display:flex;gap:6px;margin:8px 0}}.xr-tab{{flex:1;padding:8px 0;border:2px solid #1f6f3a;background:#fff;color:#1f6f3a;font-weight:700;border-radius:6px;font-size:15px}}.xr-tab.on{{background:#1f6f3a;color:#fff}}
 .xr-tbl td,.xr-tbl th{{text-align:center;vertical-align:middle}}.xr-tbl tbody th{{text-align:left}}.xr-nm{{display:flex;align-items:center;gap:6px}}.xr-nm img,.xr-noicon{{width:40px;height:40px;flex:none;border-radius:6px}}.xr-noicon{{display:inline-block;background:#e5e7eb}}
-.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}</style>
+.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-lv{{display:table;margin-top:2px;padding:0 6px;border-radius:4px;background:#1f6f3a;color:#fff;font-style:normal;font-size:11px;font-weight:700}}</style>
 <section class="phead"><p class="eyebrow">サクセス 古書館高校</p><h1><span class="mk"><i>練習経験点を増やすイベキャラ</i></span></h1><p>古書館高校で、メインデッキに入れると<span class="cp-nw">練習経験点を大きく増やす</span><span class="cp-nw">イベキャラのランキングです。</span></p></section>
 <div class="prose">
   <p>古書館高校では、メインデッキのイベキャラの<b>基礎ボーナス</b>と<b>コツイベントボーナス</b>で、練習のギミック分（指南書などの効果で増える経験点）が増えます。増え方は2つあるので、2部門に分けています。</p>
@@ -128,7 +135,7 @@ noindex: yes
     <li><b>デッキに入れるだけで付く分</b>：デッキ6人の平均で決まる分です。どの練習にも付きます。</li>
     <li><b>練習に来た時の分</b>：そのキャラが練習に来た時だけ足される分です。</li>
   </ul>
-  <p>ボーナスの値は、PSR50（覚醒をすべて含む）・SR45・SR35 のボタンで切り替えられます。各部門の上位{TOP}人を載せています。投手の練習しか得意練習に持たないキャラは除いています。</p>
+  <p>ボーナスの値は、PSR50（覚醒をすべて含む）・SR45・SR35 のボタンで切り替えられます。「全部」は3つをまぜたランキングで、同じキャラがLv違いで何度か出てきます。各部門の上位{TOP}人を載せています。投手の練習しか得意練習に持たないキャラは除いています。</p>
 {section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。（コツイベントボーナス−150）×0.81%÷6 ＋（基礎ボーナス−23）×2.95%÷6 で計算しています。", "※平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ")}
 {section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。基礎ボーナスは20を超えた分1につき+0.55%、コツイベントボーナスは測った表の値（140%で+1.8%、200%で+9.8%、250%で+17%など）です。", "※測った値の間のコツイベントボーナスは、前後の値を直線でつないで計算しています。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
   <p class="gx-note">※基礎ボーナスは筋力・敏捷・技術・精神ボーナスの合計です。</p>
