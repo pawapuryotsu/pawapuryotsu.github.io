@@ -59,15 +59,12 @@ CUR = None
 
 def card(c):
     if not c.get("準備OK"):
-        if c.get("準備中で出す"):   # リンクは貼らず、タイトルと（準備中）だけ出す（2026-11-22 管理人）
-            th = '<span class="sk-th">画像準備中</span>'
-            return (f'    <span class="sk-c sk-off">{th}<span class="sk-l">{c.get("表示名") or e(c["名前"])}</span>'
-                    f'<span class="sk-wait">準備中</span></span>')
+        # 準備中のページはカードごと出さない（2026-11-29 管理人：作りかけの表示を無くす。AdSense 対策）
         return None
     href = href_of(c)
     img = c.get("画像") or C.get("ロゴ画像")
     th = (f'<span class="sk-th sk-img"><img src="{{{{root}}}}{e(img)}" alt="{e(c["名前"])}" loading="lazy"></span>' if img
-          else '<span class="sk-th">画像準備中</span>')
+          else '<span class="sk-th"></span>')   # 画像が無い時は空の枠（2026-11-29）
     th += f'<span class="sk-l">{c.get("表示名") or e(c["名前"])}</span>{upd_tag(href)}<span class="sk-s">{c.get("説明", "")}</span>'
     if href == CUR:
         return f'    <span class="sk-c sk-cur" aria-current="page">{th}<span class="sk-now">表示中のページ</span></span>'
@@ -252,7 +249,7 @@ def gold_table():
     if V is None:
         return None
     if not V.get("行"):
-        return '  <p class="muted">準備中です。</p>'
+        return ""   # 行が無い時は見出し・もくじごと出さない（2026-11-29 管理人）
     out = ['  <table class="sg-t">', '  <thead><tr><th>入手条件</th><th>入手金特</th></tr></thead>', "  <tbody>"]
     for r in V.get("行", []):
         g = "".join(f'<span class="sg-g"><span class="sa-pos{" sa-pos-p" if k == "投手" else ""}">{k}</span>{e(r[k])}</span>'
@@ -322,6 +319,12 @@ _gd = gold_table()
 if _gd is not None:
     assert "<!-- SCGOLD:START -->" in s, "SCGOLD の目印が見つからない"
     s = re.sub(r"(<!-- SCGOLD:START -->).*?(<!-- SCGOLD:END -->)", lambda m: m.group(1) + "\n" + _gd + "\n  " + m.group(2), s, flags=re.S)
+    _h2 = '  <h2 id="gold">シナリオ金特取得条件</h2>\n'   # 表が無い時は見出しともくじの行を消し、表がある時は戻す（2026-11-29）
+    _li = '    <li><a href="#gold">シナリオ金特取得条件</a></li>\n'
+    s = s.replace(_h2, "").replace(_li, "")
+    if _gd:
+        s = s.replace("  <!-- SCGOLD:START -->", _h2 + "  <!-- SCGOLD:START -->", 1)
+        s = s.replace("  </ol>\n  </nav>", _li + "  </ol>\n  </nav>", 1)
 _mr = merit_html()
 if _mr is not None:
     assert "<!-- SCMERIT:START -->" in s, "SCMERIT の目印が見つからない"
