@@ -74,7 +74,7 @@ base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―"
         ["肩力","2055","1230","820","―","4105"],["守備","―","820","2055","1230","4105"],["メンタル","―","―","410","2055",'<span class="r">2465</span>']]
 S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋力","敏捷","技術","精神","合計"], base, 46) +
     '<div class="pts" style="font-size:40px"><div class="pt">元からもらえる<br>経験点だけ<small>もらえない経験点は0</small></div>'
-    '<div class="pt"><span class="r">メンタルだけ<br>ほかの約0.6倍</span><small>8冊・1人・やる気普通</small></div></div></div>', "本なしで入る量")))
+    '<div class="pt"><span class="r">メンタルだけ<br>ほかの約0.6倍</span><small>8冊・1人・やる気普通</small></div><div class="pt"><span class="b">指南書の経験点は<br>メンタルでも<br>下がらない</span></div></div></div>', "本なしで入る量")))
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
