@@ -11,11 +11,14 @@ DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out"
 IMG = (SITE / "src/img/success/koshokan_exp").as_uri() + "/"
 DECO = (HERE / "img").as_uri() + "/"  # 背景画・ロゴ（管理人提供 2026-11-29）
 TITLE = "古書館高校 練習経験点のしくみ"
+# 管理人がいつも動画で使うフォント「ルイカ-09」（2026-11-29 提供、リポジトリには入れない）。無ければ M PLUS 1p
+RUIKA = Path("/mnt/project-files/youtube-slides/fonts/RUIKA-09.TTF")
+FACE = f"@font-face{{font-family:'Ruika09';src:url('{RUIKA.as_uri()}')}}" if RUIKA.exists() else ""
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800;900&display=swap" rel="stylesheet">'
-CSS = """
+CSS = FACE + """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea url("""+DECO+"""koshokan_bg.png) center/cover no-repeat;font-family:'M PLUS 1p',sans-serif;color:#14233a}
+body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea url("""+DECO+"""koshokan_bg.png) center/cover no-repeat;font-family:'Ruika09','M PLUS 1p',sans-serif;font-synthesis:none;color:#14233a}
 .title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 24px rgba(255,255,255,.9)}
 .logo{position:absolute;left:6px;top:2px;height:146px;z-index:5;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 .cover .logo{left:50%;top:150px;height:330px;transform:translateX(-50%)}
@@ -75,20 +78,20 @@ S.append(("計算式", page('<div class="row" style="flex-direction:column;justi
     '<div style="font-size:44px;font-weight:800;text-align:center">メインデッキ無しの130枚以上の画面で、差は数点</div></div>', "計算式（結論）")))
 base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―","2055","4110"],["走塁","2055","2055","―","―","4110"],
         ["肩力","2055","1230","820","―","4105"],["守備","―","820","2055","1230","4105"],["メンタル","―","―","410","2055",'<span class="r">2465</span>']]
-S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋力","敏捷","技術","精神","合計"], base, 46) +
-    '<div class="pts" style="font-size:40px"><div class="pt">元からもらえる<br>経験点だけ<small>もらえない経験点は0</small></div>'
-    '<div class="pt"><span class="r">メンタルだけ<br>ほかの約0.6倍</span><small>8冊・1人・やる気普通</small></div><div class="pt"><span class="b">指南書の経験点は<br>メンタルでも<br>下がらない</span></div></div></div>', "本なしで入る量")))
+S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋力","敏捷","技術","精神","合計"], base, 40) +
+    '<div class="pts" style="font-size:36px;gap:20px;flex:0 0 400px"><div class="pt">元からもらえる<br>経験点だけ<small>もらえない<br>経験点は0</small></div>'
+    '<div class="pt"><span class="r">メンタルだけ<br>ほかの約0.6倍</span><small>8冊・1人・<br>やる気普通</small></div><div class="pt"><span class="b">指南書の経験点は<br>メンタルでも<br>下がらない</span></div></div></div>', "本なしで入る量")))
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
 sousu = [["8冊（初期）","約4110","―"],["20冊","約4501","約+9.5%"],["30冊","約4826","約+17%"],["40冊","約5152",'<span class="b">約+25%</span>']]
-S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メンタル以外の経験点","8冊と比べて"], sousu, 54) +
-    '<div class="pts" style="font-size:46px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える<small>40冊まで上限なし</small></div>'
-    '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>'
+S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メンタル以外の経験点","8冊と比べて"], sousu, 46) +
+    '<div class="pts" style="font-size:40px;flex:0 0 470px"><div class="pt"><span class="b">1冊ごとに<br>約16</span> 増える<small>40冊まで上限なし</small></div>'
+    '<div class="pt">書庫＋ポストの<br>合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>'
     '<div style="font-size:46px;font-weight:800;text-align:center;color:#d62828">指南書の経験点は、本の総数では増えない</div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・年中無キュン中") +
-    '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:40px">「1冊ごとの約16」を何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
-    tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 40) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
+    '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:36px">「1冊ごとの約16」を<br>何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
+    tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 36) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
 S.append(("一致・不一致", page('<div class="two">' + shot("match", "走塁で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12995") +
     shot("ppl1", "筋力で敏捷+7（不一致）<br>敏捷 +6294") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px">+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "もともと稼げない経験点は本が半分")))
@@ -119,12 +122,12 @@ S.append(("影響しない効果", page('<ul class="list"><li>知恵アップ <s
 
 # --- メインデッキ ---
 S.append(("デッキの倍率", page('<div class="row">' + shot("deck_hen", "基礎平均 約28・コツ平均 約231%") +
-    '<div class="pts" style="font-size:46px"><div class="pt">デッキの倍率 ＝ 1<br>＋ <span class="b">デッキ全体の分</span><br>＋ <span class="o">練習に来たキャラの分</span></div>'
+    '<div class="pts" style="font-size:38px;flex:0 0 440px"><div class="pt">デッキの倍率 ＝ 1<br>＋ <span class="b">デッキ全体の分</span><br>＋ <span class="o">練習に来た<br>キャラの分</span></div>'
     '<div class="pt">デッキ無しなら 1倍</div></div></div>', "メインデッキ（基礎・コツイベントボーナス）")))
 kotsu = [["150%以下","0"],["155%","+4%"],["160%","+8%"],["180%","+25%"],["200%",'<span class="b">+41%</span>']]
 kiso = [["23以下","0"],["25","+5.5%"],["30","+20%"],["35",'<span class="b">+35%</span>']]
 S.append(("デッキ全体の分", page('<div class="two" style="gap:80px">' + tbl(["コツ平均","全体の分"], kotsu, 50) + tbl(["基礎平均","全体の分"], kiso, 50) + '</div>'
-    '<div class="big" style="font-size:42px;margin-top:10px">コツ平均 150%超え 1%ごとに <span class="b">+0.81%</span>／基礎平均 約23超え 1ごとに <span class="b">+2.95%</span><small>デッキ6人の平均（基礎は小数点以下切り捨て）・キャラがいない練習にも付く</small></div>', "デッキ全体の分（6人の平均）")))
+    '<div class="big" style="font-size:38px;margin-top:10px">コツ平均 150%超え 1%ごとに <span class="b">+0.81%</span>／基礎平均 約23超え 1ごとに <span class="b">+2.95%</span><small>デッキ6人の平均（基礎は小数点以下切り捨て）・キャラがいない練習にも付く</small></div>', "デッキ全体の分（6人の平均）")))
 S.append(("足し算", page('<div class="row">' + shot("deck_none", "誰もいない走塁　筋力 2055 → 3695") +
     '<div class="pts" style="font-size:46px"><div class="pt">コツと基礎は<span class="b">足し算</span><small>掛け算ではない</small></div>'
     '<div class="pt">コツ平均約231% → +65%<br>基礎平均28 → +14%<br>合計 <span class="b">+80%（約1.80倍）</span></div></div></div>', "コツと基礎は足し算")))
@@ -152,5 +155,7 @@ for n, (head, html) in enumerate(S, 1):
 (WORK / "jobs.json").write_text(json.dumps(jobs))
 subprocess.run(["node", str(HERE / "shot.js"), str(WORK / "jobs.json")], check=True)
 (OUT / "order.txt").write_text("\n".join(order) + "\n", encoding="utf-8")
-shutil.rmtree(WORK)
+import os
+if os.environ.get("KEEPWORK"): print("WORK", WORK)
+else: shutil.rmtree(WORK)
 print("\n".join(order)); print("できあがり:", OUT)
