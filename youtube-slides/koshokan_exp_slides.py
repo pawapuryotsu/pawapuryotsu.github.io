@@ -78,12 +78,10 @@ S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
-sousu = [["8冊","2055"],["9冊","2070"],["10冊","2086"],["11冊","約2102"],["19冊","約2234"],["20冊","約2250"],
-         ["21冊","約2267"],["22冊","約2284"],["26冊","約2348"],["27冊","約2363"],["28冊","約2379"]]
-S.append(("本の総数", page('<div class="row">' +
-    '<div style="display:flex;gap:30px">' + tbl(["本の総数","2055の段"], sousu[:6], 46) + tbl(["本の総数","2055の段"], sousu[6:], 46) + '</div>'
-    '<div class="pts" style="font-size:48px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える</div>'
-    '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div><div class="pt">40冊まで上限なし</div></div></div>', "本の総数（書庫＋ポスト）")))
+sousu = [["8冊（初期）","2055","―"],["20冊","約2250","約+9.5%"],["30冊","約2413","約+17%"],["40冊","約2576",'<span class="b">約+25%</span>']]
+S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","本なしで入る量","8冊と比べて"], sousu, 54) +
+    '<div class="pts" style="font-size:46px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える<small>40冊まで上限なし</small></div>'
+    '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・年中無キュン中") +
     '<div class="pts" style="font-size:44px"><div class="pt">「1冊ごとの約16」を<br>何倍にもする<small>熱狂フィーバー・呪物の歴史</small></div>'
     '<div class="pt">1点あたり 26冊 約423<br>27冊 約439・28冊 約456<small>本が多いほど強い</small></div>'
