@@ -90,7 +90,7 @@ def card(href, img, alt, w, h, label, sub, ready=True):
     if not ready:
         return None
     th = ((f'<span class="sk-th sk-img"><img src="{{{{root}}}}img/pawaque/{img}" alt="{e(alt)}" width="{w}" height="{h}"></span>' if img
-           else '<span class="sk-th">画像準備中</span>')
+           else '<span class="sk-th"></span>')   # 画像が無い時は空の枠（2026-11-29）
           + f'<span class="sk-l">{label}</span>{upd_tag(href)}<span class="sk-s">{sub}</span>')
     if href == CUR:
         return f'    <span class="sk-c sk-cur" aria-current="page">{th}<span class="sk-now">表示中のページ</span></span>'

@@ -28,6 +28,12 @@ chars = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "pawa-
 pub = ADSENSE_CLIENT.replace("ca-", "")
 
 
+# AdSense のコードを入れないページ（2026-11-29 管理人）：作りかけ・中身の無いページには広告コードを入れない。
+# noindex のページ（準備中のイベキャラ・原稿待ち・過去のガチャなど）は自動で外し、noindex が外れれば自動で入る。
+# 404 とお問い合わせは中身が無い・操作用のページなので常に外す。トップには残す（所有権の確認に使っている）。
+NO_AD_PAGES = {"404.html", "contact/"}
+
+
 def adsense_head():
     if not ADSENSE_CLIENT:
         return ""
@@ -397,7 +403,7 @@ for meta, body in _parsed:
     # noindex_until: 2026-11-26T14:00（日本時間）と書くと、その時刻より前のビルドだけ noindex（2026-11-25 管理人「noindexは自動で外れるようにして」）
     noindex = meta.get("noindex") == "yes" or (bool(meta.get("noindex_until")) and _NOW_JST < meta["noindex_until"])
     rep = {"title": meta["title"], "description": meta["description"], "canonical": f"{SITE_URL}/{path}",
-           "robots": '<meta name="robots" content="noindex">' if noindex else "", "adsense_head": adsense_head(),
+           "robots": '<meta name="robots" content="noindex">' if noindex else "", "adsense_head": "" if (noindex or path in NO_AD_PAGES) else adsense_head(),
            "analytics_note": analytics_note(), "head_extra": ga_head() + '<meta name="google-site-verification" content="ZgxID967oum-2Mm1F5BCX9gvQE_vNl2ZDbXXWfyYP10" />', "nav": nav, "scripts": scripts, "operator": OPERATOR, "operator_intro": OPERATOR_INTRO,
            "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": ad_block(), "gacha_cards": _gacha_cards, "pawaque_cards": pq_cards(), "pawaque_tips_cards": pq_cards(True),
            "og_image": og_image(meta, path)}
@@ -506,4 +512,23 @@ if ADSENSE_CLIENT:
 if CUSTOM_DOMAIN:
     (out / "CNAME").write_text(CUSTOM_DOMAIN + "\n", encoding="utf-8")
 (out / ".nojekyll").write_text("", encoding="utf-8")
+# 広告コードの最終チェック（2026-11-29 管理人「これから作るページのルールも厳格化しろ」）：
+# 広告コードを入れてよいのは、①検索に出す（noindex でない）②404・お問い合わせでない ③作りかけの文字が無い、の3つを全部満たすページだけ。
+# ①②は上の adsense_head の所で外している。ここで③を見て、作りかけの文字が残るページからは広告コードを自動で外す（警告も出す）。
+# 作りかけの文字を消せば、次の build で自動で広告コードが戻る。
+_WIP_WORDS = ("原稿待ち", "管理人の原稿", "準備中です", "画像準備中", "（準備中）")
+_AD_LINES = (f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n',
+             f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>')
+for _f in sorted(out.rglob("*.html")):
+    _h = _f.read_text(encoding="utf-8")
+    if "pagead2" not in _h:
+        continue
+    _m = re.search(r"<main.*?</main>", _h, re.S)
+    _t = re.sub(r"<[^>]+>", "", re.sub(r"<script.*?</script>|<style.*?</style>", "", _m.group(0) if _m else _h, flags=re.S))
+    _hit = [w for w in _WIP_WORDS if w in _t]
+    if _hit:
+        for _l in _AD_LINES:
+            _h = _h.replace(_l + "\n", "").replace(_l, "")
+        _f.write_text(_h, encoding="utf-8")
+        print(f"【作りかけチェック】{_f.relative_to(out).as_posix()} に {'・'.join(_hit)} があるので広告コードを外しました")
 print(f"docs/ を作りました（{len(urls)}ページ）")
