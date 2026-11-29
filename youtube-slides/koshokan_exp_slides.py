@@ -81,7 +81,8 @@ S.append(("本なしで入る量（例）", page('<div class="row">' + shot("bas
 sousu = [["8冊（初期）","約4110","―"],["20冊","約4501","約+9.5%"],["30冊","約4826","約+17%"],["40冊","約5152",'<span class="b">約+25%</span>']]
 S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メンタル以外の経験点","8冊と比べて"], sousu, 54) +
     '<div class="pts" style="font-size:46px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える<small>40冊まで上限なし</small></div>'
-    '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>', "本の総数（書庫＋ポスト）")))
+    '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>'
+    '<div style="font-size:46px;font-weight:800;text-align:center;color:#d62828">指南書の経験点は、本の総数では増えない</div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・年中無キュン中") +
     '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:40px">「1冊ごとの約16」を何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
     tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 40) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
