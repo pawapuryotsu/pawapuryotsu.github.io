@@ -62,11 +62,11 @@
     },
     {
       "キー": "gimmick_detail",
-      "名前": "ギミック詳細検証",
+      "名前": "練習経験点の検証",
       "説明": "",
       "画像": "img/success/koshokan_exp/thumb.jpg",
       "準備OK": true,
-      "表示名": "ギミック<span class=\"cp-nw\">詳細検証</span>"
+      "表示名": "練習経験点<span class=\"cp-nw\">の検証</span>"
     },
     {
       "キー": "tachimawari",
