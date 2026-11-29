@@ -94,7 +94,7 @@ S.append(("本の総数経験点アップ", page('<div class="row">' + shot("sou
     tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 36) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
 S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "守備で技術+6（<span class=\"b\">一致</span>）<br>技術 +13249<br><small style=\"font-size:32px\">本なしの分 2137 ＋ <span class=\"b\">本の分 11112</span></small>").replace(IMG + "match_ok", DECO + "match_ok").replace("<img ", "<img style=\"max-height:420px\" ") +
     shot("match_non", "守備で筋力+6（<span class=\"r\">不一致</span>）<br>筋力 +5554<br><small style=\"font-size:32px\">本なしの分 0 ＋ <span class=\"r\">本の分 5554</span></small>").replace(IMG + "match_non", DECO + "match_non").replace("<img ", "<img style=\"max-height:420px\" ") + '</div>'
-    '<div class="big" style="margin-top:10px;font-size:48px">本の分 一致 11112 ／ <span class="r">不一致 5554（半分）</span></div>', "稼げない経験点は指南書の精神経験点アップなどの分が半分")))
+    '<div class="big" style="margin-top:10px;font-size:48px">本の分 一致 11112 ／ <span class="r">不一致 5554（半分）</span></div>', "稼げない経験点は指南書の経験点が半分")))
 S.append(("指南書の補足", page('<div class="two">' +
     shot("add_same", "同じ経験点の本は足す<br>精神+1と精神+6で<span class=\"b\">+7</span>").replace(IMG + "add_same", DECO + "add_same").replace("<img ", "<img style=\"max-height:600px\" ") +
     shot("all_types", "「ALL+3」＝全部の経験点に<span class=\"b\">+3</span><br>本の無い敏捷・技術にも +2830").replace(IMG + "all_types", DECO + "all_types").replace("<img ", "<img style=\"max-height:600px\" ") +
