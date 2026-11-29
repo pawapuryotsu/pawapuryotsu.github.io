@@ -87,10 +87,10 @@ S.append(("本なしで入る量（例）", page('<div class="row">' + shot("bas
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
 sousu = [["8冊（初期）","約4110","―"],["20冊","約4501","約+9.5%"],["30冊","約4826","約+17%"],["40冊","約5152",'<span class="b">約+25%</span>']]
 S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","本なしで入る量<br>（メンタル以外の<br>練習1回の合計）","8冊と比べて"], sousu, 46) +
-    '<div class="pts" style="font-size:40px;flex:0 0 470px"><div class="pt">2055の所は<br><span class="b">1冊ごとに約16</span><br>増える<small>40冊まで上限なし</small></div>'
+    '<div class="pts" style="font-size:40px;flex:0 0 470px"><div class="pt">練習1回の合計で<br><span class="b">1冊ごとに約32</span><br>増える<small>40冊まで上限なし</small></div>'
     '<div class="pt">書庫＋ポストの<br>合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>', "本の総数で本なしで入る量が増える")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("sousu_only", "熱狂フィーバー+12・42冊<br>筋力練習（5人）").replace(IMG + "sousu_only", DECO + "sousu_only").replace("<img ", "<img style=\"max-height:640px\" ") +
-    '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:36px">「1冊ごとの約16」を<br>何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
+    '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:36px">本の総数で増える分を<br>何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
     tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 36) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
 S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打撃で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12208<br><small style=\"font-size:32px\">本なしの分 約880 ＋ <span class=\"b\">本の分 約11330</span></small>").replace(IMG + "match_ok", DECO + "match_ok").replace("<img ", "<img style=\"max-height:420px\" ") +
     shot("match_non", "打撃で敏捷+6（<span class=\"r\">不一致</span>）<br>敏捷 +5447<br><small style=\"font-size:32px\">本なしの分 0 ＋ <span class=\"r\">本の分 5447</span></small>").replace(IMG + "match_non", DECO + "match_non").replace("<img ", "<img style=\"max-height:420px\" ") + '</div>'
