@@ -68,7 +68,7 @@ S.append(("練習画面の見方", page('<div class="row">' + shot("screen", "�
     '<div class="pt"><span class="o">2つ目（橙）</span>＝ギミック分<small>指南書などの効果で増える経験点</small></div>'
     '<div class="pt">本が無くても入る<small>元からもらえる経験点だけ<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
 S.append(("計算式", page('<div class="row" style="flex-direction:column;justify-content:center;gap:50px">'
-    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × 1点あたりの量）<br>× 人数 × やる気 × 練習効果アップ × 練習Lv<br>× <span class="o">デッキの倍率</span></div>'
+    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × 1点あたりの量）<br>× 人数 × やる気 × 年中無キュン × 練習Lv<br>× <span class="o">デッキの倍率</span></div>'
     '<div style="font-size:44px;font-weight:800;text-align:center">メインデッキ無しの130枚以上の画面で、差は数点</div></div>', "計算式（結論）")))
 base = [["打撃","820","―","2055","1230"],["筋力","2055","―","―","2055"],["走塁","2055","2055","―","―"],
         ["肩力","2055","1230","820","―"],["守備","―","820","2055","1230"],["メンタル","―","―","410","2055"]]
@@ -84,7 +84,7 @@ S.append(("本の総数", page('<div class="row">' +
     '<div style="display:flex;gap:30px">' + tbl(["本の総数","2055の段"], sousu[:6], 46) + tbl(["本の総数","2055の段"], sousu[6:], 46) + '</div>'
     '<div class="pts" style="font-size:48px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える</div>'
     '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div><div class="pt">40冊まで上限なし</div></div></div>', "本の総数（書庫＋ポスト）")))
-S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・練習効果アップ中") +
+S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・年中無キュン中") +
     '<div class="pts" style="font-size:44px"><div class="pt">「1冊ごとの約16」を<br>何倍にもする<small>熱狂フィーバー・呪物の歴史</small></div>'
     '<div class="pt">1点あたり 26冊 約423<br>27冊 約439・28冊 約456<small>本が多いほど強い</small></div>'
     '<div class="pt">本の無い筋力にも <span class="b">+5497</span></div></div></div>', "本の総数経験点アップ")))
@@ -99,9 +99,13 @@ S.append(("指南書の補足", page('<div class="pts" style="justify-content:ce
 S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
 bai = [["やる気 絶不調","約0.98倍"],["やる気 不調","約0.99倍"],["やる気 普通","1倍"],["やる気 好調","約1.01倍"],["やる気 絶好調","約1.02倍"],
-       ["練習効果アップ（年中無キュン）",'<span class="b">約1.30倍</span>'],["練習Lv1","1倍"],["練習Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
+       ["練習Lv1","1倍"],["練習Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
 S.append(("倍率", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["条件","ギミック分の倍率"], bai, 46) +
-    '<div style="font-size:40px;font-weight:800">やる気は素点（黄）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習効果アップ・練習Lv")))
+    '<div style="font-size:40px;font-weight:800">やる気は素点（黄）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習Lv")))
+S.append(("年中無キュン", page('<div class="row" style="flex-direction:column;justify-content:center;gap:40px">'
+    '<div class="big" style="font-size:72px">年中無キュン（練習効果アップ）<br>ギミック分 <span class="b">約1.30倍</span></div>'
+    '<div class="pts" style="flex:none;font-size:46px"><div class="pt">やる気は最大 約1.02倍・練習Lv5でも1.04倍 → <span class="b">非常に強力</span></div>'
+    '<div class="pt">読んだ<span class="b">次のターンから</span>効く<small>イベキャラのボーナスの「練習効果アップ」とは別の効果</small></div></div></div>', "年中無キュンは非常に強力")))
 S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
     '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
     '<div class="pt">本なしで入る量は約0.1倍<small>8冊なら約200 → 改の敏捷 +202</small></div>'
@@ -131,7 +135,7 @@ S.append(("まとめ", page('<div class="pts" style="justify-content:center;font
     '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える<small>平均200%で約1.4倍</small></div>'
     '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える<small>平均35で約1.35倍・コツと足し算</small></div>'
     '<div class="pt">練習と同じ種類の本は<span class="b">2倍</span>・本は多いほど少し増える</div>'
-    '<div class="pt">練習効果アップ <span class="b">約1.30倍</span><small>やる気・練習Lv・人数の差は小さめ</small></div></div>', "まとめ")))
+    '<div class="pt">年中無キュン <span class="b">約1.30倍</span><small>やる気・練習Lv・人数の差は小さめ</small></div></div>', "まとめ")))
 
 WORK = Path(tempfile.mkdtemp())
 OUT = DEST / "koshokan_exp"

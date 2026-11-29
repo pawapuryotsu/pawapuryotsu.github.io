@@ -95,5 +95,5 @@ ranking.json に無いTier表（過去の月のランキングの画像など）
 ページを直したら流し直せばスライドも同じになる。どのブロックを何枚目にするかは SLIDES の表で決める。
 
 ## 古書館高校 練習経験点のしくみ（ギミック詳細検証ページの要点）
-`python3 youtube-slides/koshokan_exp_slides.py /mnt/project-files/youtube-slides` → koshokan_exp/kexp_01.png〜kexp_18.png と order.txt（14〜18はメインデッキの章）。
+`python3 youtube-slides/koshokan_exp_slides.py /mnt/project-files/youtube-slides` → koshokan_exp/kexp_01.png〜kexp_19.png と order.txt（12は年中無キュン、15〜19はメインデッキの章）。
 画像は src/img/success/koshokan_exp/ を使う。数値はページ（success-koshokan-gimmick-detail.html）と同じにしてあるので、ページを直したらこのスクリプトの数値も合わせる。
