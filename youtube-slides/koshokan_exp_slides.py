@@ -18,7 +18,7 @@ FACE = f"@font-face{{font-family:'Ruika09';src:url('{RUIKA.as_uri()}')}}" if RUI
 FONT = '<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800;900&display=swap" rel="stylesheet">'
 CSS = FACE + """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea url("""+DECO+"""koshokan_bg.png) center/cover no-repeat;font-family:'Ruika09','M PLUS 1p',sans-serif;font-synthesis:none;color:#14233a}
+body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea url("""+DECO+"""koshokan_bg_white.png) center/cover no-repeat;font-family:'Ruika09','M PLUS 1p',sans-serif;font-synthesis:none;color:#14233a}
 .title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 24px rgba(255,255,255,.9)}
 .logo{position:absolute;left:6px;top:2px;height:146px;z-index:5;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 .cover .logo{left:50%;top:150px;height:330px;transform:translateX(-50%)}
