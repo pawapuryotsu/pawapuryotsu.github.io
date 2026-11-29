@@ -99,7 +99,7 @@ S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075
 bai = [["やる気 絶不調","約0.98倍"],["やる気 不調","約0.99倍"],["やる気 普通","1倍"],["やる気 好調","約1.01倍"],["やる気 絶好調","約1.02倍"],
        ["練習Lv1","1倍"],["練習Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
 S.append(("倍率", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["条件","ギミック分の倍率"], bai, 46) +
-    '<div style="font-size:40px;font-weight:800">やる気は素点（黄）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習Lv")))
+    '<div style="font-size:36px;font-weight:800;line-height:1.5">やる気は素点（黄）には大きく効く（絶好調で約1.10倍）<br><span class="r">終盤は1ターン10万点以上 → 累積で数万点の差／不眠症・サボりぐせは1回で2段階ダウン</span></div></div>', "やる気・練習Lv")))
 S.append(("年中無キュン", page('<div class="row" style="flex-direction:column;justify-content:center;gap:40px">'
     '<div class="big" style="font-size:72px">年中無キュン（練習効果アップ）<br>ギミック分 <span class="b">約1.30倍</span></div>'
     '<div class="pts" style="flex:none;font-size:46px"><div class="pt">やる気は最大 約1.02倍・練習Lv5でも1.04倍 → <span class="b">非常に強力</span></div>'
