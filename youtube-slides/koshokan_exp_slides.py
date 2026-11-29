@@ -108,7 +108,7 @@ lv = [["Lv1","1倍"],["Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
 S.append(("練習Lv", page('<div class="row" style="justify-content:center">' + tbl(["練習Lv","ギミック分の倍率"], lv, 60) + '</div>', "練習Lv")))
 S.append(("年中無キュン", page('<div class="row" style="flex-direction:column;justify-content:center;gap:40px">'
     '<div class="big" style="font-size:72px">年中無キュン（練習効果アップ）<br>ギミック分 <span class="b">約1.30倍</span></div>'
-    '<div class="pts" style="flex:none;font-size:46px"><div class="pt">やる気は最大 約1.02倍・練習Lv5でも1.04倍 → <span class="b">非常に強力</span></div>'
+    '<div class="pts" style="flex:none;font-size:46px">'
     '<div class="pt">読んだ<span class="b">次のターンから</span>効く<small>イベキャラのボーナスの「練習効果アップ」とは別の効果</small></div></div></div>', "年中無キュンは非常に強力")))
 S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
     '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
@@ -137,11 +137,11 @@ S.append(("キャラの分", page('<div class="row">' + shot("deck_one", "曙（
     '<div style="flex:1;min-width:0">' + tbl(["来たキャラ1人","上乗せ"], chara, 40).replace("<table ", '<table class="wide" ') + '</div></div>'
     '<div style="font-size:38px;font-weight:800;text-align:center">2人以上そろうと計算より少し下がる／Supportは数えない</div>', "練習に来たデッキキャラの分")))
 S.append(("まとめ", page('<div class="pts" style="justify-content:center;font-size:42px;gap:14px">'
-    '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える<small>平均200%で約1.4倍</small></div>'
-    '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える<small>平均35で約1.35倍・コツと足し算</small></div>'
+    '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える</div>'
+    '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える</div>'
     '<div class="pt">デッキキャラが練習に来ると<span class="b">さらに上乗せ</span></div>'
-    '<div class="pt">もともと稼げない経験点は<span class="r">指南書の経験点が半分</span><small>本の総数が多いほど少しずつ増える</small></div>'
-    '<div class="pt">年中無キュン <span class="b">約1.30倍</span><small>やる気・練習Lv・人数は小さめだが影響あり／イベキャラのLv・PSR/SRは関係なし</small></div></div>', "まとめ")))
+    '<div class="pt">もともと稼げない経験点は<span class="r">指南書の経験点が半分</span></div>'
+    '<div class="pt">年中無キュン <span class="b">約1.30倍</span></div></div>', "まとめ")))
 
 WORK = Path(tempfile.mkdtemp())
 OUT = DEST / "koshokan_exp"
