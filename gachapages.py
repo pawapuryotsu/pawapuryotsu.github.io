@@ -282,7 +282,7 @@ def generate(src):
     cards.sort(key=lambda x: x[0], reverse=True)   # 新しいガチャを上に
     past_rows.sort(key=lambda x: (x[0] is not None, x[0] or 0, x[1]["id"]), reverse=True)   # 過去のガチャは終了日時が新しい順（2026-11-25 管理人）
     pages.append(_past_page(past_rows))
-    now = [c for _, ended, c in cards if not ended] + [PAST_CARD]
+    now = [c for _, ended, c in cards if not ended] + ([] if PAST_NOINDEX else [PAST_CARD])   # 検索に出さない間は「過去のガチャ」へのカードを出さない（2026-11-29）
     return pages, "\n  ".join(now)
 
 

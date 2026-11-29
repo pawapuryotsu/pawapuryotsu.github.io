@@ -529,7 +529,7 @@ def combo_html(x, root, me=None):
         t = e(n)
         if n == me or (isinstance(me, (list, tuple)) and n in me):
             t = f"<b>{t}</b>"
-        elif n in _BASE_PID:
+        elif n in _BASE_PID and f"chars/{_BASE_PID[n]}/" in CHAR_PATHS.values():   # 検索に出さない（作りかけの）ページへはリンクしない（2026-11-29）
             t = f'<a href="{root}chars/{_BASE_PID[n]}/">{t}</a>'
         return f'<span class="cp-nw">{t}</span>'
     basic = ('<table class="cp-basic"><tbody>'
@@ -944,6 +944,8 @@ def generate(chars_path, src, decks, noindex=True):
         tf = next((f for f in (src / "chars" / "texts").glob("*.json") if json.loads(f.read_text(encoding="utf-8")).get("name") == name), None)
         if pid in hide or (pid not in keep and has_no_events(c, json.loads(tf.read_text(encoding="utf-8")) if tf else {}, config)):
             _HIDDEN_NAMES.add(name)
+    for _n in _HIDDEN_NAMES:   # 検索に出さない（作りかけの）キャラページへはリンクしない（ランキング・デッキ・コンボなど全部。2026-11-29 管理人）
+        CHAR_PATHS.pop(_n, None)
     for pid, name in config["公開するキャラ"].items():
         if not re.fullmatch(r"\d{4}", pid):
             raise SystemExit(f"ページ番号は4桁の数字にしてください: {pid}")
@@ -1369,7 +1371,7 @@ def ranking_pages(items, config, chars, chars_path):
                 # 名前は「・」「=」の後でだけ折り返す（リムル=テンペスト など）
                 label = (f'<small>[{e(c["二つ名"])}]</small>' if c.get("二つ名") else "") + f'<span{" class=lg" if len(c["苗字"] + (c["名前"] or "")) > 6 else ""}>{"".join(f"<b>{e(w)}</b>" for w in re.findall(r"[^・=]+[・=]?", c["苗字"] + (c["名前"] or "")))}</span>'
                 why = x.get("理由", [])
-                href = f' href="../../chars/{pid}/"' if pid else ""   # アイコンを押すとそのキャラのページへ（ページがまだ無いキャラはリンクなし）
+                href = f' href="../../chars/{pid}/"' if pid and nm not in _HIDDEN_NAMES else ""   # アイコンを押すとそのキャラのページへ（ページがまだ無い・検索に出さない作りかけのキャラはリンクなし、2026-11-29）
                 tag = "a" if href else "div"
                 # 目印：●高校キャラ（そのランキングの学園に所属・青）、☆至高（至高のスターター／リリーバー／クローザーが取れる・赤）
                 marks = ""
