@@ -131,11 +131,11 @@ deck = ranking(lambda ki, ko: ((ko - 150) * 0.81 + (ki - 23) * 2.95) / 6)
 here_ = ranking(lambda ki, ko: max(0, ki - 20) * 0.55 + kotsu_here(ko))
 
 
-def section(sid, title, lead, notes, data, kind):
-    labs = [x[0] for x in LVS] + [ALL]
+def section(sid, title, lead, formula, notes, data, kind):
+    labs = [ALL] + [x[0] for x in LVS]   # 「全部」を一番左・最初に選択（2026-11-29 管理人）
     tabs = "".join(f'<button type="button" class="xr-tab{" on" if i == 0 else ""}" data-lv="{lab}">{lab}</button>' for i, lab in enumerate(labs))
     panes = "".join(f'<div class="xr-pane" data-lv="{lab}"{"" if i == 0 else " hidden"}>{table(data[lab], kind, lab == ALL)}</div>' for i, lab in enumerate(labs))
-    return (f'<h3 class="sm-h" id="{sid}">{title}</h3>\n<p>{lead}</p>\n<div class="xr-box" data-sec="{sid}"><div class="xr-tabs">{tabs}</div>{panes}</div>\n'
+    return (f'<h3 class="sm-h" id="{sid}">{title}</h3>\n<p>{lead}</p>\n<div class="xr-f">{formula}</div>\n<div class="xr-box" data-sec="{sid}"><div class="xr-tabs">{tabs}</div>{panes}</div>\n'
             f'<p class="gx-note">{notes}</p>\n')
 
 
@@ -150,7 +150,7 @@ noindex: yes
 <!-- 中身は tools/success_exp_ranking.py が作る（手で書き換えない）。 -->
 <style>.xr-tabs{{display:flex;gap:6px;margin:8px 0}}.xr-tab{{flex:1;padding:8px 0;border:2px solid #1f6f3a;background:#fff;color:#1f6f3a;font-weight:700;border-radius:6px;font-size:15px}}.xr-tab.on{{background:#1f6f3a;color:#fff}}
 .xr-tbl td,.xr-tbl th{{text-align:center;vertical-align:middle;padding-left:3px;padding-right:3px}}.xr-tbl tbody th{{text-align:left}}.xr-nm{{display:flex;align-items:center;gap:6px}}.xr-nm img,.xr-noicon{{width:36px;height:36px;flex:none;border-radius:6px}}.xr-noicon{{display:inline-block;background:#e5e7eb}}
-.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
+.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
 <section class="phead"><p class="eyebrow">サクセス 古書館高校</p><h1><span class="mk"><i>練習経験点を増やすイベキャラ</i></span></h1><p>古書館高校で、メインデッキに入れると<span class="cp-nw">練習経験点を大きく増やす</span><span class="cp-nw">イベキャラのランキングです。</span></p></section>
 <div class="prose">
   <p>古書館高校では、メインデッキのイベキャラの<b>基礎ボーナス</b>と<b>コツイベントボーナス</b>で、練習のギミック分（指南書などの効果で増える経験点）が増えます。増え方は2つあるので、2部門に分けています。</p>
@@ -158,9 +158,9 @@ noindex: yes
     <li><b>デッキに入れるだけで付く分</b>：デッキ6人の平均で決まる分です。どの練習にも付きます。</li>
     <li><b>練習に来た時の分</b>：そのキャラが練習に来た時だけ足される分です。</li>
   </ul>
-  <p>ボーナスの値は、PSR50（覚醒をすべて含む）・SR45・SR35 のボタンで切り替えられます。「全部」は3つをまぜたランキングで、PSR覚醒で基礎・コツが付くキャラは PSR46・PSR40 も入れています。同じキャラでLvが違ってもボーナスが同じ時は1行にまとめて、Lvを並べています。各部門の上位{TOP}人を載せています。投手の練習しか得意練習に持たないキャラは除いています。</p>
-{section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。（コツイベントボーナス−150）×0.81%÷6 ＋（基礎ボーナス−23）×2.95%÷6 で計算しています。", "※平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ")}
-{section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。基礎ボーナスは20を超えた分1につき+0.55%、コツイベントボーナスは測った表の値（140%で+1.8%、200%で+9.8%、250%で+17%など）です。", "※測った値の間のコツイベントボーナスは、前後の値を直線でつないで計算しています。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
+  <p>最初は「全部」（PSR50・SR45・SR35 をまぜたランキング）を表示しています。PSR50（覚醒をすべて含む）・SR45・SR35 のボタンで、Lvごとのランキングに切り替えられます。「全部」には、PSR覚醒で基礎・コツが付くキャラの PSR46・PSR40 も入れています。同じキャラでLvが違ってもボーナスが同じ時は1行にまとめて、Lvを並べています。各部門の上位{TOP}人を載せています。投手の練習しか得意練習に持たないキャラは除いています。</p>
+{section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス−150）</span><span class='cp-nw'>×0.81%÷6</span><br><span class='cp-nw'>＋（基礎ボーナス−23）</span><span class='cp-nw'>×2.95%÷6</span>", "※平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ")}
+{section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。", "<b>計算式</b><br><span class='cp-nw'>（基礎ボーナス−20）</span><span class='cp-nw'>×0.55%</span><br><span class='cp-nw'>＋コツイベントボーナスの分</span><br><small>（140%で+1.8%、200%で+9.8%、250%で+17%など、測った値）</small>", "※測った値の間のコツイベントボーナスは、前後の値を直線でつないで計算しています。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
   <p class="gx-note">※基礎ボーナスは筋力・敏捷・技術・精神ボーナスの合計です。</p>
 </div>
 <script>document.querySelectorAll('.xr-box').forEach(function(b){{b.querySelectorAll('.xr-tab').forEach(function(t){{t.addEventListener('click',function(){{b.querySelectorAll('.xr-tab').forEach(function(x){{x.classList.toggle('on',x===t)}});b.querySelectorAll('.xr-pane').forEach(function(p){{p.hidden=p.getAttribute('data-lv')!==t.getAttribute('data-lv')}})}})}})}})</script>
