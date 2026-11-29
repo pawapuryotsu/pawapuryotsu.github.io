@@ -83,9 +83,8 @@ S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メン
     '<div class="pts" style="font-size:46px"><div class="pt"><span class="b">1冊ごとに約16</span> 増える<small>40冊まで上限なし</small></div>'
     '<div class="pt">書庫＋ポストの合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("jubutsu", "呪物の歴史+18・27冊・年中無キュン中") +
-    '<div class="pts" style="font-size:44px"><div class="pt">「1冊ごとの約16」を<br>何倍にもする<small>熱狂フィーバー・呪物の歴史</small></div>'
-    '<div class="pt">1点あたり 26冊 約423<br>27冊 約439・28冊 約456<small>本が多いほど強い</small></div>'
-    '<div class="pt">本の無い筋力にも <span class="b">+5497</span></div></div></div>', "本の総数経験点アップ")))
+    '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:40px">「1冊ごとの約16」を何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
+    tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 40) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
 S.append(("一致・不一致", page('<div class="two">' + shot("match", "走塁で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12995") +
     shot("ppl1", "筋力で敏捷+7（不一致）<br>敏捷 +6294") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px">1点あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "もともと稼げない経験点は本が半分")))
@@ -125,8 +124,9 @@ S.append(("デッキ全体の分", page('<div class="two" style="gap:80px">' + t
 S.append(("足し算", page('<div class="row">' + shot("deck_none", "誰もいない走塁　筋力 2055 → 3695") +
     '<div class="pts" style="font-size:46px"><div class="pt">コツと基礎は<span class="b">足し算</span><small>掛け算ではない</small></div>'
     '<div class="pt">コツ平均約231% → +65%<br>基礎平均28 → +14%<br>合計 <span class="b">+80%（約1.80倍）</span></div></div></div>', "コツと基礎は足し算")))
-chara = [["いるだけ","1人目 +0.6%<br>2人目から +1.25%ずつ"],["基礎ボーナス","20超え 1ごとに +0.55%"],
-         ["コツ 140%","+1.8%"],["コツ 160%","+4.3%"],["コツ 200%","+9.8%"],["コツ 250%",'<span class="b">+17%</span>']]
+chara = [["基礎ボーナス","20超え 1ごとに +0.55%"],
+         ["コツ 140%","+1.8%"],["コツ 160%","+4.3%"],["コツ 200%","+9.8%"],["コツ 250%",'<span class="b">+17%</span>'],
+         ["いるだけ","1人目 +0.6%<br>2人目から +1.25%ずつ"]]
 S.append(("キャラの分", page('<div class="row">' + shot("deck_one", "曙（基礎30・コツ260%） 約+24%").replace('class="shot"','class="shot" style="max-height:640px"').replace('<img ','<img style="max-height:560px" ') +
     '<div style="flex:1;min-width:0">' + tbl(["来たキャラ1人","上乗せ"], chara, 40).replace("<table ", '<table class="wide" ') + '</div></div>'
     '<div style="font-size:38px;font-weight:800;text-align:center">2人以上そろうと計算より少し下がる／Supportは数えない</div>', "練習に来たデッキキャラの分")))
