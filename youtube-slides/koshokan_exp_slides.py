@@ -9,14 +9,17 @@ HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 DEST = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out"
 IMG = (SITE / "src/img/success/koshokan_exp").as_uri() + "/"
+DECO = (HERE / "img").as_uri() + "/"  # 背景画・ロゴ（管理人提供 2026-11-29）
 TITLE = "古書館高校 練習経験点のしくみ"
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800;900&display=swap" rel="stylesheet">'
 CSS = """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'M PLUS 1p',sans-serif;color:#14233a}
-.title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;white-space:nowrap}
-.panel{position:absolute;left:100px;top:118px;width:1720px;height:942px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:36px 60px;overflow:hidden;display:flex;flex-direction:column}
+body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea url("""+DECO+"""koshokan_bg.png) center/cover no-repeat;font-family:'M PLUS 1p',sans-serif;color:#14233a}
+.title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;white-space:nowrap;text-shadow:0 0 6px #fff,0 0 14px #fff,0 0 24px rgba(255,255,255,.9)}
+.logo{position:absolute;left:6px;top:2px;height:146px;z-index:5;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
+.cover .logo{left:50%;top:150px;height:330px;transform:translateX(-50%)}
+.panel{position:absolute;left:100px;top:118px;width:1720px;height:942px;background:rgba(255,255,255,.9);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:36px 60px;overflow:hidden;display:flex;flex-direction:column}
 .panel h2{font-weight:900;font-size:60px;line-height:1.2;padding-left:26px;border-left:14px solid #2e7d32;margin-bottom:26px;white-space:nowrap}
 .b{color:#1a5fd0}.o{color:#e8730c}.r{color:#d6303a}.g{color:#2e7d32}.y{color:#a87900}
 .row{flex:1;display:flex;gap:50px;align-items:center;min-height:0}
@@ -36,7 +39,7 @@ td.n{color:#bbb}
 table.wide{width:100%;table-layout:auto}table.wide td{white-space:nowrap}
 .two{flex:1;display:flex;gap:60px;justify-content:center;align-items:flex-start;min-height:0}
 .two .shot img{max-height:500px}.two .shot{height:auto}
-.cover .panel{justify-content:center;align-items:center;text-align:center}
+.cover .panel{justify-content:flex-end;align-items:center;text-align:center;padding-bottom:80px}
 .cover h1{font-size:118px;font-weight:900;line-height:1.3}.cover h1 small{display:block;font-size:64px;color:#2e7d32}
 .cover p{font-size:52px;font-weight:800;margin-top:50px;line-height:1.6}
 .cover .title{display:none}
@@ -50,7 +53,7 @@ FIT_JS = """<script>window.fit=()=>{const h=document.querySelector('.panel h2');
 def page(inner, head=None, cls=""):
     h = f"<h2>{head}</h2>" if head else ""
     return (f'<!doctype html><html><head><meta charset="utf-8">{FONT}<style>{CSS}</style>{FIT_JS}</head>'
-            f'<body class="{cls}"><div class="title">{TITLE}</div><div class="panel">{h}{inner}</div></body></html>')
+            f'<body class="{cls}"><img class="logo" src="{DECO}koshokan_logo.png"><div class="title">{TITLE}</div><div class="panel">{h}{inner}</div></body></html>')
 
 def shot(name, cap=""):
     c = f'<div class="cap">{cap}</div>' if cap else ""
