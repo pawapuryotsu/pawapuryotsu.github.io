@@ -531,4 +531,16 @@ for _f in sorted(out.rglob("*.html")):
             _h = _h.replace(_l + "\n", "").replace(_l, "")
         _f.write_text(_h, encoding="utf-8")
         print(f"【作りかけチェック】{_f.relative_to(out).as_posix()} に {'・'.join(_hit)} があるので広告コードを外しました")
+# 公開ページから作業メモ（HTML のコメント <!-- … -->）を消す（2026-11-29 管理人「はよ消せや」）。
+# 「下書き」「管理人の原稿」などのメモがページのソースに残ると、作りかけのページに見えるため。src/ のメモはそのまま残る。
+# <script>・<style> の中は触らない。
+_SKIP = re.compile(r"(<script\b.*?</script>|<style\b.*?</style>)", re.S | re.I)
+for _f in sorted(out.rglob("*.html")):
+    _h = _f.read_text(encoding="utf-8")
+    if "<!--" not in _h:
+        continue
+    _parts = _SKIP.split(_h)
+    _new = "".join(x if i % 2 else re.sub(r"[ \t]*<!--.*?-->[ \t]*\n?", "", x, flags=re.S) for i, x in enumerate(_parts))
+    if _new != _h:
+        _f.write_text(_new, encoding="utf-8")
 print(f"docs/ を作りました（{len(urls)}ページ）")

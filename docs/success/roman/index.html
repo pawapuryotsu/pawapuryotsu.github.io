@@ -56,12 +56,8 @@
 
 <main><div class="wrap" id="page">
 <nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="../../">トップ</a></li><li aria-current="page">ロマン開花學園</li></ol></nav>
-<!-- 2026-11-24 管理人「ロマン開花學園も、古書館と同様のページ形態にしたい」。古書館高校（success-koshokan.html）と同じ形。
-     リンク欄は src/success_data/roman.json → python3 tools/success_scenario_top.py src/success_data/roman.json → build。
-     概要・固定イベント・ランダムイベントは src/success_data/roman.json に入れる（推測で書かない）。2026-11-25 公開（noindex を外した）。 -->
 <section class="phead"><p class="eyebrow">サクセス</p><h1><span class="mk"><i>ロマン開花學園の攻略</i></span></h1><p>サクセス「ロマン開花學園」の攻略を<span class="cp-nw">まとめるページです。</span></p></section>
 <div class="prose">
-  <!-- SCTOP:START -->
   <section class="sk-nav" aria-label="ロマン開花學園の関連ページ">
   <p class="sk-nav-h">ロマン開花學園の攻略ページ</p>
   <div class="sk-grid sk-sp3">
@@ -74,7 +70,6 @@
   </div>
   <script>(function(){var n=Date.now();document.querySelectorAll('.sk-upd[data-end]').forEach(function(e){if(n>=Date.parse(e.getAttribute('data-end')))e.parentNode.removeChild(e)})})();</script>
   </section>
-  <!-- SCTOP:END -->
 
   <nav class="toc" aria-label="このページの目次">
   <b>もくじ</b>
@@ -88,7 +83,6 @@
   </nav>
 
   <h2 id="about">シナリオの概要</h2>
-  <!-- SCABOUT:START -->
   <table class="sa-t">
   <tbody>
     <tr><th>実装日</th><td>2026/07/30</td></tr>
@@ -99,19 +93,15 @@
     <tr><th>シナリオ<span class="cp-nw">所属キャラ</span></th><td><span class="sa-list"><span class="sa-i">大桜剛</span><span class="sa-i">朝顔かえで</span><span class="sa-i">初白百合</span></span></td></tr>
   </tbody>
   </table>
-  <!-- SCABOUT:END -->
 
   <h2 id="merit">シナリオ所属キャラを<span class="cp-nw">デッキに入れた時の恩恵</span></h2>
-  <!-- SCMERIT:START -->
   <h3 class="sm-h">メインデッキに入れた時</h3>
   <ul class="sm-l"><li>サクセス開始時、そのキャラは才能の種の代わりに心の実を持っています。</li><li><span class="tx-b tx-bold">5月1週から、開花試合でロマン開花學園と対戦できるようになります。高校金特を取得するための条件にもなっています。</span></li><li>サクセス開始時に、パワフル高校の報酬を変更できるイベントが起きます。選択肢には「精神」が必ずあり、メインデッキに入れたシナリオ所属キャラ1人ごとに下の選択肢が増えます。</li></ul>
   <table class="sg-t sm-t"><thead><tr><th>キャラ</th><th>増える選択肢</th></tr></thead><tbody><tr><th>大桜剛</th><td>筋力</td></tr><tr><th>朝顔かえで</th><td>変化球(敏捷)</td></tr><tr><th>初白百合</th><td>技術</td></tr></tbody></table>
   <h3 class="sm-h">サポートデッキに入れた時</h3>
   <ul class="sm-l"><li><span class="tx-b tx-bold">1人以上入れると、シナリオの金特のコツを取得したときに経験点が10000点×5種もらえます。高校金特は最大6回獲得出来るため、30万点プラスになります。</span></li></ul>
-  <!-- SCMERIT:END -->
 
   <h2 id="event">固定イベント</h2>
-  <!-- SCEVENT:START -->
   <details class="se-d"><summary>セクション1<span class="se-r">（8月1週〜10月4週）</span></summary>
   <table class="se-t">
   <thead><tr><th class="se-w"></th><th class="se-mae">前</th><th class="se-ato">後</th></tr></thead>
@@ -191,18 +181,14 @@
   </tbody>
   </table>
   </details>
-  <!-- SCEVENT:END -->
 
   <h2 id="random">ランダムイベント</h2>
-  <!-- SCRANDOM:START -->
   <h3 class="se-h se-h-mae">前イベント</h3>
   <section class="cp-sec sc-rnd sc-rnd-mae"><h3 class="cp-ev">へえ、そうだったんですね・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">こんなふうになりたい</th><td><div><span class="tx-b">やる気+</span></div><div>筋力+10</div><div>精神+10</div></td></tr><tr><th class="">オレたちが上書きたい</th><td><div><span class="tx-b">体力+15</span></div></td></tr></tbody></table></div><h3 class="cp-ev">早く見えたのは・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th><th>その他</th></tr></thead><tbody><tr><th class="">大桜の送球</th><td><div>大桜評価+5</div></td><td><div class="cp-t-lab">【投手】</div><div class="cp-kotsu">牽制〇<wbr>コツLv1</div><div class="cp-t-lab">【野手】</div><div class="cp-kotsu">送球<wbr>コツLv1</div></td></tr><tr><th class="">初白の帰塁</th><td><div>初白評価+5</div></td><td><div class="cp-t-lab">【投手】</div><div class="cp-kotsu">クイック<wbr>コツLv1</div><div class="cp-t-lab">【野手】</div><div class="cp-kotsu">盗塁<wbr>コツLv1</div></td></tr></tbody></table></div><h3 class="cp-ev">どこに行きたいでやんす？</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">公演</th><td><div>朝顔評価+5</div><div>精神+10</div></td></tr><tr><th class="">美術館</th><td><div>大桜評価+5</div><div>筋力+10</div></td></tr><tr><th class="">朗読会</th><td><div>初白評価+5</div><div>技術+10</div></td></tr></tbody></table></div><h3 class="cp-ev">どれにしたでやんす？</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">食事マナー</th><td><div>筋力+10</div><div>敏捷(変化球)+10</div></td></tr><tr><th class="">ビジネスマナー</th><td><div>技術+10</div><div>敏捷(変化球)+10</div></td></tr><tr><th class="">冠婚葬祭マナー</th><td><div>技術+10</div><div>精神+10</div></td></tr></tbody></table></div></section>
   <h3 class="se-h se-h-ato">後イベント</h3>
   <section class="cp-sec sc-rnd sc-rnd-ato"><h3 class="cp-ev">ああ、何しろここって・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">広いよな</th><td><div>筋力+10</div><div>敏捷(変化球)+10</div><div>精神+10</div></td></tr><tr><th class="">オシャレだよな</th><td><div><span class="tx-b">体力+15</span></div><div><span class="tx-b">やる気+1</span></div></td></tr></tbody></table></div><h3 class="cp-ev">それじゃあ・・・</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th><th>その他</th></tr></thead><tbody><tr><th class="">いつから野球を？</th><td><div>技術+10</div><div>敏捷(変化球)+10</div><div>精神+10</div></td><td></td></tr><tr><th class="">どんな選手だった？</th><td></td><td><div class="cp-t-lab">【投手】</div><div class="cp-kotsu">投打躍動<wbr>コツLv1</div><div class="cp-t-lab">【野手】</div><div class="cp-kotsu">孤高<wbr>コツLv1</div></td></tr><tr><th class="">その帽子は？</th><td></td><td><div class="cp-t-lab">【投手】</div><div class="cp-kotsu">緩急〇<wbr>コツLv1</div><div class="cp-t-lab">【野手】</div><div class="cp-kotsu">意外性<wbr>コツLv1</div></td></tr></tbody></table></div><h3 class="cp-ev">選挙ポスター</h3><p>(選択肢無し・ランダム)</p><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">大桜</th><td><div>大桜評価+5</div><div>筋力+10</div></td></tr><tr><th class="">初白</th><td><div>初白評価+5</div><div>敏捷(変化球)+10</div></td></tr><tr><th class="">朝顔</th><td><div>朝顔評価+5</div><div>精神+10</div></td></tr></tbody></table></div><h3 class="cp-ev">マンツーマンの特訓を依頼</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">なんで大桜に？</th><td><div>筋力+10</div><div>技術+10</div></td></tr><tr><th class="">大桜は大丈夫？</th><td><div>筋力+10</div><div>敏捷(変化球)+10</div></td></tr></tbody></table></div><h3 class="cp-ev">○○も一緒に来る？</h3><div class="cp-tbl-wrap"><table class="cp-tbl"><thead><tr><th></th><th>＋</th></tr></thead><tbody><tr><th class="">遠慮する</th><td><div>精神+20</div></td></tr><tr><th class="">一緒に行く</th><td><div>技術+10</div><div>敏捷(変化球)+10</div></td></tr></tbody></table></div></section>
-  <!-- SCRANDOM:END -->
 
   <h2 id="gold">シナリオ金特取得条件</h2>
-  <!-- SCGOLD:START -->
   <table class="sg-t">
   <thead><tr><th>入手条件</th><th>入手金特</th></tr></thead>
   <tbody>
@@ -215,7 +201,6 @@
   </tbody>
   </table>
   <p class="sg-note">※シナリオ所属キャラをメインデッキにセットするのが条件</p>
-  <!-- SCGOLD:END -->
 </div>
 
 </div></main>
