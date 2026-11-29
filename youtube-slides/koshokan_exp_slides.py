@@ -96,7 +96,7 @@ S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打
     shot("match_non", "打撃で敏捷+6（<span class=\"r\">不一致</span>）<br>敏捷 +5447<br><small style=\"font-size:32px\">本なしの分 0 ＋ <span class=\"r\">本の分 5447</span></small>").replace(IMG + "match_non", DECO + "match_non").replace("<img ", "<img style=\"max-height:420px\" ") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の経験点が半分")))
 S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
-    '<div class="pt">アイコンの下の数字＝点数<small>本のレベルはこの数字を通してだけ効く</small></div>'
+    '<div class="pt">アイコンの下の数字＝点数</div>'
     '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で18点</small></div>'
     '<div class="pt">「+3 全種類」＝全部の経験点に3点<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
     '<div class="pt">叩き上げの強化は強化後の点数で入る</div></div>', "指南書の点数")))
