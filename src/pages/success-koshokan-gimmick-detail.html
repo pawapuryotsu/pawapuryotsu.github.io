@@ -1,6 +1,6 @@
 <!--
-title: 古書館高校（こしょかん）のギミック詳細検証｜練習経験点の計算式・本の総数・指南書の効果｜パワプロアプリ攻略ベース
-description: パワプロアプリのサクセス「古書館高校」の練習経験点が、指南書・本の総数・練習の人数・やる気・練習効果アップ・練習Lv・練習改革でどれだけ増えるのかを、130枚以上の練習画面から検証したページです。
+title: 古書館高校（こしょかん）のギミック詳細検証｜練習経験点の計算式・メインデッキ・本の総数・指南書の効果｜パワプロアプリ攻略ベース
+description: パワプロアプリのサクセス「古書館高校」の練習経験点が、メインデッキの基礎ボーナス・コツイベントボーナス、指南書・本の総数・練習の人数・やる気・練習効果アップ・練習Lv・練習改革でどれだけ増えるのかを、340枚以上の練習画面から検証したページです。
 path: success/koshokan/gimmick_detail/
 nav: koshokan
 crumb: ギミック詳細検証
@@ -8,8 +8,16 @@ crumb: ギミック詳細検証
 <section class="phead"><p class="eyebrow">サクセス 古書館高校</p><h1><span class="mk"><i>ギミック詳細検証</i></span></h1><p>古書館高校の練習経験点が<span class="cp-nw">どう増えるのかを</span><span class="cp-nw">検証したページです。</span></p></section>
 <div class="prose">
   <style>.gx-toc ol{columns:2;column-gap:16px}.gx-toc li{break-inside:avoid}@media (max-width:600px){.gx-toc ol{columns:1}}.prose .gx-shot{margin:8px auto 4px;max-width:375px}.prose .gx-shot img{display:block;width:100%;height:auto;border-radius:6px}.prose .gx-cap{max-width:375px;margin:0 auto 14px;font-size:14px;color:#3c4a5c}.prose .gx-two{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}.prose .gx-two figure{flex:1 1 0;max-width:280px;margin:0}.prose .gx-two img{display:block;width:100%;height:auto;border-radius:6px}.prose .gx-two figcaption{font-size:13px;text-align:center;font-weight:700;margin-top:2px}.prose .gx-box{border:2px solid #1a5fd0;border-radius:8px;padding:10px 12px;margin:8px 0 14px;background:#f5f9ff;font-weight:700;line-height:1.7}.prose .gx-box p{margin:0}.prose .gx-note{font-size:14px;color:#5b6676}.gx-tbl th{white-space:nowrap}.gx-tbl td{text-align:center}.gx-o{color:#c2570c;font-weight:700}.gx-b{color:#1a5fd0;font-weight:700}</style>
-  <p>練習画面に出る経験点のうち、古書館高校のギミック（指南書などの効果）で増える分が、どんな条件でどれだけ増えるのかを、管理人が実際の練習画面（130枚以上）から検証しました。</p>
-  <p class="gx-note">※今回の検証は<b>メインデッキ無し・野手育成</b>での結果です。メインデッキの基礎ボーナス・コツイベントボーナスの影響は、これから検証します。<br>※数値は画面の数字から計算した値なので「約」が付きます。</p>
+  <p>練習画面に出る経験点のうち、古書館高校のギミック（指南書などの効果）で増える分が、どんな条件でどれだけ増えるのかを、管理人が実際の練習画面（340枚以上）から検証しました。</p>
+  <p class="gx-note">※野手育成での結果です。<br>※数値は画面の数字から計算した値なので「約」が付きます。</p>
+  <div class="gx-box"><p>ポイントまとめ</p>
+  <ul style="margin:4px 0 0;font-weight:700">
+    <li>メインデッキの<b class="em-blue">コツイベントボーナスの平均が150%を超える</b>と、ギミック分が大きく増えます（平均200%で約1.4倍）。</li>
+    <li>メインデッキの<b class="em-blue">基礎ボーナスの平均が24以上</b>でも増えます（平均35で約1.35倍）。両方そろうと足し算で増えます。</li>
+    <li>デッキキャラが練習に来ると、さらに上乗せ（コツ・基礎が高いキャラほど大きい）。</li>
+    <li>練習と同じ種類の指南書は、違う種類の本のちょうど2倍。本の総数が多いほど少しずつ増えます。</li>
+    <li>練習効果アップは約1.30倍。やる気・練習Lv・人数の差は小さめです。</li>
+  </ul></div>
 
   <nav class="toc gx-toc" aria-label="このページの目次">
   <b>もくじ</b>
@@ -23,6 +31,7 @@ crumb: ギミック詳細検証
     <li><a href="#bairitsu">やる気・練習効果アップ・練習Lv</a></li>
     <li><a href="#kaikaku">練習改革</a></li>
     <li><a href="#nashi">練習経験点に影響しない効果</a></li>
+    <li><a href="#deck">メインデッキ（基礎・コツイベントボーナス）</a></li>
   </ol>
   </nav>
 
@@ -37,8 +46,8 @@ crumb: ギミック詳細検証
   <p>上の画面では、筋力の本が無いのに筋力にもギミック分（+2075）が入っています。<b class="em-blue">本が無くても、練習で元からもらえる経験点にはギミック分が入ります。</b></p>
 
   <h3 class="sm-h" id="shiki">2.計算式（結論）</h3>
-  <div class="gx-box"><p>ギミック分 ＝（本なしで入る量 ＋ 指南書の点数 × 1点あたりの量）<br>× 人数 × やる気 × 練習効果アップ × 練習Lv</p></div>
-  <p>メインデッキ無しの130枚以上の画面で、この式で計算した値と実際の値がほぼぴったり（差は数点）合いました。ここから、1つずつ説明します。</p>
+  <div class="gx-box"><p>ギミック分 ＝（本なしで入る量 ＋ 指南書の点数 × 1点あたりの量）<br>× 人数 × やる気 × 練習効果アップ × 練習Lv × <span class="em-blue">デッキの倍率</span></p></div>
+  <p>メインデッキ無しの130枚以上の画面で、この式で計算した値と実際の値がほぼぴったり（差は数点）合いました。メインデッキ無しの時、デッキの倍率は1倍です。メインデッキの影響は<a href="#deck">10章</a>で説明します。ここから、1つずつ説明します。</p>
 
   <h3 class="sm-h" id="kihon">3.本なしで入る量</h3>
   <p>本が無くても、<b>練習で元からもらえる経験点</b>にだけギミック分が入ります。元からもらえない経験点は0です。量は練習と経験点の組み合わせで決まっていて、4段階あります。</p>
@@ -102,6 +111,8 @@ crumb: ギミック詳細検証
   <h3 class="sm-h" id="bairitsu">7.やる気・練習効果アップ・練習Lv</h3>
   <p>どれもギミック分全体（本なしで入る量も、指南書の分も）に掛かります。</p>
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>条件</th><th>ギミック分の倍率</th></tr></thead><tbody>
+    <tr><th>やる気 絶不調</th><td>約0.98倍</td></tr>
+    <tr><th>やる気 不調</th><td>約0.99倍</td></tr>
     <tr><th>やる気 普通</th><td>1倍</td></tr>
     <tr><th>やる気 好調</th><td>約1.01倍</td></tr>
     <tr><th>やる気 絶好調</th><td>約1.02倍</td></tr>
@@ -110,7 +121,7 @@ crumb: ギミック詳細検証
     <tr><th>練習Lv2〜5</th><td>1Lvごとに+0.01倍<br>（Lv5で1.04倍）</td></tr>
   </tbody></table></div>
   <ul>
-    <li>やる気は、素点（青い数字）には大きく効きます（絶好調で約1.10倍）が、ギミック分にはほとんど効きません。不調・絶不調はまだ確認していません。</li>
+    <li>やる気は、素点（青い数字）には大きく効きます（絶好調で約1.10倍）が、ギミック分にはほとんど効きません。</li>
     <li>練習効果アップの約1.30倍は、年中無キュン Lv2〜3 の効果が出ている時に確認しました。素点は変わりません。</li>
   </ul>
 
@@ -130,8 +141,48 @@ crumb: ギミック詳細検証
     <li>コツ獲得（模写と観察力・団結！応援団）、得意練習率アップ（団結！応援団）</li>
     <li>本の補充・返却・除外（新陳代謝の原理・UFO式求心力・国外脱出録・捨てる覚悟など）</li>
     <li>ケガ率ダウン・能力アップ（魔物ｏｆ甲子園）</li>
+    <li>知恵Lv、スペシャルタッグ（ゲージがピンク）</li>
   </ul>
   <p class="gx-note">※練習効果アップ（年中無キュン）は、読んだ次のターンからの練習に効きます。</p>
+
+  <h3 class="sm-h" id="deck">10.メインデッキ（基礎・コツイベントボーナス）</h3>
+  <p>メインデッキにイベキャラを入れると、ギミック分全体に「デッキの倍率」が掛かります。デッキの倍率は2つの分を足したものです。</p>
+  <div class="gx-box"><p>デッキの倍率 ＝ 1 ＋ デッキ全体の分 ＋ 練習に来ているデッキキャラの分</p></div>
+  <div class="gx-shot"><img src="{{root}}img/success/koshokan_exp/deck_hen.jpg" width="750" height="480" alt="メインデッキの編成画面。基礎ボーナスもコツイベントボーナスも高いキャラ6人" loading="lazy"></div>
+  <p class="gx-cap">検証したデッキの例（基礎ボーナス平均約28・コツイベントボーナス平均約231%）</p>
+
+  <h4 id="deck_all">デッキ全体の分（キャラがいない練習にも付く）</h4>
+  <p>ゲーム内の遊び方のとおり、<b>メインデッキ6人のボーナスの平均</b>で決まります。デッキキャラがいない練習でも付きます。</p>
+  <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>コツイベント<br>ボーナスの平均</th><th>全体の分</th></tr></thead><tbody>
+    <tr><th>150%以下</th><td>0</td></tr><tr><th>155%</th><td>+4%</td></tr><tr><th>160%</th><td>+8%</td></tr><tr><th>180%</th><td>+25%</td></tr><tr><th>200%</th><td><b class="em-blue">+41%</b></td></tr>
+  </tbody></table></div>
+  <p><b class="em-blue">コツイベントボーナスの平均が150%を超えた分、1%につき約+0.81%</b>です。</p>
+  <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>基礎ボーナス<br>（合計）の平均</th><th>全体の分</th></tr></thead><tbody>
+    <tr><th>23以下</th><td>0</td></tr><tr><th>25</th><td>+5.5%</td></tr><tr><th>30</th><td>+20%</td></tr><tr><th>35</th><td><b class="em-blue">+35%</b></td></tr>
+  </tbody></table></div>
+  <p><b class="em-blue">基礎ボーナスの平均（小数点以下切り捨て）が約23を超えた分、1につき約+2.95%</b>です。基礎ボーナスは筋力・敏捷・技術・精神ボーナスの合計です。</p>
+  <ul>
+    <li>コツと基礎の両方が超えている時は、<b>2つの分を足します</b>（掛け算ではありません）。例：コツ平均約231%＋基礎平均28 → +65%＋+14%＝<b>+80%</b>。</li>
+    <li>基礎・コツイベントボーナスが0のキャラだけのデッキでは、全体の分は付きません。キャラのLv・PSR/SRそのものは関係ありません。</li>
+  </ul>
+  <div class="gx-shot"><img src="{{root}}img/success/koshokan_exp/deck_none.jpg" width="750" height="665" alt="上のデッキで誰もいない走塁練習。筋力+200+3695、敏捷+818+6897" loading="lazy"></div>
+  <p class="gx-cap">上のデッキ・誰もいない走塁（8冊）：筋力 2055×約1.80＝<b>3695</b>。デッキ無しなら2055です。</p>
+
+  <h4 id="deck_chara">練習に来ているデッキキャラの分</h4>
+  <p>デッキキャラが練習に来ると、1人ずつ次の分が足されます。</p>
+  <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>中身</th><th>1人あたり</th></tr></thead><tbody>
+    <tr><th>いるだけで付く分</th><td>1人目 +0.6%<br>2人目から +1.25%ずつ</td></tr>
+    <tr><th>基礎ボーナス</th><td>20を超えた分<br>1につき +0.55%</td></tr>
+    <tr><th>コツイベントボーナス</th><td>120%以下 0<br>140% +1.8%・150% +3.0%<br>160% +4.3%・175% +7.1%<br>200% +9.8%・250% +17%</td></tr>
+  </tbody></table></div>
+  <ul>
+    <li>例：基礎30・コツ260%の曙緋緒が1人で来ると、+0.6%＋5.5%＋17.9%＝<b>約+24%</b>。</li>
+    <li>2人以上そろうと、1人ずつ足した計算より少し下がります（4人で2〜3%ほど）。</li>
+    <li>「Support」の表示で来ているキャラは数えません。</li>
+  </ul>
+  <div class="gx-shot"><img src="{{root}}img/success/koshokan_exp/deck_one.jpg" width="750" height="665" alt="上のデッキで曙が来ている守備練習。技術+2229+8207" loading="lazy"></div>
+  <p class="gx-cap">上のデッキ・曙が来ている守備（8冊・5人）：デッキの倍率は約1.80＋0.24＝<b>約2.04</b>。</p>
+  <p class="gx-note">※デッキの倍率は、本の総数・やる気・練習効果アップ・練習Lv・タッグでは変わりませんでした（8〜30冊で確認）。</p>
 
   <!-- SKNAV:START -->
   <section class="sk-nav sk-nav-btm" aria-label="古書館高校の関連ページ">
