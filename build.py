@@ -201,6 +201,18 @@ _parsed = []
 for text in _all_pages:
     meta_txt, body = re.match(r"<!--(.*?)-->\n(.*)", text, re.S).groups()
     _parsed.append((dict(re.findall(r"^(\w+):[ \t]*(.*)$", meta_txt, re.M)), body))
+# 作りかけ（noindex）のページは、ファイル自体を作らない＝URLを開いても 404（2026-11-29 管理人「なんで今まだ残してんの」）。
+# 準備中のイベキャラ・原稿待ちの記事など。データ・原稿の元ファイルは残るので、中身を入れて noindex が外れれば同じ URL で自動でできる。
+# noindex_until（予約公開）のページも、その時刻までは作らない。例外：404 と、中身のある「過去のガチャ」一覧。
+NOINDEX_KEEP = {"404.html", "gacha/past/"}
+def _is_noindex(m):
+    import datetime as _dt, os as _os
+    _now = _os.environ.get("BUILD_NOW_JST") or _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=9))).strftime("%Y-%m-%dT%H:%M")   # 下の _NOW_JST と同じ
+    return m.get("noindex") == "yes" or (bool(m.get("noindex_until")) and _now < m["noindex_until"])
+_skipped = [m["path"] for m, _ in _parsed if _is_noindex(m) and m["path"] not in NOINDEX_KEEP]
+_parsed = [(m, b) for m, b in _parsed if not (_is_noindex(m) and m["path"] not in NOINDEX_KEEP)]
+if _skipped:
+    print(f"作りかけ（noindex）のため作らないページ {len(_skipped)}件：" + "、".join(_skipped))
 # パンくずリスト：ページの名前（meta の crumb、無ければ title の「｜」より前）。上の階層のページがあればそこを通る（無い階層は飛ばす）
 CRUMB = {m["path"]: m.get("crumb") or m["title"].split("｜")[0] for m, _ in _parsed}
 
