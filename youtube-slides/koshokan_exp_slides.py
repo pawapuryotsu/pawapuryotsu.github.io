@@ -33,6 +33,7 @@ th,td{border:3px solid #d5dbe3;padding:.16em .6em;text-align:center;line-height:
 thead th{background:#24324a;color:#fff;font-size:.82em}
 tbody th{background:#f3f6f9;text-align:left;white-space:nowrap}
 td.n{color:#bbb}
+table.wide{width:100%;table-layout:auto}table.wide td{white-space:nowrap}
 .two{flex:1;display:flex;gap:60px;justify-content:center;align-items:flex-start;min-height:0}
 .two .shot img{max-height:500px}.two .shot{height:auto}
 .cover .panel{justify-content:center;align-items:center;text-align:center}
@@ -61,13 +62,13 @@ def tbl(head, rows, fs=50):
     return f'<table style="font-size:{fs}px"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
 
 S = []
-S.append(("表紙", page('<h1><small>パワプロアプリ 古書館高校</small>練習経験点のしくみ</h1><p>ギミック詳細検証（メインデッキ無し）</p>', cls="cover")))
+S.append(("表紙", page('<h1><small>パワプロアプリ 古書館高校</small>練習経験点のしくみ</h1><p>ギミック詳細検証（340枚以上の練習画面から）</p>', cls="cover")))
 S.append(("練習画面の見方", page('<div class="row">' + shot("screen", "肩力練習・メインデッキ無し") +
     '<div class="pts"><div class="pt"><span class="b">1つ目（青）</span>＝素点<small>指南書と関係なくもらえる経験点</small></div>'
     '<div class="pt"><span class="o">2つ目（橙）</span>＝ギミック分<small>指南書などの効果で増える経験点</small></div>'
     '<div class="pt">本が無くても入る<small>元からもらえる経験点だけ<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
 S.append(("計算式", page('<div class="row" style="flex-direction:column;justify-content:center;gap:50px">'
-    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × 1点あたりの量）<br>× 人数 × やる気 × 練習効果アップ × 練習Lv</div>'
+    '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × 1点あたりの量）<br>× 人数 × やる気 × 練習効果アップ × 練習Lv<br>× <span class="o">デッキの倍率</span></div>'
     '<div style="font-size:44px;font-weight:800;text-align:center">メインデッキ無しの130枚以上の画面で、差は数点</div></div>', "計算式（結論）")))
 base = [["打撃","820","―","2055","1230"],["筋力","2055","―","―","2055"],["走塁","2055","2055","―","―"],
         ["肩力","2055","1230","820","―"],["守備","―","820","2055","1230"],["メンタル","―","―","410","2055"]]
@@ -97,9 +98,9 @@ S.append(("指南書の補足", page('<div class="pts" style="justify-content:ce
     '<div class="pt">叩き上げの強化は強化後の点数で入る</div></div>', "指南書の点数")))
 S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
-bai = [["やる気 普通","1倍"],["やる気 好調","約1.01倍"],["やる気 絶好調","約1.02倍"],
+bai = [["やる気 絶不調","約0.98倍"],["やる気 不調","約0.99倍"],["やる気 普通","1倍"],["やる気 好調","約1.01倍"],["やる気 絶好調","約1.02倍"],
        ["練習効果アップ（年中無キュン）",'<span class="b">約1.30倍</span>'],["練習Lv1","1倍"],["練習Lv2〜5","1Lvごとに+0.01倍（Lv5で1.04倍）"]]
-S.append(("倍率", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["条件","ギミック分の倍率"], bai, 54) +
+S.append(("倍率", page('<div class="row" style="flex-direction:column;justify-content:center;gap:30px">' + tbl(["条件","ギミック分の倍率"], bai, 46) +
     '<div style="font-size:40px;font-weight:800">やる気は素点（青）には大きく効く（絶好調で約1.10倍）</div></div>', "やる気・練習効果アップ・練習Lv")))
 S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改革した筋力練習・8冊・1人") +
     '<div class="pts" style="font-size:46px"><div class="pt">改の経験点にもギミック分<small>筋力練習の敏捷・走塁練習の精神（値6）</small></div>'
@@ -108,7 +109,29 @@ S.append(("練習改革", page('<div class="row">' + shot("kaikaku", "練習改�
 S.append(("影響しない効果", page('<ul class="list"><li>知恵アップ <small>失敗の軌跡</small></li>'
     '<li>コツ獲得・得意練習率アップ <small>模写と観察力・団結！応援団</small></li>'
     '<li>本の補充・返却・除外 <small>新陳代謝の原理・UFO式求心力・国外脱出録・捨てる覚悟など</small></li>'
-    '<li>ケガ率ダウン・能力アップ <small>魔物ｏｆ甲子園</small></li></ul>', "練習経験点に影響しない効果")))
+    '<li>ケガ率ダウン・能力アップ <small>魔物ｏｆ甲子園</small></li><li>知恵Lv・スペシャルタッグ</li></ul>', "練習経験点に影響しない効果")))
+
+# --- メインデッキ ---
+S.append(("デッキの倍率", page('<div class="row">' + shot("deck_hen", "基礎平均 約28・コツ平均 約231%") +
+    '<div class="pts" style="font-size:46px"><div class="pt">デッキの倍率 ＝ 1<br>＋ <span class="b">デッキ全体の分</span><br>＋ <span class="o">練習に来たキャラの分</span></div>'
+    '<div class="pt">デッキ無しなら 1倍</div></div></div>', "メインデッキ（基礎・コツイベントボーナス）")))
+kotsu = [["150%以下","0"],["155%","+4%"],["160%","+8%"],["180%","+25%"],["200%",'<span class="b">+41%</span>']]
+kiso = [["23以下","0"],["25","+5.5%"],["30","+20%"],["35",'<span class="b">+35%</span>']]
+S.append(("デッキ全体の分", page('<div class="two" style="gap:80px">' + tbl(["コツ平均","全体の分"], kotsu, 50) + tbl(["基礎平均","全体の分"], kiso, 50) + '</div>'
+    '<div class="big" style="font-size:42px;margin-top:10px">コツ平均 150%超え 1%ごとに <span class="b">+0.81%</span>／基礎平均 約23超え 1ごとに <span class="b">+2.95%</span><small>デッキ6人の平均（基礎は小数点以下切り捨て）・キャラがいない練習にも付く</small></div>', "デッキ全体の分（6人の平均）")))
+S.append(("足し算", page('<div class="row">' + shot("deck_none", "誰もいない走塁　筋力 2055 → 3695") +
+    '<div class="pts" style="font-size:46px"><div class="pt">コツと基礎は<span class="b">足し算</span><small>掛け算ではない</small></div>'
+    '<div class="pt">コツ平均約231% → +65%<br>基礎平均28 → +14%<br>合計 <span class="b">+80%（約1.80倍）</span></div></div></div>', "コツと基礎は足し算")))
+chara = [["いるだけ","1人目 +0.6%<br>2人目から +1.25%ずつ"],["基礎ボーナス","20超え 1ごとに +0.55%"],
+         ["コツ 140%","+1.8%"],["コツ 160%","+4.3%"],["コツ 200%","+9.8%"],["コツ 250%",'<span class="b">+17%</span>']]
+S.append(("キャラの分", page('<div class="row">' + shot("deck_one", "曙（基礎30・コツ260%） 約+24%").replace('class="shot"','class="shot" style="max-height:640px"').replace('<img ','<img style="max-height:560px" ') +
+    '<div style="flex:1;min-width:0">' + tbl(["来たキャラ1人","上乗せ"], chara, 40).replace("<table ", '<table class="wide" ') + '</div></div>'
+    '<div style="font-size:38px;font-weight:800;text-align:center">2人以上そろうと計算より少し下がる／Supportは数えない</div>', "練習に来たデッキキャラの分")))
+S.append(("まとめ", page('<div class="pts" style="justify-content:center;font-size:50px">'
+    '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える<small>平均200%で約1.4倍</small></div>'
+    '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える<small>平均35で約1.35倍・コツと足し算</small></div>'
+    '<div class="pt">練習と同じ種類の本は<span class="b">2倍</span>・本は多いほど少し増える</div>'
+    '<div class="pt">練習効果アップ <span class="b">約1.30倍</span><small>やる気・練習Lv・人数の差は小さめ</small></div></div>', "まとめ")))
 
 WORK = Path(tempfile.mkdtemp())
 OUT = DEST / "koshokan_exp"
