@@ -92,9 +92,9 @@ S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メン
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("sousu_only", "熱狂フィーバー+12・42冊<br>筋力練習（5人）").replace(IMG + "sousu_only", DECO + "sousu_only").replace("<img ", "<img style=\"max-height:640px\" ") +
     '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:36px">「1冊ごとの約16」を<br>何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
     tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 36) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
-S.append(("一致・不一致", page('<div class="two">' + shot("match", "走塁で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12995") +
-    shot("ppl1", "筋力で敏捷+7（不一致）<br>敏捷 +6294") + '</div>'
-    '<div class="big" style="margin-top:10px;font-size:48px">+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "もともと稼げない経験点は本が半分")))
+S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打撃で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12208").replace(IMG + "match_ok", DECO + "match_ok") +
+    shot("match_non", "打撃で敏捷+6（<span class=\"r\">不一致</span>）<br>敏捷 +5447").replace(IMG + "match_non", DECO + "match_non") + '</div>'
+    '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の経験点が半分")))
 S.append(("指南書の補足", page('<div class="pts" style="justify-content:center;font-size:54px">'
     '<div class="pt">アイコンの下の数字＝点数<small>本のレベルはこの数字を通してだけ効く</small></div>'
     '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で18点</small></div>'
@@ -141,7 +141,7 @@ S.append(("まとめ", page('<div class="pts" style="justify-content:center;font
     '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える<small>平均200%で約1.4倍</small></div>'
     '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える<small>平均35で約1.35倍・コツと足し算</small></div>'
     '<div class="pt">デッキキャラが練習に来ると<span class="b">さらに上乗せ</span></div>'
-    '<div class="pt">もともと稼げない経験点は<span class="r">本が半分</span><small>本の総数が多いほど少しずつ増える</small></div>'
+    '<div class="pt">もともと稼げない経験点は<span class="r">指南書の経験点が半分</span><small>本の総数が多いほど少しずつ増える</small></div>'
     '<div class="pt">年中無キュン <span class="b">約1.30倍</span><small>やる気・練習Lv・人数は小さめだが影響あり／イベキャラのLv・PSR/SRは関係なし</small></div></div>', "まとめ")))
 
 WORK = Path(tempfile.mkdtemp())
