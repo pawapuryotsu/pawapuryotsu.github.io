@@ -81,7 +81,7 @@ base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―"
 baseT = [[["筋力","敏捷","技術","精神","合計"][j]] + [r[j+1] for r in base] for j in range(5)]
 S.append(("本なしで入る量", page('<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px"><div style="display:flex;flex-direction:column;gap:14px;align-items:center">' + tbl(["","打撃","筋力","走塁","肩力","守備","メンタル"], baseT, 46).replace("<table ", '<table class="wide" ') + '<div style="font-size:34px;font-weight:800">本の総数8冊・誰もいない練習・やる気普通の時</div></div>'
     '<div class="pts" style="flex-direction:row;font-size:34px;gap:20px;flex:none"><div class="pt" style="flex:1">その練習でもらえる<br>経験点にだけ入る</div>'
-    '<div class="pt" style="flex:1"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt" style="flex:1"><span class="b">指南書の経験点は<br>メンタルでも下がらない</span></div></div></div>', "本なしで入る量")))
+    '<div class="pt" style="flex:1"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt" style="flex:1"><span class="b">指南書の+の分は<br>メンタルでも下がらない</span></div></div></div>', "本なしで入る量")))
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
@@ -89,7 +89,7 @@ sousu = [["8冊（初期）","約4110","―"],["20冊","約4501","約+9.5%"],["3
 S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メンタル以外の経験点","8冊と比べて"], sousu, 46) +
     '<div class="pts" style="font-size:40px;flex:0 0 470px"><div class="pt"><span class="b">1冊ごとに<br>約16</span> 増える<small>40冊まで上限なし</small></div>'
     '<div class="pt">書庫＋ポストの<br>合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>'
-    '<div style="font-size:46px;font-weight:800;text-align:center;color:#d62828">指南書の経験点は、本の総数では増えない</div>', "本の総数（書庫＋ポスト）")))
+    '<div style="font-size:46px;font-weight:800;text-align:center;color:#d62828">指南書の+の分は、本の総数では増えない</div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("sousu_only", "熱狂フィーバー+12・42冊<br>筋力練習（5人）").replace(IMG + "sousu_only", DECO + "sousu_only").replace("<img ", "<img style=\"max-height:640px\" ") +
     '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:36px">「1冊ごとの約16」を<br>何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
     tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 36) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
