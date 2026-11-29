@@ -99,7 +99,7 @@ S.append(("指南書の補足", page('<div class="pts" style="justify-content:ce
     '<div class="pt">アイコンの下の数字＝点数</div>'
     '<div class="pt">同じ経験点の本は足す<small>例：精神+7と精神+11で+18</small></div>'
     '<div class="pt">「+3 全種類」＝全部の経験点に+3<small>裏コードX・マンガ西遊記・国外脱出録など</small></div>'
-    '<div class="pt">叩き上げの強化は強化後の点数で入る</div></div>', "指南書の点数")))
+    '</div>', "指南書の点数")))
 S.append(("人数", page('<div class="two">' + shot("ppl1", "1人　筋力 +2075") + shot("ppl5", "5人　筋力 +2157") + '</div>'
     '<div class="big" style="margin-top:10px;font-size:48px"><span class="b">1人につき +1%</span>（監督・スカウトも数える／Supportは数えない）</div>', "練習に来ている人数")))
 bai = [["絶不調","約0.98倍"],["不調","約0.99倍"],["普通","1倍"],["好調","約1.01倍"],["絶好調","約1.02倍"]]
