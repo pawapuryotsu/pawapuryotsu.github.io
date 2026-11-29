@@ -53,20 +53,20 @@
       "表示名": "ギミック<span class=\"cp-nw\">基本解説</span>"
     },
     {
+      "キー": "gimmick_detail",
+      "名前": "ギミック経験点解説",
+      "説明": "",
+      "画像": "img/success/koshokan_exp/thumb.jpg",
+      "準備OK": true,
+      "表示名": "ギミック<span class=\"cp-nw\">経験点解説</span>"
+    },
+    {
       "キー": "shinansho",
       "名前": "指南書の効果一覧",
       "説明": "",
       "画像": "img/success/koshokan_book/tataki.jpg",
       "準備OK": true,
       "表示名": "指南書の<span class=\"cp-nw\">効果一覧</span>"
-    },
-    {
-      "キー": "gimmick_detail",
-      "名前": "ギミック詳細検証",
-      "説明": "",
-      "画像": "img/success/koshokan_exp/thumb.jpg",
-      "準備OK": true,
-      "表示名": "ギミック<span class=\"cp-nw\">詳細検証</span>"
     },
     {
       "キー": "tachimawari",
