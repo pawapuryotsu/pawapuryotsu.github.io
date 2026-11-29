@@ -62,6 +62,14 @@
       "表示名": "指南書の<span class=\"cp-nw\">効果一覧</span>"
     },
     {
+      "キー": "gimmick_detail",
+      "名前": "ギミック詳細検証",
+      "説明": "",
+      "画像": "img/success/koshokan_exp/thumb.jpg",
+      "準備OK": true,
+      "表示名": "ギミック<span class=\"cp-nw\">詳細検証</span>"
+    },
+    {
       "キー": "tachimawari",
       "名前": "立ち回り解説",
       "説明": "",
