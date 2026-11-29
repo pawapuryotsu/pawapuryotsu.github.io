@@ -68,14 +68,14 @@ def tbl(head, rows, fs=50):
     return f'<table style="font-size:{fs}px"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>'
 
 S = []
-S.append(("表紙", page('<h1><small>パワプロアプリ 古書館高校</small>練習経験点のしくみ</h1><p>ギミック詳細検証（340枚以上の練習画面から）</p>', cls="cover")))
+S.append(("表紙", page('<h1><small>パワプロアプリ 古書館高校</small>練習経験点のしくみ</h1><p>ギミック詳細検証</p>', cls="cover")))
 S.append(("練習画面の見方", page('<div class="row">' + shot("screen", "肩力練習・メインデッキ無し") +
     '<div class="pts"><div class="pt"><span class="y">1つ目（黄）</span>＝素点<small>指南書と関係なくもらえる経験点</small></div>'
     '<div class="pt"><span class="o">2つ目（橙）</span>＝ギミック分<small>指南書などの効果で増える経験点</small></div>'
-    '<div class="pt">本が無くても入る<small>元からもらえる経験点だけ<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
+    '<div class="pt"><span class="o">ギミック分</span>は本が無くても入る<small>練習で元からもらえる経験点なら<br>例：筋力の本が無いのに 筋力 +2075</small></div></div></div>', "練習画面の見方")))
 S.append(("計算式", page('<div class="row" style="flex-direction:column;justify-content:center;gap:50px">'
     '<div class="big" style="font-size:58px;white-space:nowrap">ギミック分 ＝<br>（<span class="g">本なしで入る量</span> ＋ <span class="b">指南書の点数</span> × +1あたりの量）<br>× 人数 × やる気 × 年中無キュン × 練習Lv<br>× <span class="o">デッキの倍率</span></div>'
-    '<div style="font-size:44px;font-weight:800;text-align:center">メインデッキ無しの130枚以上の画面で、差は数点</div></div>', "計算式（結論）")))
+    '</div>', "計算式（結論）")))
 base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―","2055","4110"],["走塁","2055","2055","―","―","4110"],
         ["肩力","2055","1230","820","―","4105"],["守備","―","820","2055","1230","4105"],["メンタル","―","―","410","2055",'<span class="r">2465</span>']]
 S.append(("本なしで入る量", page('<div class="row">' + tbl(["練習","筋力","敏捷","技術","精神","合計"], base, 40) +
