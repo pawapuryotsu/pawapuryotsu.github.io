@@ -81,7 +81,7 @@ base = [["打撃","820","―","2055","1230","4105"],["筋力","2055","―","―"
 baseT = [[["筋力","敏捷","技術","精神","合計"][j]] + [r[j+1] for r in base] for j in range(5)]
 S.append(("本なしで入る量", page('<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:36px"><div style="display:flex;flex-direction:column;gap:14px;align-items:center">' + tbl(["","打撃","筋力","走塁","肩力","守備","メンタル"], baseT, 46).replace("<table ", '<table class="wide" ').replace("<tr><th>合計", '<tr class="sum"><th>合計') + '<div style="font-size:34px;font-weight:800">本の総数8冊・誰もいない練習・やる気普通の時</div></div>'
     '<div class="pts" style="flex-direction:row;font-size:34px;gap:20px;flex:none"><div class="pt" style="flex:1">その練習でもらえる<br>経験点にだけ入る</div>'
-    '<div class="pt" style="flex:1"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt" style="flex:1"><span class="b">指南書の+の分は<br>メンタルでも下がらない</span></div></div></div>', "本なしで入る量")))
+    '<div class="pt" style="flex:1"><span class="r">メンタルだけ<br>ほかの約0.6倍</span></div><div class="pt" style="flex:1"><span class="b">指南書の精神経験点<br>アップなどの分は<br>メンタルでも下がらない</span></div></div></div>', "本なしで入る量")))
 S.append(("本なしで入る量（例）", page('<div class="row">' + shot("base", "走塁練習・0人・8冊") +
     '<div class="pts"><div class="pt">筋力 <span class="g">2055</span><small>本が無い → 本なしで入る量そのまま</small></div>'
     '<div class="pt">敏捷 2055＋1781＝<span class="b">3836</span><small>敏捷+1の本がある</small></div></div></div>', "本なしで入る量（例）")))
@@ -89,13 +89,13 @@ sousu = [["8冊（初期）","約4110","―"],["20冊","約4501","約+9.5%"],["3
 S.append(("本の総数", page('<div class="row">' + tbl(["本の総数","メンタル以外の経験点","8冊と比べて"], sousu, 46) +
     '<div class="pts" style="font-size:40px;flex:0 0 470px"><div class="pt"><span class="b">1冊ごとに<br>約16</span> 増える<small>40冊まで上限なし</small></div>'
     '<div class="pt">書庫＋ポストの<br>合計だけ<small>3/17 と 20/0 で同じ</small></div></div></div>'
-    '<div style="font-size:46px;font-weight:800;text-align:center;color:#d62828">指南書の+の分は、本の総数では増えない</div>', "本の総数（書庫＋ポスト）")))
+    '<div style="font-size:46px;font-weight:800;text-align:center;color:#d62828">指南書の精神経験点アップなどの分は、本の総数では増えない</div>', "本の総数（書庫＋ポスト）")))
 S.append(("本の総数経験点アップ", page('<div class="row">' + shot("sousu_only", "熱狂フィーバー+12・42冊<br>筋力練習（5人）").replace(IMG + "sousu_only", DECO + "sousu_only").replace("<img ", "<img style=\"max-height:640px\" ") +
     '<div style="flex:1;display:flex;flex-direction:column;gap:18px;justify-content:center"><div class="pt" style="font-size:36px">「1冊ごとの約16」を<br>何倍にもする<small>メンタル以外の練習1回で増える量</small></div>' +
     tbl(["本の総数","+12の本","+18の本"], [['8冊（初期）', '約+3124', '約+4686'], ['20冊', '約+7810', '約+11714'], ['30冊', '約+11714', '約+17572'], ['40冊', '約+15619', '<span class="b">約+23429</span>']], 36) + '</div></div>', "本の総数経験点アップ").replace("<td>", '<td style="white-space:nowrap">')))
 S.append(("一致・不一致", page('<div class="two">' + shot("match_ok", "打撃で筋力+6（<span class=\"b\">一致</span>）<br>筋力 +12208<br><small style=\"font-size:32px\">本なしの分 約880 ＋ <span class=\"b\">本の分 約11330</span></small>").replace(IMG + "match_ok", DECO + "match_ok").replace("<img ", "<img style=\"max-height:420px\" ") +
     shot("match_non", "打撃で敏捷+6（<span class=\"r\">不一致</span>）<br>敏捷 +5447<br><small style=\"font-size:32px\">本なしの分 0 ＋ <span class=\"r\">本の分 5447</span></small>").replace(IMG + "match_non", DECO + "match_non").replace("<img ", "<img style=\"max-height:420px\" ") + '</div>'
-    '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の+の分が半分")))
+    '<div class="big" style="margin-top:10px;font-size:48px">指南書の+1あたり 一致 約1781 ／ <span class="r">不一致 約890（半分）</span></div>', "稼げない経験点は指南書の精神経験点アップなどの分が半分")))
 S.append(("指南書の補足", page('<div class="two">' +
     shot("add_same", "同じ経験点の本は足す<br>精神+1と精神+6で<span class=\"b\">+7</span>").replace(IMG + "add_same", DECO + "add_same").replace("<img ", "<img style=\"max-height:600px\" ") +
     shot("all_types", "「ALL+3」＝全部の経験点に<span class=\"b\">+3</span><br>本の無い敏捷・技術にも +2830").replace(IMG + "all_types", DECO + "all_types").replace("<img ", "<img style=\"max-height:600px\" ") +
@@ -141,7 +141,7 @@ S.append(("まとめ", page('<div class="pts" style="justify-content:center;font
     '<div class="pt">コツ平均 <span class="b">150%超え</span>で大きく増える</div>'
     '<div class="pt">基礎平均 <span class="b">24以上</span>でも増える</div>'
     '<div class="pt">デッキキャラが練習に来ると<span class="b">さらに上乗せ</span></div>'
-    '<div class="pt">もともと稼げない経験点は<span class="r">指南書の+の分が半分</span></div>'
+    '<div class="pt">もともと稼げない経験点は<span class="r">指南書の精神経験点アップなどの分が半分</span></div>'
     '<div class="pt">年中無キュン <span class="b">約1.30倍</span></div></div>', "まとめ")))
 
 WORK = Path(tempfile.mkdtemp())
