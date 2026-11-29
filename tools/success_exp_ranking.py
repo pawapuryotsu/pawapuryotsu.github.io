@@ -3,7 +3,7 @@
 - 計算はギミック詳細検証（/success/koshokan/gimmick_detail/ の12章）で測った値だけを使う（推測で式を足さない）。
   ・デッキに入れるだけで付く分：デッキ6人の平均で決まる「デッキ全体の分」のうち、そのキャラ1人が平均に足す分。
     コツイベントボーナス 1%につき 0.81%÷6、基礎ボーナス 1につき 2.95%÷6（平均がコツ150%・基礎23を超えている時）。コツ125%未満・基礎19未満は125・19として数える。
-  ・練習に来た時の分：基礎ボーナス 20を超えた分 1につき +0.55%、コツイベントボーナスは測った表（下の KOTSU）。
+  ・練習に来た時の分：基礎ボーナス 19を超えた分 1につき 約+0.51%、コツイベントボーナスは測った表（下の KOTSU）。
     表の値の間は直線でつなぐ。いるだけで付く分（全員同じ）は入れない。
 - 基礎ボーナスは筋力・敏捷・技術・精神・変化球の合計（変化球も等倍、2026-11-30 確認）。
 - Lv：PSR50（覚醒すべて込み）・SR45・SR35（SR覚醒・固有は込み、PSR覚醒は含まない）。chars.json の「表示」の値。
@@ -129,7 +129,7 @@ def ranking(score_of):
 
 
 deck = ranking(lambda ki, ko: ((max(ko, 125) - 150) * 0.81 + (max(ki, 19) - 23) * 2.95) / 6)
-here_ = ranking(lambda ki, ko: max(0, ki - 20) * 0.55 + kotsu_here(ko))
+here_ = ranking(lambda ki, ko: max(0, ki - 19) * 0.51 + kotsu_here(ko))   # 2026-11-30 見直し（基礎18〜42で確認）
 
 
 def section(sid, title, lead, formula, notes, data, kind):
@@ -161,7 +161,7 @@ noindex: yes
   </ul>
   <p>最初は「全部」（PSR50・SR45・SR35 をまぜたランキング）を表示しています。PSR50（覚醒をすべて含む）・SR45・SR35 のボタンで、Lvごとのランキングに切り替えられます。「全部」には、PSR覚醒で基礎・コツが付くキャラの PSR46・PSR40 も入れています。同じキャラでLvが違ってもボーナスが同じ時は1行にまとめて、Lvを並べています。Lvごとの表は上位{TOP}人、「全部」は上位{TOP_ALL}人を載せています。投手の練習しか得意練習に持たないキャラは除いています。</p>
 {section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス※−150）</span><span class='cp-nw'>×0.81%÷6</span><br><span class='cp-nw'>＋（基礎ボーナス※−23）</span><span class='cp-nw'>×2.95%÷6</span>", "※コツイベントボーナスは125%、基礎ボーナスは19より低いキャラは、その値（125%・19）として計算します。デッキの平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ")}
-{section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。", "<b>計算式</b><br><span class='cp-nw'>（基礎ボーナス−20）</span><span class='cp-nw'>×0.55%</span><br><span class='cp-nw'>＋コツイベントボーナスの分</span><br><small>（140%で+1.8%、200%で+9.8%、250%で+17%など、測った値）</small>", "※測った値の間のコツイベントボーナスは、前後の値を直線でつないで計算しています。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
+{section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。", "<b>計算式</b><br><span class='cp-nw'>（基礎ボーナス−19）</span><span class='cp-nw'>×約0.51%</span><br><span class='cp-nw'>＋コツイベントボーナスの分</span><br><small>（140%で+1.8%、200%で+9.8%、250%で+17%など、測った値）</small>", "※測った値の間のコツイベントボーナスは、前後の値を直線でつないで計算しています。基礎ボーナス19以下の分は0です。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
   <p class="gx-note">※基礎ボーナスは筋力・敏捷・技術・精神・変化球ボーナスの合計です。</p>
 </div>
 <script>document.querySelectorAll('.xr-box').forEach(function(b){{b.querySelectorAll('.xr-tab').forEach(function(t){{t.addEventListener('click',function(){{b.querySelectorAll('.xr-tab').forEach(function(x){{x.classList.toggle('on',x===t)}});b.querySelectorAll('.xr-pane').forEach(function(p){{p.hidden=p.getAttribute('data-lv')!==t.getAttribute('data-lv')}})}})}})}})</script>
