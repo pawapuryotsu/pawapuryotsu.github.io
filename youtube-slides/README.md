@@ -97,3 +97,14 @@ ranking.json に無いTier表（過去の月のランキングの画像など）
 ## 古書館高校 練習経験点のしくみ（ギミック詳細検証ページの要点）
 `python3 youtube-slides/koshokan_exp_slides.py /mnt/project-files/youtube-slides` → koshokan_exp/kexp_01.png〜kexp_20.png と order.txt（13は年中無キュン、16〜20はメインデッキの章）。
 画像は src/img/success/koshokan_exp/ を使う。数値はページ（success-koshokan-gimmick-detail.html）と同じにしてあるので、ページを直したらこのスクリプトの数値も合わせる。
+
+---
+
+# 古書館ランキング動画（2026-11-30 管理人と調整）
+
+- `make_slides.py <キー> <出力先> --full` … 下を空けない版（<キー>_full/）。Tier表は SS・S 1列、A・B 2列に折り返し、アイコンははみ出さない最大。Tier表はアイコン分の幅に詰め、余りは右の枠に回して文字を大きくする（不自然な空白を作らない）。
+- ranking.json に「ギミック貢献度」があるランキングは、重要ボーナスの下に線で区切って「ギミック貢献度」（PSR50・SR45・SR35）を出す。式は tools/success_exp_ranking.py と同じ。
+- 基礎上限・練習改革は、そのシナリオの育成に関係するものだけ出す（HIDE）。野手ランキング＝球速・コントロール・スタミナ上限とスタミナ/コントロール練習改革を外す、投手ランキング＝ミート・パワー・走力・肩力・守備力・捕球上限と筋力/走塁練習改革を外す（練習効果・タッグ／コツ・試合経験点の外し方は前と同じ）。重要ボーナスはキャラページと同じ「重要ボーナスの予約」適用後の並び。
+- `gx_formula_slide.py <出力先>` … ギミック貢献度の計算式1枚（サイトの式・注意書きのまま）。
+- `koshokan_rank_cover.py <出力先>` … 表紙（koshokan_exp_slides.py の表紙と同じ背景・ロゴ）。
+- 未公開（noindex）のランキングは、一時的に「公開」true で build → スライド → docs・src を戻す。

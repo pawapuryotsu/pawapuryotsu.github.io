@@ -1289,6 +1289,12 @@ def bonus_table_html(r, chars, icons=None):
             '<li>推奨Lv：基礎合計とコツボナが両方とも最大値になるLv</li></ul></section>')
 
 
+def gimmick_table_html(r):
+    """ランキングの「ギミック貢献度」：tools/success_exp_ranking.py が作った表（経験点ランキングの表そのまま）を差し込む（2026-11-30 管理人）"""
+    part = Path(__file__).resolve().parent / "src/ranking/parts" / r["ギミック貢献度"]
+    return part.read_text(encoding="utf-8").replace("{{root}}", "../../")
+
+
 def _autolink(h):
     """文章の中の https://… をリンクにする（ランキングの「上の解説欄」用。公式Xのポストなど）"""
     return re.sub(r"https?://[^\s<>\"]+", lambda m: f'<a href="{m.group(0)}" target="_blank" rel="noopener">{m.group(0)}</a>', h)
@@ -1412,6 +1418,7 @@ def ranking_pages(items, config, chars, chars_path):
                 + (f'<div class="tier-table">{rows}</div>' if n else '<p class="muted">準備中です。</p>')
                 + (bonus_table_html(r, chars, bt_icons) if r.get("ボーナス表") else "")
                 + guide_html(r)
+                + (gimmick_table_html(r) if r.get("ギミック貢献度") else "")   # 解説欄（評価基準など）の下（2026-11-30 管理人）
                 + sknav_html(key))   # キャラごとの評価文章は、各キャラのページ（src/chars/texts/<名前>.json の「評価」）にだけ書く
         # 「検索用タイトル」があれば <title> だけそれにする（見出し・パンくず・SNS画像は title のまま。2026-11-12 管理人OK）
         meta = "\n".join([f'title: {r.get("検索用タイトル") or r["title"]}｜パワプロアプリ攻略ベース', f'crumb: {r["title"]}', f'og_title: {r["title"]}',
