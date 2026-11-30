@@ -15,7 +15,9 @@ FULL = "--full" in sys.argv
 _args = [a for a in sys.argv[1:] if a != "--full"]
 KEY = _args[0] if _args else "roman"
 DEST = Path(_args[1]) if len(_args) > 1 else HERE / "out"
-CH_H = 942 if FULL else 740   # キャラ別スライドの Tier表・ボーナス枠の高さ（下を空ける時 740）
+CH_H = 942 if FULL else 740
+TT_W = 1310 if FULL else 1158   # キャラ別のTier表の幅（下まで伸ばす版は右の枠を狭くして広げる。2026-11-30 管理人）
+FULL_LINES = {"SS": 1, "S": 1, "A": 2, "B": 2}   # 下まで伸ばす版の段ごとの列数（2026-11-30 管理人「SSとSは1列、AとBは2列」）   # キャラ別スライドの Tier表・ボーナス枠の高さ（下を空ける時 740）
 WORK = Path(tempfile.mkdtemp())
 
 rank = json.load(open(SITE / "src/ranking/ranking.json"))["ranking"][KEY]
@@ -80,7 +82,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .ic em{font-style:normal;font-weight:800;font-size:var(--sm);white-space:nowrap;letter-spacing:-.5px}
 .rk-school{color:#1565c0}.rk-supreme{color:#c62828}
 .ic.sel::after{content:"";position:absolute;left:-7px;right:-7px;top:-8px;bottom:-10px;border:7px solid #e8000b;border-radius:4px}
-.panel{position:absolute;left:1188px;top:118px;width:712px;height:""" + str(CH_H) + """px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:26px 34px;overflow:hidden}
+.panel{position:absolute;left:""" + str(TT_W + 30) + """px;top:118px;width:""" + str(1900 - TT_W - 30) + """px;height:""" + str(CH_H) + """px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:26px 34px;overflow:hidden}
 .panel h2{font-weight:900;font-size:46px;line-height:1.2;padding-left:22px;border-left:12px solid #2e7d32;margin-bottom:18px;white-space:nowrap}
 .panel table{width:100%;border-collapse:collapse}
 .panel th{text-align:left;font-weight:800;font-size:31px;color:#33415c;padding:14px 10px 14px 0;vertical-align:top;white-space:nowrap;width:1%}
@@ -99,6 +101,10 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 FIT_JS = """
 <script>
 window.fit=()=>{
+  // 折り返す版のTier表：はみ出さない一番大きいアイコンにする
+  const tw=document.querySelector('.tt.wf');
+  if(tw){for(let w=170;w>50;w-=2){const k=Math.min(1,w/115);tw.style.setProperty('--w',w+'px');tw.style.setProperty('--icon',(w-6)+'px');tw.style.setProperty('--nm',(21*k)+'px');tw.style.setProperty('--sm',(15*k)+'px');
+    if([...tw.querySelectorAll('.row')].every(r=>{const i=r.querySelector('.wrapi'),c=r.querySelector('.ics');return i.offsetHeight<=r.clientHeight-8&&i.offsetWidth<=c.clientWidth-8}))break}}
   // ボーナス欄：はみ出すなら全体を小さくする
   const pn=document.querySelector('.panel');
   if(pn){const h=pn.querySelector('h2');let s=46;while(h.scrollWidth>h.clientWidth&&s>26){s-=2;h.style.fontSize=s+'px'}
@@ -111,8 +117,8 @@ def e(s):
     return H.escape(H.unescape(s))
 
 
-def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont, nm, sm, pad, center=False):
-    out = [f'<div class="tt" style="left:{left}px;top:{top}px;width:{width}px;height:{height}px;'
+def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont, nm, sm, pad, center=False, lines=None):
+    out = [f'<div class="tt{" wf" if lines else ""}" style="left:{left}px;top:{top}px;width:{width}px;height:{height}px;'
            f'--icon:{icon}px;--w:{w}px;--nm:{nm}px;--sm:{sm}px;--pad:{pad}px">']
     for t, chars in rows:
         ics = ""
@@ -124,10 +130,13 @@ def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont,
             nm = "".join("<b>" + x + "</b>" for x in c["segs"])
             ln = ' class="ln"' if len(c["segs"]) > 1 or len(H.unescape(c["name"])) > 8 else ""
             ics += f'<div class="{cls}">{img}{small}<span{ln}>{nm}</span>{marks}</div>'
-        if center:   # 段の上下中央に置く（アイコンの上端はそろえる）
-            ics = f'<div style="display:flex;align-items:flex-start">{ics}</div>'
+        ln_ = (lines or {}).get(t, 1)
+        if center:   # 段の上下中央に置く（アイコンの上端はそろえる）。lines：段ごとの列数（折り返し）
+            per = -(-len(chars) // ln_)
+            ics = f'<div class="wrapi" style="display:flex;flex-wrap:wrap;align-items:flex-start;row-gap:10px;width:calc(var(--w)*{per})">{ics}</div>'
         st = ' style="align-items:center;padding:0 6px"' if center else ""
-        out.append(f'<div class="row"><div class="tier tier-{t}" style="width:{tiercol}px;font-size:{tierfont}px">{t}</div><div class="ics"{st}>{ics}</div></div>')
+        rs = f' style="flex:{ln_}"' if lines else ""
+        out.append(f'<div class="row"{rs}><div class="tier tier-{t}" style="width:{tiercol}px;font-size:{tierfont}px">{t}</div><div class="ics"{st}>{ics}</div></div>')
     out.append("</div>")
     return "".join(out)
 
@@ -211,8 +220,8 @@ def char_slide(c):
     base = c["name"]
     body = f'<div class="title">{e(TITLE)}</div>'
     if FULL:   # 下まで伸ばす版：アイコンの間を詰めて大きくし、段の上下中央に置く（2026-11-30 管理人「スカスカが気になる」）
-        cw = min(130, (1158 - 84 - 12) // MAXN)
-        body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(116, cw - 4), w=cw, tiercol=84, tierfont=50, nm=round(21 * min(1, cw / 115), 1), sm=round(15 * min(1, cw / 115), 1), pad=0, center=True)
+        cw = min(130, (TT_W - 84 - 12) // MAXN)
+        body += tier_html(c, left=8, top=118, width=TT_W, height=CH_H, icon=min(116, cw - 4), w=cw, tiercol=84, tierfont=50, nm=round(21 * min(1, cw / 115), 1), sm=round(15 * min(1, cw / 115), 1), pad=0, center=True, lines=FULL_LINES)
     else:
         body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
     rows_html = "".join(r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
