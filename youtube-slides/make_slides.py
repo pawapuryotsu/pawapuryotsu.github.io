@@ -53,9 +53,12 @@ FW = min(151, (1720 - 138 - 20) // MAXN)
 CW = min(115, (1158 - 104 - 20) // MAXN)
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">'
-CSS = """
+# 管理人の動画フォント（ルイカ-09、2026-11-29 提供。リポジトリには入れない。無ければ M PLUS 1p）
+RUIKA = Path("/mnt/project-files/youtube-slides/fonts/RUIKA-09.TTF")
+FACE = f"@font-face{{font-family:'Ruika09';src:url('{RUIKA.as_uri()}')}}" if RUIKA.exists() else ""
+CSS = FACE + """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'M PLUS 1p',sans-serif;color:#14233a}
+body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'Ruika09','M PLUS 1p',sans-serif;font-synthesis:none;color:#14233a}
 .title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;color:#14233a}
 .tt{position:absolute;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column}
 .row{display:flex;flex:1;border-top:2px solid #e3e6ea;min-height:0}
@@ -125,6 +128,11 @@ def doc(body):
 sys.path.insert(0, str(SITE))
 import charpages
 CONFIG = json.load(open(SITE / "src/chars/config.json"))
+# キャラページと同じく「重要ボーナスの予約」（日時を過ぎたもの）を当ててから使う（2026-11-26 古書館の切り替え）
+for _r in CONFIG.get("重要ボーナスの予約", []):
+    if charpages._now_jst() >= _r["日時"]:
+        for _k in ("重要ボーナス", "タップ欄のボーナス"):
+            CONFIG[_k].update(_r.get(_k, {}))
 CHARS = {c["name"]: c for c in json.load(open(SITE.parent / "pawa-data/event-chars/chars.json"))}
 
 
@@ -138,7 +146,7 @@ def bonus_rows(full):
     # 一番下に 追加枠／キャラ持参アイテム（キャラページと同じ）
     item_rows = "".join(f'<tr><th>{charpages.e(it.get("種類") or "アイテム")}</th><td><b>{charpages.e(it["名前"])}</b></td></tr>'
                         for it in c.get("アイテム") or [] if it.get("名前"))
-    tb = charpages.bonus_table(important, item_rows)
+    tb = charpages.bonus_table(important, item_rows, color=True)
     return re.search(r"<tbody>(.*)</tbody>", tb, re.S).group(1)
 
 
@@ -153,8 +161,8 @@ def char_slide(c):
     base = c["name"]
     body = f'<div class="title">{e(TITLE)}</div>'
     body += tier_html(c, left=8, top=118, width=1158, height=740, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
-    rows_html = "".join(r for r in re.findall(r"<tr>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)
-                        if re.match(r"<tr><th>(.*?)</th>", r).group(1) not in HIDE)
+    rows_html = "".join(r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
+                        if re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1) not in HIDE)
     body += f'<div class="panel"><h2>{base}の重要ボーナス</h2><table>{rows_html}</table></div>'
     return doc(body)
 

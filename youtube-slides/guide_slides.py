@@ -22,9 +22,12 @@ rank = json.load(open(SITE / "src/ranking/ranking.json"))["ranking"][KEY]
 TITLE = rank["title"]
 
 FONT = '<link href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@500;700;800;900&display=swap" rel="stylesheet">'
-CSS = """
+# 管理人の動画フォント（ルイカ-09、2026-11-29 提供。リポジトリには入れない。無ければ M PLUS 1p）
+RUIKA = Path("/mnt/project-files/youtube-slides/fonts/RUIKA-09.TTF")
+FACE = f"@font-face{{font-family:'Ruika09';src:url('{RUIKA.as_uri()}')}}" if RUIKA.exists() else ""
+CSS = FACE + """
 *{box-sizing:border-box;margin:0;padding:0}
-body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'M PLUS 1p',sans-serif;color:#14233a}
+body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'Ruika09','M PLUS 1p',sans-serif;font-synthesis:none;color:#14233a}
 .title{position:absolute;left:0;right:0;top:8px;height:100px;text-align:center;font-weight:900;font-size:76px;line-height:100px;letter-spacing:2px;color:#14233a;white-space:nowrap}
 .panel{position:absolute;left:100px;top:118px;width:1720px;height:942px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:40px 60px;overflow:hidden}
 .panel h2{font-weight:900;font-size:64px;line-height:1.2;padding-left:26px;border-left:14px solid #2e7d32;margin-bottom:24px;white-space:nowrap}
