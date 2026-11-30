@@ -104,11 +104,15 @@ window.fit=()=>{
   // 折り返す版のTier表：はみ出さない一番大きいアイコンにする
   const tw=document.querySelector('.tt.wf');
   if(tw){for(let w=170;w>50;w-=2){const k=Math.min(1,w/115);tw.style.setProperty('--w',w+'px');tw.style.setProperty('--icon',(w-6)+'px');tw.style.setProperty('--nm',(21*k)+'px');tw.style.setProperty('--sm',(15*k)+'px');
-    if([...tw.querySelectorAll('.row')].every(r=>{const i=r.querySelector('.wrapi'),c=r.querySelector('.ics');return i.offsetHeight<=r.clientHeight-8&&i.offsetWidth<=c.clientWidth-8}))break}}
+    if([...tw.querySelectorAll('.row')].every(r=>{const i=r.querySelector('.wrapi'),c=r.querySelector('.ics');return i.offsetHeight<=r.clientHeight-8&&i.offsetWidth<=c.clientWidth-8}))break}
+    // 右に余った幅はTier表から外して、右の枠を広げる（不自然な空白を作らない。2026-11-30 管理人）
+    const need=Math.max(...[...tw.querySelectorAll('.row')].map(r=>r.querySelector('.tier').offsetWidth+r.querySelector('.wrapi').offsetWidth+24));
+    if(need<tw.offsetWidth){tw.style.width=need+'px';const p2=document.querySelector('.panel');if(p2){const l=tw.offsetLeft+need+22;p2.style.left=l+'px';p2.style.width=(1900-l)+'px'}}}
   // ボーナス欄：はみ出すなら全体を小さくする
   const pn=document.querySelector('.panel');
   if(pn){const h=pn.querySelector('h2');let s=46;while(h.scrollWidth>h.clientWidth&&s>26){s-=2;h.style.fontSize=s+'px'}
-    let z=1;const tg=pn.querySelector('.pz')||pn.querySelector('table');while((pn.scrollHeight>pn.clientHeight+1||pn.scrollWidth>pn.clientWidth+1)&&z>0.5){z-=0.03;tg.style.zoom=z}}
+    let z=tw?2.4:1;const tg=pn.querySelector('.pz')||pn.querySelector('table');if(tw){tg.style.zoom=z;const h2=pn.querySelector('h2');let hs=46;while(h2.scrollWidth<=h2.clientWidth&&hs<64){hs+=2;h2.style.fontSize=hs+'px'}if(h2.scrollWidth>h2.clientWidth){hs-=2;h2.style.fontSize=hs+'px'}}
+    while((pn.scrollHeight>pn.clientHeight+1||pn.scrollWidth>pn.clientWidth+1)&&z>0.5){z-=0.03;tg.style.zoom=z}}
 };
 </script>"""
 
