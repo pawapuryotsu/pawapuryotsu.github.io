@@ -87,6 +87,10 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .panel td .step{display:block;white-space:nowrap;color:#d62828;font-size:.88em}
 .panel td .step small{font-size:.62em;font-weight:800;margin-left:2px}
 .panel td{white-space:nowrap}
+.panel .gx{margin-top:22px}.panel .gx h3{font-weight:900;font-size:36px;padding-left:18px;border-left:10px solid #1a5fd0;margin-bottom:8px}
+.panel .gx table th,.panel .gx table td{font-size:30px;padding:8px 6px;text-align:center;width:auto}
+.panel .gx thead th{background:#33415c;color:#fff;font-size:24px}.panel .gx tbody th{color:#14233a}
+.panel .gx td{color:#1a5fd0}.panel .gx td.neg{color:#d62828}
 """
 FIT_JS = """
 <script>
@@ -94,7 +98,7 @@ window.fit=()=>{
   // ボーナス欄：はみ出すなら全体を小さくする
   const pn=document.querySelector('.panel');
   if(pn){const h=pn.querySelector('h2');let s=46;while(h.scrollWidth>h.clientWidth&&s>26){s-=2;h.style.fontSize=s+'px'}
-    let z=1;while((pn.scrollHeight>pn.clientHeight+1||pn.scrollWidth>pn.clientWidth+1)&&z>0.5){z-=0.03;pn.querySelector('table').style.zoom=z}}
+    let z=1;const tg=pn.querySelector('.pz')||pn.querySelector('table');while((pn.scrollHeight>pn.clientHeight+1||pn.scrollWidth>pn.clientWidth+1)&&z>0.5){z-=0.03;tg.style.zoom=z}}
 };
 </script>"""
 
@@ -157,13 +161,53 @@ def page_rows(pid):
     return re.search(r'<table class="cp-bonus"><tbody>(.*?)</tbody></table>', p[i:], re.S).group(1)
 
 
+# 古書館ランキングだけ：重要ボーナスの下に「ギミック貢献度」（PSR50・SR45・SR35。2026-11-30 管理人）
+# 式は tools/success_exp_ranking.py と同じ（サイトのギミック貢献度の表・ギミック経験点解説ページの式）
+GX = bool(rank.get("ギミック貢献度"))
+GX_BASE = ["筋力ボーナス", "敏捷ボーナス", "技術ボーナス", "精神ボーナス", "変化球ボーナス"]
+GX_KOTSU = [(120, 0.0), (140, 1.8), (150, 3.0), (160, 4.3), (175, 7.1), (200, 9.8), (250, 17.0), (260, 17.9)]
+
+
+def _gx_at(entry, rare, lv):
+    best, val = -1, 0
+    for k, v in ((entry or {}).get("表示") or {}).get(rare, {}).items():
+        if best < int(k) <= lv:
+            best, val = int(k), v
+    return val
+
+
+def _gx_kotsu(x):
+    if x <= GX_KOTSU[0][0]:
+        return 0.0
+    for (a, ya), (b, yb) in zip(GX_KOTSU, GX_KOTSU[1:]):
+        if x <= b:
+            return ya + (yb - ya) * (x - a) / (b - a)
+    raise SystemExit(f"コツイベントボーナス {x}% は測った範囲外です")
+
+
+def gimmick_html(full):
+    b = CHARS[full].get("bonus") or {}
+    sc = lambda v: ("+" if v >= 0 else "−") + f"{abs(round(v, 1)):.1f}%"
+    rows_ = ""
+    for lab, rare, lv in (("PSR50", "PSR", 50), ("SR45", "SR", 45), ("SR35", "SR", 35)):
+        ki = sum(_gx_at(b.get(k), rare, lv) for k in GX_BASE)
+        ko = _gx_at(b.get("コツイベントボーナス"), rare, lv)
+        deck = ((max(ko, 125) - 150) * 0.81 + (max(ki, 19) - 23) * 2.95) / 6
+        here_ = max(0, ki - 19) * 0.51 + _gx_kotsu(ko)
+        td = lambda v: f'<td{" class=neg" if round(v, 1) < 0 else ""}>{sc(v)}</td>'   # マイナスは赤（サイト全体の色ルール）
+        rows_ += f"<tr><th>{lab}</th>{td(deck)}{td(here_)}</tr>"
+    return ('<div class="gx"><h3>ギミック貢献度</h3><table><thead><tr><th></th><th>デッキに入れる<br>だけで付く分</th><th>練習に<br>来た時の分</th></tr></thead>'
+            f"<tbody>{rows_}</tbody></table></div>")
+
+
 def char_slide(c):
     base = c["name"]
     body = f'<div class="title">{e(TITLE)}</div>'
     body += tier_html(c, left=8, top=118, width=1158, height=740, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
     rows_html = "".join(r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
                         if re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1) not in HIDE)
-    body += f'<div class="panel"><h2>{base}の重要ボーナス</h2><table>{rows_html}</table></div>'
+    gx = gimmick_html(H.unescape(c["full"])) if GX else ""
+    body += f'<div class="panel"><h2>{base}の重要ボーナス</h2><div class="pz"><table>{rows_html}</table>{gx}</div></div>'
     return doc(body)
 
 
