@@ -26,8 +26,10 @@ LVS = [("PSR50", "PSR", 50), ("SR45", "SR", 45), ("SR35", "SR", 35)]
 # PSR覚醒で基礎・コツが付くキャラだけ、「全部」に PSR46・PSR40 も入れる（2026-11-29 管理人）
 AWAKE_LVS = [("PSR46", "PSR", 46), ("PSR40", "PSR", 40)]
 LV_ORDER = ["PSR50", "PSR46", "PSR40", "SR45", "SR35"]
-TOP = 30       # Lvごとの表（2026-11-29 管理人）
-TOP_ALL = 50   # 「全部」の表
+TOP = 9999     # 古書館ランキングに載っているキャラは全員出す（2026-11-30 管理人）
+TOP_ALL = 9999
+# 表に出すのは古書館ランキング（src/ranking/ranking.json の koshokan）に載っているキャラだけ（2026-11-30 管理人「ランキングに乗ってるキャラ全員分」）
+RANKED = {x["name"] for v in json.loads((here / "src/ranking/ranking.json").read_text(encoding="utf-8"))["ranking"]["koshokan"]["ランク"].values() for x in v}
 # 練習に来た時のコツイベントボーナスの分（ギミック詳細検証で測った値。260%は曙緋緒の例）
 KOTSU = [(120, 0.0), (140, 1.8), (150, 3.0), (160, 4.3), (175, 7.1), (200, 9.8), (250, 17.0), (260, 17.9)]
 
@@ -91,7 +93,7 @@ def ranking(score_of):
     for label, rare, lv in LVS:
         rows = []
         for c in chars:
-            if c.get("得意練習") and set(c["得意練習"]) <= PITCH:
+            if c["name"] not in RANKED:
                 continue
             b = c.get("bonus") or {}
             ki = sum(at(b.get(k), rare, lv) for k in BASE)
@@ -104,7 +106,7 @@ def ranking(score_of):
         every += rows
     for label, rare, lv in AWAKE_LVS:
         for c in chars:
-            if c.get("得意練習") and set(c["得意練習"]) <= PITCH:
+            if c["name"] not in RANKED:
                 continue
             b = c.get("bonus") or {}
             if not any((b.get(k) or {}).get("覚醒PSR") for k in BASE + ["コツイベントボーナス"]):
