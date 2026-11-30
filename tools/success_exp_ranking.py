@@ -134,12 +134,14 @@ deck = ranking(lambda ki, ko: ((max(ko, 125) - 150) * 0.81 + (max(ki, 19) - 23) 
 here_ = ranking(lambda ki, ko: max(0, ki - 19) * 0.51 + kotsu_here(ko))   # 2026-11-30 見直し（基礎18〜42で確認）
 
 
-def section(sid, title, lead, formula, notes, data, kind):
+def section(sid, title, lead, formula, notes, data, kind, notes_under_formula=False):
     labs = [ALL] + [x[0] for x in LVS]   # 「全部」を一番左・最初に選択（2026-11-29 管理人）
     tabs = "".join(f'<button type="button" class="xr-tab{" on" if i == 0 else ""}" data-lv="{lab}">{lab}</button>' for i, lab in enumerate(labs))
     panes = "".join(f'<div class="xr-pane" data-lv="{lab}"{"" if i == 0 else " hidden"}>{table(data[lab], kind, lab == ALL)}</div>' for i, lab in enumerate(labs))
-    return (f'<h3 class="sm-h" id="{sid}">{title}</h3>\n<p>{lead}</p>\n<div class="xr-f">{formula}</div>\n<div class="xr-box" data-sec="{sid}"><div class="xr-tabs">{tabs}</div>{panes}</div>\n'
-            f'<p class="gx-note">{notes}</p>\n')
+    note = f'<p class="gx-note">{notes}</p>\n'
+    # notes_under_formula：※注意書きを計算式の枠のすぐ下に出す（1.デッキ分、2026-11-30 管理人）
+    return (f'<h3 class="sm-h" id="{sid}">{title}</h3>\n<p>{lead}</p>\n<div class="xr-f">{formula}</div>\n' + (note if notes_under_formula else "")
+            + f'<div class="xr-box" data-sec="{sid}"><div class="xr-tabs">{tabs}</div>{panes}</div>\n' + ("" if notes_under_formula else note))
 
 
 html_out = f"""<!-- 中身は tools/success_exp_ranking.py が作る（手で書き換えない）。 -->
@@ -148,7 +150,7 @@ html_out = f"""<!-- 中身は tools/success_exp_ranking.py が作る（手で書
 .xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-sc.xr-neg{{color:#d22}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
 <section class="cp-sec"><h2>ギミック貢献度</h2>
 <div class="prose">
-{section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス※−150）</span><span class='cp-nw'>×0.81%÷6</span><br><span class='cp-nw'>＋（基礎ボーナス※−23）</span><span class='cp-nw'>×2.95%÷6</span>", "※コツイベントボーナスは125%、基礎ボーナスは19より低いキャラは、その値（125%・19）として計算します。デッキの平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ")}
+{section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス※−150）</span><span class='cp-nw'>×0.81%÷6</span><br><span class='cp-nw'>＋（基礎ボーナス※−23）</span><span class='cp-nw'>×2.95%÷6</span>", "※コツイベントボーナスは125%、基礎ボーナスは19より低いキャラは、その値（125%・19）として計算します。デッキの平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ", True)}
 {section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。", "<b>計算式</b><br><span class='cp-nw'>（基礎ボーナス−19）</span><span class='cp-nw'>×約0.51%</span><br><span class='cp-nw'>＋コツイベントボーナスの分</span><br><small>（140%で+1.8%、200%で+9.8%、250%で+17%など、測った値）</small>", "※測った値の間のコツイベントボーナスは、前後の値を直線でつないで計算しています。基礎ボーナス19以下の分は0です。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
   <p class="gx-note">※基礎ボーナスは筋力・敏捷・技術・精神・変化球ボーナスの合計です。</p>
 </div>
