@@ -93,7 +93,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .panel td .step{display:block;white-space:nowrap;color:#d62828;font-size:.88em}
 .panel td .step small{font-size:.62em;font-weight:800;margin-left:2px}
 .panel td{white-space:nowrap}
-.panel .gx{margin-top:22px}.panel .gx h3{font-weight:900;font-size:36px;padding-left:18px;border-left:10px solid #1a5fd0;margin-bottom:8px}
+.panel .gx{margin-top:22px;padding-top:20px;border-top:4px solid #33415c}   /* 上の線で基礎上限などと区切る（2026-11-30 管理人） */.panel .gx h3{font-weight:900;font-size:36px;padding-left:18px;border-left:10px solid #1a5fd0;margin-bottom:8px}
 .panel .gx table th,.panel .gx table td{font-size:30px;padding:8px 6px;text-align:center;width:auto}
 .panel .gx thead th{background:#33415c;color:#fff;font-size:24px}.panel .gx tbody th{color:#14233a}
 .panel .gx td{color:#1a5fd0}.panel .gx td.neg{color:#d62828}
