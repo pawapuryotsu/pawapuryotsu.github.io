@@ -10,8 +10,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
-KEY = sys.argv[1] if len(sys.argv) > 1 else "roman"
-DEST = Path(sys.argv[2]) if len(sys.argv) > 2 else HERE / "out"
+# --full：キャラ別スライドの下を空けず、Tier表と重要ボーナスの枠を画面の下まで伸ばす版（出力は <キー>_full/。2026-11-30 管理人「試しに」）
+FULL = "--full" in sys.argv
+_args = [a for a in sys.argv[1:] if a != "--full"]
+KEY = _args[0] if _args else "roman"
+DEST = Path(_args[1]) if len(_args) > 1 else HERE / "out"
+CH_H = 942 if FULL else 740   # キャラ別スライドの Tier表・ボーナス枠の高さ（下を空ける時 740）
 WORK = Path(tempfile.mkdtemp())
 
 rank = json.load(open(SITE / "src/ranking/ranking.json"))["ranking"][KEY]
@@ -76,7 +80,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .ic em{font-style:normal;font-weight:800;font-size:var(--sm);white-space:nowrap;letter-spacing:-.5px}
 .rk-school{color:#1565c0}.rk-supreme{color:#c62828}
 .ic.sel::after{content:"";position:absolute;left:-7px;right:-7px;top:-8px;bottom:-10px;border:7px solid #e8000b;border-radius:4px}
-.panel{position:absolute;left:1188px;top:118px;width:712px;height:740px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:26px 34px;overflow:hidden}
+.panel{position:absolute;left:1188px;top:118px;width:712px;height:""" + str(CH_H) + """px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:26px 34px;overflow:hidden}
 .panel h2{font-weight:900;font-size:46px;line-height:1.2;padding-left:22px;border-left:12px solid #2e7d32;margin-bottom:18px;white-space:nowrap}
 .panel table{width:100%;border-collapse:collapse}
 .panel th{text-align:left;font-weight:800;font-size:31px;color:#33415c;padding:14px 10px 14px 0;vertical-align:top;white-space:nowrap;width:1%}
@@ -203,7 +207,7 @@ def gimmick_html(full):
 def char_slide(c):
     base = c["name"]
     body = f'<div class="title">{e(TITLE)}</div>'
-    body += tier_html(c, left=8, top=118, width=1158, height=740, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
+    body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
     rows_html = "".join(r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
                         if re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1) not in HIDE)
     gx = gimmick_html(H.unescape(c["full"])) if GX else ""
@@ -213,7 +217,7 @@ def char_slide(c):
 
 # 画面下は動画編集で文字を乗せるために空けておく（帯の文章はClaudeが作らない：管理人指示 2026-11-10）
 # ファイル名は文字化けしないように英数字だけ（番号はTier表の左上から右下への順）
-OUT = DEST / f"{KEY}_notext"
+OUT = DEST / f"{KEY}_{'full' if FULL else 'notext'}"
 OUT.mkdir(parents=True, exist_ok=True)
 jobs = []
 for f in OUT.glob("*.png"):
@@ -237,9 +241,10 @@ for t, chars in rows:
 (WORK / "jobs.json").write_text(json.dumps(jobs, ensure_ascii=False))
 subprocess.run(["node", str(HERE / "shot.js"), str(WORK / "jobs.json")], check=True)
 (OUT / "order.txt").write_text("\n".join(order) + "\n", encoding="utf-8")
-with zipfile.ZipFile(DEST / f"{KEY}_slides.zip", "w") as z:
+ZIP = DEST / f"{KEY}{'_full' if FULL else ''}_slides.zip"
+with zipfile.ZipFile(ZIP, "w") as z:
     for f in sorted(OUT.glob("*.png")):
         z.write(f, f.name)
 shutil.rmtree(WORK)
 print("\n".join(order))
-print(f"できあがり: {OUT}（{len(jobs)}枚）と {DEST / (KEY + '_slides.zip')}")
+print(f"できあがり: {OUT}（{len(jobs)}枚）と {ZIP}")
