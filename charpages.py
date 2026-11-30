@@ -1289,6 +1289,44 @@ def bonus_table_html(r, chars, icons=None):
             '<li>推奨Lv：基礎合計とコツボナが両方とも最大値になるLv</li></ul></section>')
 
 
+# ランキングの「ギミック貢献度」（古書館高校。ギミック経験点解説 /success/koshokan/gimmick_detail/ で測った式、2026-11-30 管理人）
+# デッキ全体の分＝そのキャラ1人が6人平均に足す分（コツ125%・基礎19未満は125・19として数える）
+# 練習に来た時の分＝(基礎−19)×0.51＋コツの測定表。貢献度＝デッキ全体の分＋練習に来た時の分×1/2（毎回練習に来るわけではないため）
+GX_KOTSU = [(120, 0.0), (140, 1.8), (150, 3.0), (160, 4.3), (175, 7.1), (200, 9.8), (250, 17.0), (260, 17.9)]
+
+
+def _gx_kotsu_here(x):
+    if x <= GX_KOTSU[0][0]:
+        return 0.0
+    for (a, ya), (b, yb) in zip(GX_KOTSU, GX_KOTSU[1:]):
+        if x <= b:
+            return ya + (yb - ya) * (x - a) / (b - a)
+    raise SystemExit(f"ギミック貢献度：コツイベントボーナス {x}% は測った範囲（{GX_KOTSU[-1][0]}%まで）を超えています")
+
+
+def gimmick_table_html(r, chars, icons=None):
+    """ランキングの「ギミック貢献度」：PSR50 の基礎合計・コツボナから、デッキ全体の分・練習に来た時の分・貢献度"""
+    rows = ""
+    for t in TIERS:
+        for x in r["ランク"].get(t, []):
+            c = chars[x["name"]]
+            ki, ko = base_kotsu(c, "PSR", 50)
+            deck = ((max(ko, 125) - 150) * 0.81 + (max(ki, 19) - 23) * 2.95) / 6
+            here_ = max(0, ki - 19) * 0.51 + _gx_kotsu_here(ko)
+            sc = lambda v: ("+" if v >= 0 else "−") + f"{abs(v):.1f}%"
+            nick = f'<small>[{e(c["二つ名"])}]</small>' if c.get("二つ名") else ""
+            rows += (f'<tr><td class="bt-t"><span class="tier tier-{t}">{t}</span></td><th><div class="bt-nm">{icons.get(x["name"], "") if icons else ""}<div>{nick}<span>{"".join(f"<b>{e(w)}</b>" for w in re.findall(r"[^・=]+[・=]?", c["苗字"] + (c["名前"] or "")))}</span></div></div></th>'
+                     f'<td>{sc(deck)}</td><td>{sc(here_)}</td><td class="bt-mx">{sc(deck + here_ / 2)}</td></tr>')
+    return ('<section class="cp-sec"><h2>ギミック貢献度</h2><div class="bt-wrap"><table class="bt">'
+            '<thead><tr><th></th><th>キャラ</th><th>デッキ<br>全体</th><th>練習に<br>来た時</th><th>貢献度</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>'
+            '<ul class="rk-list bt-note"><li>全員PSR50（覚醒をすべて含む値）で計算しています</li>'
+            '<li>デッキ全体：メインデッキに入れるだけで、全部の練習のギミック経験点が増える分（6人そろったデッキで、そのキャラ1人が足す分）</li>'
+            '<li>練習に来た時：そのキャラが練習に来た時に、その練習のギミック経験点が増える分</li>'
+            '<li>貢献度：デッキ全体＋練習に来た時×1/2（毎回練習に来るわけではないため、デッキ全体の分を重く見ています）</li>'
+            '<li>計算の仕方は<a href="../../success/koshokan/gimmick_detail/">ギミック経験点解説</a>にまとめています</li></ul></section>')
+
+
 def _autolink(h):
     """文章の中の https://… をリンクにする（ランキングの「上の解説欄」用。公式Xのポストなど）"""
     return re.sub(r"https?://[^\s<>\"]+", lambda m: f'<a href="{m.group(0)}" target="_blank" rel="noopener">{m.group(0)}</a>', h)
@@ -1411,6 +1449,7 @@ def ranking_pages(items, config, chars, chars_path):
                 + top_guide_html(r)
                 + (f'<div class="tier-table">{rows}</div>' if n else '<p class="muted">準備中です。</p>')
                 + (bonus_table_html(r, chars, bt_icons) if r.get("ボーナス表") else "")
+                + (gimmick_table_html(r, chars, bt_icons) if r.get("ギミック貢献度") else "")
                 + guide_html(r)
                 + sknav_html(key))   # キャラごとの評価文章は、各キャラのページ（src/chars/texts/<名前>.json の「評価」）にだけ書く
         # 「検索用タイトル」があれば <title> だけそれにする（見出し・パンくず・SNS画像は title のまま。2026-11-12 管理人OK）
