@@ -111,7 +111,7 @@ def e(s):
     return H.escape(H.unescape(s))
 
 
-def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont, nm, sm, pad):
+def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont, nm, sm, pad, center=False):
     out = [f'<div class="tt" style="left:{left}px;top:{top}px;width:{width}px;height:{height}px;'
            f'--icon:{icon}px;--w:{w}px;--nm:{nm}px;--sm:{sm}px;--pad:{pad}px">']
     for t, chars in rows:
@@ -124,7 +124,10 @@ def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont,
             nm = "".join("<b>" + x + "</b>" for x in c["segs"])
             ln = ' class="ln"' if len(c["segs"]) > 1 or len(H.unescape(c["name"])) > 8 else ""
             ics += f'<div class="{cls}">{img}{small}<span{ln}>{nm}</span>{marks}</div>'
-        out.append(f'<div class="row"><div class="tier tier-{t}" style="width:{tiercol}px;font-size:{tierfont}px">{t}</div><div class="ics">{ics}</div></div>')
+        if center:   # 段の上下中央に置く（アイコンの上端はそろえる）
+            ics = f'<div style="display:flex;align-items:flex-start">{ics}</div>'
+        st = ' style="align-items:center;padding:0 6px"' if center else ""
+        out.append(f'<div class="row"><div class="tier tier-{t}" style="width:{tiercol}px;font-size:{tierfont}px">{t}</div><div class="ics"{st}>{ics}</div></div>')
     out.append("</div>")
     return "".join(out)
 
@@ -207,7 +210,11 @@ def gimmick_html(full):
 def char_slide(c):
     base = c["name"]
     body = f'<div class="title">{e(TITLE)}</div>'
-    body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
+    if FULL:   # 下まで伸ばす版：アイコンの間を詰めて大きくし、段の上下中央に置く（2026-11-30 管理人「スカスカが気になる」）
+        cw = min(130, (1158 - 84 - 12) // MAXN)
+        body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(116, cw - 4), w=cw, tiercol=84, tierfont=50, nm=round(21 * min(1, cw / 115), 1), sm=round(15 * min(1, cw / 115), 1), pad=0, center=True)
+    else:
+        body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
     rows_html = "".join(r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
                         if re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1) not in HIDE)
     gx = gimmick_html(H.unescape(c["full"])) if GX else ""
