@@ -85,12 +85,16 @@ def grid(cs):
 
 
 def nav(bottom=False):
-    cs = [x for x in (card(c) for c in C["子ページ"]) if x]
-    if not cs:
+    # 「過去」: true の子ページ（役目を終えたページ。例：実装前の有能キャラ予想）は、一覧の下の「過去のまとめページ」ボタンを押すと開く欄に入れる（2026-11-30 管理人）
+    cs = [x for x in (card(c) for c in C["子ページ"] if not c.get("過去")) if x]
+    old = [x for x in (card(c) for c in C["子ページ"] if c.get("過去")) if x]
+    if not cs and not old:
         return '  <p class="muted">攻略ページは配信後に順に追加します。</p>' if not bottom else ""
     cls = "sk-nav sk-nav-btm" if bottom else "sk-nav"
+    past = (['  <details class="rs-old sk-past">', '  <summary>過去のまとめページはコチラ</summary>', '  <div class="rs-old-in">']
+            + grid(old) + ['  </div>', '  </details>']) if old else []
     return "\n".join([f'  <section class="{cls}" aria-label="{e(NAME)}の関連ページ">',
-                      f'  <p class="sk-nav-h">{e(NAME)}の攻略ページ</p>'] + grid(cs) + [UPD_JS, '  </section>'])
+                      f'  <p class="sk-nav-h">{e(NAME)}の攻略ページ</p>'] + grid(cs) + past + [UPD_JS, '  </section>'])
 
 
 def _POS_ORDER():
