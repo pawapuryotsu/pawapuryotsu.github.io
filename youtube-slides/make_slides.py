@@ -231,8 +231,12 @@ def char_slide(c):
         body += tier_html(c, left=8, top=118, width=TT_W, height=CH_H, icon=min(116, cw - 4), w=cw, tiercol=84, tierfont=50, nm=round(21 * min(1, cw / 115), 1), sm=round(15 * min(1, cw / 115), 1), pad=0, center=True, lines=FULL_LINES)
     else:
         body += tier_html(c, left=8, top=118, width=1158, height=CH_H, icon=min(94, CW - 14), w=CW, tiercol=104, tierfont=50, nm=round(19 * min(1, CW / 115), 1), sm=round(14 * min(1, CW / 115), 1), pad=12)
-    rows_html = "".join(r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
-                        if re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1) not in HIDE)
+    rows = [r for r in re.findall(r"<tr[^>]*>.*?</tr>", bonus_rows(H.unescape(c["full"])), re.S)   # 色付きの行（<tr class="bn-bat">）も出す
+            if re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1) not in HIDE]
+    if GX:   # 古書館：投手練習・野手練習のキャラで並びがちがうので、基礎ボーナス→コツイベントボーナス→残りの順にそろえる（2026-11-30 管理人）
+        nm = lambda r: re.match(r"<tr[^>]*><th>(.*?)</th>", r).group(1)
+        rows.sort(key=lambda r: 0 if nm(r) in GX_BASE else 1 if nm(r) == "コツイベントボーナス" else 2)   # 同じグループ内は元の順
+    rows_html = "".join(rows)
     gx = gimmick_html(H.unescape(c["full"])) if GX else ""
     body += f'<div class="panel"><h2>{base}の重要ボーナス</h2><div class="pz"><table>{rows_html}</table>{gx}</div></div>'
     return doc(body)
