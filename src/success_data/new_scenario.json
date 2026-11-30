@@ -50,6 +50,7 @@
       "説明": "",
       "画像": "img/ranking/next_batter_thumb.jpg",
       "準備OK": true,
+      "過去": true,
       "表示名": "有能キャラ<span class=\"cp-nw\">予想</span>"
     },
     {

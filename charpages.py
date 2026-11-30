@@ -1305,7 +1305,10 @@ def notice_html(r):
     lines = r.get("お知らせ", [])
     if not lines:
         return ""
-    return '<div class="dr-update">' + "".join(f"<p>{rich(x)}</p>" for x in lines) + "</div>"
+    # 「お知らせリンク」：赤枠の最後に出すリンク（{"文字": …, "先": "ranking/koshokan/"}。予想ページから実装後のランキングへ案内、2026-11-30 管理人）
+    ln = r.get("お知らせリンク")
+    link = f'<p><a class="tx-bold" href="../../{e(ln["先"])}">{rich(ln["文字"])}</a></p>' if ln else ""
+    return '<div class="dr-update">' + "".join(f"<p>{rich(x)}</p>" for x in lines) + link + "</div>"
 
 
 def top_guide_html(r):
