@@ -1,0 +1,34 @@
+# YouTube 再生リストの一番上の動画を、ページ上部の動画に自動で差し替える（2026-12-02 管理人）
+# 1日2回（日本時間 9:00・21:00）に動く（2026-12-02 管理人：動画投稿は1日1回午後が基本）。中身は tools/yt_playlist_top.py
+name: 再生リストの動画を自動更新
+on:
+  schedule:
+    - cron: "0 0,12 * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "tools/yt_playlist_top.py"
+      - ".github/workflows/yt_playlist_top.yml"
+permissions:
+  contents: write
+concurrency:
+  group: yt-playlist-top
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 確認だけ（PRの時）
+        if: github.event_name == 'pull_request'
+        run: python3 tools/yt_playlist_top.py --check
+      - name: 差し替えてmainに反映
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 tools/yt_playlist_top.py
+          if git diff --quiet; then echo "変更なし"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -am "再生リストの一番上の動画に自動で差し替え（古書館トップ）"
+          git push
