@@ -1,9 +1,9 @@
 # YouTube 再生リストの一番上の動画を、ページ上部の動画に自動で差し替える（2026-12-02 管理人）
-# 3時間ごと（日本時間 0:07, 3:07, 6:07 … 21:07）に動く。中身は tools/yt_playlist_top.py
+# 1日2回（日本時間 9:00・21:00）に動く（2026-12-02 管理人：動画投稿は1日1回午後が基本）。中身は tools/yt_playlist_top.py
 name: 再生リストの動画を自動更新
 on:
   schedule:
-    - cron: "7 */3 * * *"
+    - cron: "0 0,12 * * *"
   workflow_dispatch:
   pull_request:
     paths:
