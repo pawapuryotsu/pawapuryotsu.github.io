@@ -812,3 +812,5 @@ details.se-d>.se-t{margin-top:8px}
 .sm-ev{margin:8px 0 4px}
 .prose .sc-yt{max-width:640px;margin:0 auto 16px}
 .prose .sc-yt-note{max-width:640px;margin:0 auto 6px}
+/* イベキャラ評価の「過去の評価はコチラ」（2026-12-02 管理人）。ランキングの評価行の下に出す */
+.rk-past{margin:10px 0 14px}.rk-past .rs-old-in{padding-top:8px}
