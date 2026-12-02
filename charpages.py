@@ -767,7 +767,7 @@ def ranking_eval_html(name, root):
         return (f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
                 f'<a href="{root}{r["path"]}">{e(r["短い名前"])}</a>{date_label(r)}</div>' + paras(why) + "</div>")
     now, past = split_rankings(name)
-    return "".join(box(*x) for x in now) + past_box("".join(box(*x) for x in past))
+    return "".join(box(*x) for x in now), past_box("".join(box(*x) for x in past))
 
 
 CHAR_PATHS = {}   # キャラ名（chars.json の name）→ "chars/番号/"。公開しているキャラだけ。デッキページのリンクにも使う（build.py）
@@ -877,10 +877,12 @@ def build_page(c, text, config, decks, kinds, root="../../"):
     cbs = combos_of(c)
     if cbs:
         parts.append(section(f"{name}のコンボイベント", "".join(combo_html(x, root, alias_names(c)) for x in cbs)))
+    rk_now, rk_past = ranking_eval_html(c["name"], root)
     parts += [
-        section(f"{name}の評価", sid="eval", inner=ranking_eval_html(c["name"], root)
+        section(f"{name}の評価", sid="eval", inner=rk_now
                 + eval_html(text.get("評価", []))
-                + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(text["評価記入日"])}】</span></p>' if text.get("評価") and text.get("評価記入日") else "")),   # 評価文を書いた日。評価文の一番下に出す（管理人指示 2026-11-11）
+                + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(text["評価記入日"])}】</span></p>' if text.get("評価") and text.get("評価記入日") else "")   # 評価文を書いた日。評価文の一番下に出す（管理人指示 2026-11-11）
+                + rk_past),   # 「過去の評価はコチラ」は記入日の下（管理人 2026-12-02）
     ]
     # 使用デッキ例は、そのキャラを使ったデッキがある時だけ出す（無い時は欄ごと出さない。2026-11-17 管理人、今後の全イベキャラに適用）
     dex = deck_examples(c["name"], decks, root)
