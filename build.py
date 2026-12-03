@@ -8,7 +8,7 @@ from datetime import date
 SITE_URL = "https://pawapuryotsu.com"   # 独自ドメインにしたら "https://example.com" のように変える
 CUSTOM_DOMAIN = "pawapuryotsu.com"                          # 独自ドメインを使うときだけ "example.com" と書く（CNAME ファイルになる）
 ADSENSE_CLIENT = "ca-pub-8546020269968696"                           # AdSense のサイト追加で出る "ca-pub-1234567890123456"
-AD_SLOT = ""                                  # 広告ユニット（ディスプレイ広告）を作ったらその番号。空なら広告枠は出さない
+AD_SLOT = ""                                  # 広告ユニット（ディスプレイ広告・レスポンシブ）の data-ad-slot の番号。空なら広告枠は出さない。入れる場所は下の「広告枠」の所で自動で決まる
 OPERATOR = "りょーつー"                       # 運営者名（ハンドルネーム）。ハンドルネーム以外は書かない
 OPERATOR_INTRO = "パワプロアプリをプレイしながら、YouTube でデッキ解説や育成動画を投稿しています。"
 CONTACT_FORM = "https://forms.gle/mXyapp3TYUPzyLAz6"                             # Googleフォームの URL（https://forms.gle/...）
@@ -417,7 +417,7 @@ for meta, body in _parsed:
     rep = {"title": meta["title"], "description": meta["description"], "canonical": f"{SITE_URL}/{path}",
            "robots": '<meta name="robots" content="noindex">' if noindex else "", "adsense_head": "" if (noindex or path in NO_AD_PAGES) else adsense_head(),
            "analytics_note": analytics_note(), "head_extra": ga_head() + '<meta name="google-site-verification" content="ZgxID967oum-2Mm1F5BCX9gvQE_vNl2ZDbXXWfyYP10" />', "nav": nav, "scripts": scripts, "operator": OPERATOR, "operator_intro": OPERATOR_INTRO,
-           "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": ad_block(), "gacha_cards": _gacha_cards, "pawaque_cards": pq_cards(), "pawaque_tips_cards": pq_cards(True),
+           "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": "", "gacha_cards": _gacha_cards, "pawaque_cards": pq_cards(), "pawaque_tips_cards": pq_cards(True),
            "og_image": og_image(meta, path)}
     # トップのランキングカードの評価日は、ランキングページ（src/ranking/ranking.json）の評価日を自動で使う（管理人指示 2026-11-10）。{{rk_date_roman}} など
     for _k, _d in DECKS.items():   # デッキページの title の「○選」（デッキの数。自動）
@@ -543,6 +543,77 @@ for _f in sorted(out.rglob("*.html")):
             _h = _h.replace(_l + "\n", "").replace(_l, "")
         _f.write_text(_h, encoding="utf-8")
         print(f"【作りかけチェック】{_f.relative_to(out).as_posix()} に {'・'.join(_hit)} があるので広告コードを外しました")
+# 広告枠（手動の広告ユニット）を全ページ同じルールで入れる（2026-12-03 管理人「自動はカス」。自動広告のページ内広告はオフにする前提）
+# 入れる場所は「大見出しの直前」と「本文の一番下」だけ。文章・表・選択肢・開閉欄・リストの途中には入れない。
+#   1枠目：2つ目の大見出し（h2）の直前。h2 が無いページは h3 の見出しで数える。
+#   2枠目：本文の一番下（「関連ページ」の見出しがあればその直前）。
+#   3枠目：見出し（関連ページを除く）が6個以上ある長いページだけ、真ん中の見出しの直前。
+# 広告コード（pagead2）が入っているページだけが対象なので、noindex・404・お問い合わせ・作りかけのページには自動で入らない。
+# AD_SLOT が空なら何も入れない。src/ に {{ad}} を書く必要はない。
+_AD_NO_SLOT = {"about/index.html", "privacy/index.html"}   # 運営者情報・プライバシーポリシーには広告枠を出さない
+_AD_BAN = {"details", "summary", "table", "ul", "ol", "li", "dl", "nav", "figure", "form", "a", "button", "aside", "p", "blockquote", "header", "footer"}
+_AD_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "use", "path", "circle", "rect", "polygon", "line", "polyline", "ellipse"}
+
+
+def _ad_points(page):
+    # page（#page の中身）で、広告を入れてよい見出しの位置（文字の位置）を返す：{"h2": [...], "h3": [...], "rel": 関連ページ見出しの位置}
+    from html.parser import HTMLParser
+
+    class _P(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=False)
+            self.st, self.pts, self.rel = [], {"h2": [], "h3": []}, None
+            self._lines = [0]
+            for ln in page.split("\n"):
+                self._lines.append(self._lines[-1] + len(ln) + 1)
+
+        def _off(self):
+            l, c = self.getpos()
+            return self._lines[l - 1] + c
+
+        def handle_starttag(self, t, a):
+            if t in ("h2", "h3") and not (set(x for x, _ in self.st) & _AD_BAN) and not any(" hidden " in f" {k} " for _, k in self.st):
+                o = self._off()
+                # 見出しが <section> のすぐ先頭なら、その section の前に入れる
+                m = re.search(r"<section\b[^>]*>\s*$", page[:o])
+                self.pts[t].append(m.start() if m else o)
+                if t == "h2" and self.rel is None and page[o:o + 200].split("</h2>")[0].endswith("関連ページ"):
+                    self.rel = self.pts[t][-1]
+            if t not in _AD_VOID:
+                self.st.append((t, " ".join(k for k, _ in a)))
+
+        def handle_endtag(self, t):
+            if any(x == t for x, _ in self.st):
+                while self.st and self.st.pop()[0] != t:
+                    pass
+
+    p = _P()
+    p.feed(page)
+    return p.pts, p.rel
+
+
+if AD_SLOT:
+    for _f in sorted(out.rglob("*.html")):
+        _h = _f.read_text(encoding="utf-8")
+        if "pagead2" not in _h or 'class="ad-slot"' in _h or _f.relative_to(out).as_posix() in _AD_NO_SLOT:
+            continue
+        _m = re.search(r'(<div class="wrap" id="page">)(.*)(</div></main>)', _h, re.S)
+        if not _m:
+            continue
+        _page = _m.group(2)
+        _pts, _rel = _ad_points(_page)
+        _heads = _pts["h2"] or _pts["h3"]
+        _ins = set()
+        if len(_heads) >= 2 and (_rel is None or _heads[1] < _rel):
+            _ins.add(_heads[1])
+        # 3枠目：見出しが6個以上ある長いページだけ、真ん中の見出しの直前（2026-12-03 管理人が選択）
+        _body_heads = [x for x in _heads if _rel is None or x < _rel]
+        if len(_body_heads) >= 6:
+            _ins.add(_body_heads[len(_body_heads) // 2])
+        _ins.add(_rel if _rel is not None else len(_page))
+        for _o in sorted(_ins, reverse=True):
+            _page = _page[:_o] + ad_block() + "\n" + _page[_o:]
+        _f.write_text(_h[:_m.start(2)] + _page + _h[_m.end(2):], encoding="utf-8")
 # 公開ページから作業メモ（HTML のコメント <!-- … -->）を消す（2026-11-29 管理人「はよ消せや」）。
 # 「下書き」「管理人の原稿」などのメモがページのソースに残ると、作りかけのページに見えるため。src/ のメモはそのまま残る。
 # <script>・<style> の中は触らない。
