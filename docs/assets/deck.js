@@ -13,9 +13,9 @@ const COLS={
          {label:"タッグ",src:"bonus",key:"スペシャルタッグボーナス",unit:"%"}],
   andromeda:[{label:"セル",src:"deck",key:"cell"},{label:"コツボナ",src:"bonus",key:"コツイベントボーナス",unit:"%"},
          {label:"試合",src:"bonus",key:"試合経験点ボーナス",unit:"%"}],
-  /* 古書館高校：メインデッキ画像のアイコン下の本の名前（指南書）を decks.js の main の各行に {book:"町工場物語"} と書く */
-  koshokan:[{label:"指南書",src:"deck",key:"book"},{label:"コツボナ",src:"bonus",key:"コツイベントボーナス",unit:"%"},
-         {label:"試合",src:"bonus",key:"試合経験点ボーナス",unit:"%"}]
+  /* 古書館高校：基礎＝筋力・敏捷・技術・変化球・精神ボーナスの合計（2026-12-03 管理人） */
+  koshokan:[{label:"基礎",src:"bonusSum",keys:["筋力ボーナス","敏捷ボーナス","技術ボーナス","変化球ボーナス","精神ボーナス"]},
+         {label:"コツボナ",src:"bonus",key:"コツイベントボーナス",unit:"%"}]
 };
 const POS_GOLD={捕:["球界の頭脳"],一:["至高の一塁手"],二:["至高の二塁手"],三:["至高の三塁手"],遊:["至高の遊撃手"],外:["至高の外野手"],
   先:["至高のスターター","至高のリリーバー","至高のクローザー"],中:["至高のスターター","至高のリリーバー","至高のクローザー"],
@@ -43,7 +43,7 @@ function reformLine(d){
   return `<p class="reform">${REFORM[state.school].map(([label,prefix])=>{const ok=hasReform(rows,prefix);return `<span class="${ok?"ok":"ng"}">${label} ${ok?"〇":"×"}</span>`}).join("")}</p>`;
 }
 /* ●＝そのシナリオの高校キャラ。ロマンはメイン・サポート両方、アンドロメダはメインだけ */
-const SCHOOL_MARK={roman:{main:true,sub:true},andromeda:{main:true,sub:false},koshokan:{main:true,sub:true}};
+const SCHOOL_MARK={roman:{main:true,sub:true},andromeda:{main:true,sub:false},koshokan:{main:true,sub:false}};
 const schoolMark=(c,where)=>SCHOOL_MARK[state.school]?.[where]&&c?.所属高校===SCHOOL_NAME[state.school]?`<span class="smark" title="${SCHOOL_NAME[state.school]}のキャラ">●</span>`:"";
 /* 表のキャラ名はフルネーム。スマホでの折り返しは姓と名の間・「・」の後だけ（CSS の keep-all とゼロ幅スペース \u200b。PC は CSS で1行） */
 /* 横文字の名前（名前欄なし・カタカナ）は最初の「・」「=」の手前だけ表示（りょーつー指定）。例：エイル・オーウェン→エイル */
@@ -92,6 +92,7 @@ function colValue(c,col,rar,lv){
   const sc=c.シナリオ別?.[SCHOOL_NAME[state.school]];
   if(col.src==="得意練習") return lvValue(sc?.得意練習?.表示,rar,lv) ?? (c.得意練習?.length?c.得意練習.join("・"):null);
   if(col.src==="bonus") return lvValue(c.bonus?.[col.key]?.表示,rar,lv);
+  if(col.src==="bonusSum"){const v=col.keys.map(k=>lvValue(c.bonus?.[k]?.表示,rar,lv)).filter(x=>x!=null); return v.length?v.reduce((x,y)=>x+y,0):null;}
   if(col.src==="シナリオ") return lvValue(sc?.[col.key]?.表示,rar,lv);
   return null;
 }
