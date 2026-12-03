@@ -3,22 +3,25 @@ const ROOT=document.body.dataset.root||"";
 const IMG=new Proxy({},{get:(_,k)=>`${ROOT}img/decks/${k}.jpg`});
 let CHAR_LIST=[], CHAR={};
 const SNS={x:"https://x.com/pawapuryotsu",yt:"https://www.youtube.com/@pawapuryotsu"};
-const POSITIONS={roman:["先","中","抑"],andromeda:["捕","一","二","三","遊","外"]};
+const POSITIONS={roman:["先","中","抑"],andromeda:["捕","一","二","三","遊","外"],koshokan:["捕","一","二","三","遊","外"]};
 const PITCH=["先","中","抑"];
 
-const SCHOOL_NAME={roman:"ロマン開花學園",andromeda:"アンドロメダ学園"};
+const SCHOOL_NAME={roman:"ロマン開花學園",andromeda:"アンドロメダ学園",koshokan:"古書館高校"};
 
 const COLS={
   roman:[{label:"得意練習",src:"得意練習"},{label:"練習\u200b効果",src:"bonus",key:"練習効果アップ",unit:"%"},
          {label:"タッグ",src:"bonus",key:"スペシャルタッグボーナス",unit:"%"}],
   andromeda:[{label:"セル",src:"deck",key:"cell"},{label:"コツボナ",src:"bonus",key:"コツイベントボーナス",unit:"%"},
+         {label:"試合",src:"bonus",key:"試合経験点ボーナス",unit:"%"}],
+  /* 古書館高校：メインデッキ画像のアイコン下の本の名前（指南書）を decks.js の main の各行に {book:"町工場物語"} と書く */
+  koshokan:[{label:"指南書",src:"deck",key:"book"},{label:"コツボナ",src:"bonus",key:"コツイベントボーナス",unit:"%"},
          {label:"試合",src:"bonus",key:"試合経験点ボーナス",unit:"%"}]
 };
 const POS_GOLD={捕:["球界の頭脳"],一:["至高の一塁手"],二:["至高の二塁手"],三:["至高の三塁手"],遊:["至高の遊撃手"],外:["至高の外野手"],
   先:["至高のスターター","至高のリリーバー","至高のクローザー"],中:["至高のスターター","至高のリリーバー","至高のクローザー"],
   抑:["至高のスターター","至高のリリーバー","至高のクローザー"]};
 const posGold=(c,pos)=>c?(POS_GOLD[pos]||[]).filter(g=>[...(c.金特?.投手||[]),...(c.金特?.野手||[])].includes(g)):[];
-const REFORM={andromeda:[["筋力改革","筋力練習改革"],["走塁改革","走塁練習改革"]],roman:[["コン改革","コントロール練習改革"],["スタ改革","スタミナ練習改革"]]};
+const REFORM={koshokan:[["筋力改革","筋力練習改革"],["走塁改革","走塁練習改革"]],andromeda:[["筋力改革","筋力練習改革"],["走塁改革","走塁練習改革"]],roman:[["コン改革","コントロール練習改革"],["スタ改革","スタミナ練習改革"]]};
 function hasReform(rows,prefix){
   return rows.some(([n,rar,lv])=>{const c=CHAR[n]; if(!c) return false;
     return Object.keys(c.bonus||{}).some(k=>k.startsWith(prefix)&&(lvValue(c.bonus[k].表示,rar,lv)||0)>0);});
@@ -40,7 +43,7 @@ function reformLine(d){
   return `<p class="reform">${REFORM[state.school].map(([label,prefix])=>{const ok=hasReform(rows,prefix);return `<span class="${ok?"ok":"ng"}">${label} ${ok?"〇":"×"}</span>`}).join("")}</p>`;
 }
 /* ●＝そのシナリオの高校キャラ。ロマンはメイン・サポート両方、アンドロメダはメインだけ */
-const SCHOOL_MARK={roman:{main:true,sub:true},andromeda:{main:true,sub:false}};
+const SCHOOL_MARK={roman:{main:true,sub:true},andromeda:{main:true,sub:false},koshokan:{main:true,sub:true}};
 const schoolMark=(c,where)=>SCHOOL_MARK[state.school]?.[where]&&c?.所属高校===SCHOOL_NAME[state.school]?`<span class="smark" title="${SCHOOL_NAME[state.school]}のキャラ">●</span>`:"";
 /* 表のキャラ名はフルネーム。スマホでの折り返しは姓と名の間・「・」の後だけ（CSS の keep-all とゼロ幅スペース \u200b。PC は CSS で1行） */
 /* 横文字の名前（名前欄なし・カタカナ）は最初の「・」「=」の手前だけ表示（りょーつー指定）。例：エイル・オーウェン→エイル */
@@ -53,11 +56,12 @@ const nameHtml=n=>{const c=CHAR[n];
   return pg?`<a class="cname" href="${ROOT}${pg}">${h}</a>`:h;};
 /* サポート表の基礎上限欄。投手は球速・コン・スタ、野手はミート・パワー・走力・肩力・守備力・捕球だけ表示 */
 const BASE_CAPS={roman:[["球速上限アップ","球速"],["コントロール上限アップ","コン"],["スタミナ上限アップ","スタ"]],
+  koshokan:[["ミート上限アップ","ミート"],["パワー上限アップ","パワー"],["走力上限アップ","走力"],["肩力上限アップ","肩力"],["守備力上限アップ","守備力"],["捕球上限アップ","捕球"]],
   andromeda:[["ミート上限アップ","ミート"],["パワー上限アップ","パワー"],["走力上限アップ","走力"],["肩力上限アップ","肩力"],["守備力上限アップ","守備力"],["捕球上限アップ","捕球"]]};
 const baseCapCol=school=>({label:"基礎\u200b上限",get:(c,rar,lv)=>{
   const t=BASE_CAPS[school].map(([k,l])=>{const v=lvValue(c.bonus?.[k]?.表示,rar,lv);return v>0?`${l}+${v}`:null}).filter(Boolean);
   return t.length?t.map(esc).join("<br>"):"―";}});
-const SUPPORT_EXTRA={roman:[baseCapCol("roman")],andromeda:[baseCapCol("andromeda")]};
+const SUPPORT_EXTRA={roman:[baseCapCol("roman")],andromeda:[baseCapCol("andromeda")],koshokan:[baseCapCol("koshokan")]};
 const PRACTICE_ABBR=[[/コントロール/g,"コン"],[/スタミナ/g,"スタ"],[/変化球/g,"変化"],[/メンタル(\([^)]*\)|（[^）]*）)?/g,"メン"]];
 const abbrPractice=v=>state.school==="roman"&&typeof v==="string"?PRACTICE_ABBR.reduce((t,[re,to])=>t.replace(re,to),v):v;
 
