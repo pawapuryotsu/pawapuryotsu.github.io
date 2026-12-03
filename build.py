@@ -8,7 +8,7 @@ from datetime import date
 SITE_URL = "https://pawapuryotsu.com"   # 独自ドメインにしたら "https://example.com" のように変える
 CUSTOM_DOMAIN = "pawapuryotsu.com"                          # 独自ドメインを使うときだけ "example.com" と書く（CNAME ファイルになる）
 ADSENSE_CLIENT = "ca-pub-8546020269968696"                           # AdSense のサイト追加で出る "ca-pub-1234567890123456"
-AD_SLOT = ""                                  # 広告ユニット（ディスプレイ広告・レスポンシブ）の data-ad-slot の番号。空なら広告枠は出さない。入れる場所は下の「広告枠」の所で自動で決まる
+AD_SLOT = "1265136620"                                  # 広告ユニット（ディスプレイ広告・レスポンシブ）の data-ad-slot の番号。空なら広告枠は出さない。入れる場所は下の「広告枠」の所で自動で決まる
 OPERATOR = "りょーつー"                       # 運営者名（ハンドルネーム）。ハンドルネーム以外は書かない
 OPERATOR_INTRO = "パワプロアプリをプレイしながら、YouTube でデッキ解説や育成動画を投稿しています。"
 CONTACT_FORM = "https://forms.gle/mXyapp3TYUPzyLAz6"                             # Googleフォームの URL（https://forms.gle/...）
