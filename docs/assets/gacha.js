@@ -137,6 +137,7 @@
       if (n > 3 && ts.every((t) => t && t[(n - 1) * L - 1] >= 99.9)) break;
       const [p, s] = used(n * L);
       h += `<tr><td>${n}周<br><small><span class="cp-nw">${p}連</span>・<span class="cp-nw">石${s}個</span></small></td>${ts.map((t) => cell(t, n * L - 1)).join("")}</tr>`;
+      if (ts[2] && ts[2][n * L - 1] >= 80) break;   // PSR Lv50が80%を超えた周まで（管理人 2026-12-04）
     }
     $("g-tbl").innerHTML = h;
     const gs = [G.tables.gotSR, G.tables.gotPSR];
