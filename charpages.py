@@ -878,12 +878,15 @@ def build_page(c, text, config, decks, kinds, root="../../"):
     if cbs:
         parts.append(section(f"{name}のコンボイベント", "".join(combo_html(x, root, alias_names(c)) for x in cbs)))
     rk_now, rk_past = ranking_eval_html(c["name"], root)
-    parts += [
-        section(f"{name}の評価", sid="eval", inner=rk_now
+    ev_inner = (rk_now
                 + eval_html(text.get("評価", []))
                 + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(text["評価記入日"])}】</span></p>' if text.get("評価") and text.get("評価記入日") else "")   # 評価文を書いた日。評価文の一番下に出す（管理人指示 2026-11-11）
-                + rk_past),   # 「過去の評価はコチラ」は記入日の下（管理人 2026-12-02）
-    ]
+                + rk_past)   # 「過去の評価はコチラ」は記入日の下（管理人 2026-12-02）
+    # 評価がまだ無い時は欄ごと出さない（「準備中です」が残ると広告コードが外れるため。2026-12-04 管理人「広告コードも入れて欲しい」[サンタ]神良美砂）
+    if ev_inner.strip():
+        parts.append(section(f"{name}の評価", sid="eval", inner=ev_inner))
+    else:
+        toc.remove(("評価", "eval"))
     # 使用デッキ例は、そのキャラを使ったデッキがある時だけ出す（無い時は欄ごと出さない。2026-11-17 管理人、今後の全イベキャラに適用）
     dex = deck_examples(c["name"], decks, root)
     if dex:
