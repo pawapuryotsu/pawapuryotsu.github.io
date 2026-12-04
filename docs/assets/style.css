@@ -812,3 +812,9 @@ details.se-d>.se-t{margin-top:8px}
 .sm-ev{margin:8px 0 4px}
 .prose .sc-yt{max-width:640px;margin:0 auto 16px}
 .prose .sc-yt-note{max-width:640px;margin:0 auto 6px}
+/* イベキャラ評価の「過去の評価はコチラ」（2026-12-02 管理人）。ランキングの評価行の下に出す */
+.rk-past{margin:14px 0 6px}.rk-past .rs-old-in{padding-top:8px}
+
+/* カードの上の画像（トップのランキング・パワクエ欄など、2026-12-04） */
+.hg .scard .th{display:block;width:100%;max-width:200px;aspect-ratio:16/9;margin:0 auto 2px}
+.hg .scard .th img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}

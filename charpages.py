@@ -723,17 +723,51 @@ def rankings_of(name):
     return out
 
 
+def _ymd(d):
+    """「2026/11/9」なども比べられる形 (2026, 11, 9) に"""
+    try:
+        return tuple(int(x) for x in str(d).split("/"))
+    except ValueError:
+        return ()
+
+
+def is_past_ranking(r):
+    """過去の評価か。ranking.json の「過去の評価にする日」で、そのランキングの種別（野手・投手）の日付以前に評価したもの（管理人 2026-12-02）"""
+    # 決まり（管理人 2026-12-02）：
+    # ① 新しいシナリオが実装されたら、同じ種別（野手シナリオなら野手、投手シナリオなら投手）の過去のシナリオの評価を全部格納する
+    #    → ranking.json の「過去の評価にする日」のその種別の日付を、新シナリオの実装日に書き換える
+    # ② 同じシナリオ（「学園」が同じ）の評価が新しく出たら、前の評価を格納する（例：古書館高校 12月ランキングが出たら 11月を格納）。自動
+    cut = _RANKING.get("過去の評価にする日", {}).get(r.get("種別", ""))
+    if cut and r.get("評価日") and _ymd(r["評価日"]) <= _ymd(cut):
+        return True
+    gk = r.get("学園")
+    return bool(gk) and any(x is not r and x.get("学園") == gk and _ymd(x.get("評価日", "")) > _ymd(r.get("評価日", ""))
+                            for x in _RANKING.get("ranking", {}).values() if not x.get("キャラページに出さない"))
+
+
+def split_rankings(name):
+    """評価欄に出すランキングを (今の評価, 過去の評価) に分け、それぞれ評価日の新しい順に並べる（管理人 2026-12-02）"""
+    rs = sorted(rankings_of(name), key=lambda x: _ymd(x[0].get("評価日", "")), reverse=True)
+    return [x for x in rs if not is_past_ranking(x[0])], [x for x in rs if is_past_ranking(x[0])]
+
+
+def past_box(inner):
+    """「過去の評価はコチラ」の開閉ボタン。中身が無い時は出さない"""
+    return (f'<details class="rs-old rk-past"><summary>過去の評価はコチラ</summary><div class="rs-old-in">{inner}</div></details>'
+            if inner else "")
+
+
 def date_label(r):
     return f'<span class="rk-date">【評価日{e(r["評価日"])}】</span>' if r.get("評価日") else ""
 
 
 def ranking_eval_html(name, root):
     """キャラページの評価欄に出す、ランキングでの位置づけ"""
-    out = ""
-    for r, t, why in rankings_of(name):
-        out += (f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
+    def box(r, t, why):
+        return (f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
                 f'<a href="{root}{r["path"]}">{e(r["短い名前"])}</a>{date_label(r)}</div>' + paras(why) + "</div>")
-    return out
+    now, past = split_rankings(name)
+    return "".join(box(*x) for x in now), past_box("".join(box(*x) for x in past))
 
 
 CHAR_PATHS = {}   # キャラ名（chars.json の name）→ "chars/番号/"。公開しているキャラだけ。デッキページのリンクにも使う（build.py）
@@ -843,10 +877,12 @@ def build_page(c, text, config, decks, kinds, root="../../"):
     cbs = combos_of(c)
     if cbs:
         parts.append(section(f"{name}のコンボイベント", "".join(combo_html(x, root, alias_names(c)) for x in cbs)))
+    rk_now, rk_past = ranking_eval_html(c["name"], root)
     parts += [
-        section(f"{name}の評価", sid="eval", inner=ranking_eval_html(c["name"], root)
+        section(f"{name}の評価", sid="eval", inner=rk_now
                 + eval_html(text.get("評価", []))
-                + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(text["評価記入日"])}】</span></p>' if text.get("評価") and text.get("評価記入日") else "")),   # 評価文を書いた日。評価文の一番下に出す（管理人指示 2026-11-11）
+                + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(text["評価記入日"])}】</span></p>' if text.get("評価") and text.get("評価記入日") else "")   # 評価文を書いた日。評価文の一番下に出す（管理人指示 2026-11-11）
+                + rk_past),   # 「過去の評価はコチラ」は記入日の下（管理人 2026-12-02）
     ]
     # 使用デッキ例は、そのキャラを使ったデッキがある時だけ出す（無い時は欄ごと出さない。2026-11-17 管理人、今後の全イベキャラに適用）
     dex = deck_examples(c["name"], decks, root)
@@ -1138,6 +1174,21 @@ def _nice_name(name):
     return f'{e(m.group(1))}<wbr><span class="cp-nw">{e(m.group(2))}</span>' if m else e(name)
 
 
+TOP_NEW_ICONS = ""   # トップ「イベキャラ一覧」カードに出す、登場日（実装日）が新しい2人のアイコン（2026-12-04 管理人）。build.py の {{chars_new_icons}}
+
+
+def top_new_icons(items):
+    now, out = _now_jst()[:10], []
+    for pid, c, full in sorted(items, key=lambda t: (t[1].get("実装日") or "", t[0]), reverse=True):
+        d = (c.get("実装日") or "").replace("/", "-")
+        if not d or d > now or not c.get("_icon"):
+            continue
+        out.append(f'<img src="{{{{root}}}}img/chars/{pid}.png" alt="{e(full)}" width="48" height="48" loading="lazy">')
+        if len(out) == 2:
+            break
+    return f'<span class="gc-icons">{"".join(out)}</span>' if out else ""
+
+
 def new_chars_html(items):
     """イベキャラ一覧の上の「新キャラクター」欄（2026-11-26 管理人）。見た目はトップの「最近の更新」と同じ。
     初登場日（実装日）から3週間の日の14時（日本時間）に外す。サイトを更新しない日でも消えるように、ページの中でも日時を見て消す"""
@@ -1182,6 +1233,8 @@ def index_page(items, config, noindex):
     # 「兼用」の絞り込みボタンは出さず、兼用のキャラは投手用・野手用のどちらで絞っても出す（2026-11-26 管理人）
     kinds_ = [k for k in kinds_ if k != "兼用"]
     chips = "".join(f'<button type="button" class="cl-chip" data-t="{e(k)}">{e(k)}</button>' for k in kinds_)
+    global TOP_NEW_ICONS
+    TOP_NEW_ICONS = top_new_icons(items)
     new_html = new_chars_html(items)
     meta = ("title: イベキャラ一覧（評価・イベント・金特）｜パワプロアプリ攻略ベース\ncrumb: イベキャラ一覧\n"
             "description: パワプロアプリのイベキャラのボーナス・金特・イベントをまとめたページの一覧です。名前や読みで検索できます。\n"
