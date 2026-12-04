@@ -56,14 +56,15 @@ def _eval_html(g, src_dir):
     if isinstance(com, str):
         com = [com] if com else []
     chs = _chars(g)
-    chara_eval = "".join(f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
-                         f'<a href="{{{{root}}}}{r["path"]}">{e(r["短い名前"])}</a>{charpages.date_label(r)}</div></div>'
-                         for ch in chs for r, t, _ in charpages.rankings_of(ch["chara"]))
+    def rows(name):   # 評価日の新しい順。過去の評価（キャラページで「過去の評価はコチラ」に入れるもの）はガチャ記事では出さない（管理人 2026-12-02）
+        def box(r, t):
+            return (f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
+                    f'<a href="{{{{root}}}}{r["path"]}">{e(r["短い名前"])}</a>{charpages.date_label(r)}</div></div>')
+        now, _past = charpages.split_rankings(name)
+        return "".join(box(r, t) for r, t, _ in now)
+    chara_eval = "".join(rows(ch["chara"]) for ch in chs)
     if len(chs) > 1:   # キャラごとに分けて出す
-        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + "".join(
-            f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
-            f'<a href="{{{{root}}}}{r["path"]}">{e(r["短い名前"])}</a>{charpages.date_label(r)}</div></div>'
-            for r, t, _ in charpages.rankings_of(ch["chara"])) for ch in chs if charpages.rankings_of(ch["chara"]))
+        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if charpages.split_rankings(ch["chara"])[0])
     if not com and not chara_eval:
         return ""
     out = '<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
@@ -310,7 +311,7 @@ GEND_SCRIPT = ("<script>(function(){var n=Date.now();document.querySelectorAll('
 # json に "past": true / false を書けば、そちらを優先する（手で移したい・戻したいとき用）。
 # まだ終わったガチャが無いので noindex（管理人指示）。トップ「最近の更新」にも出さない（src/home_updates.json）。
 PAST_PATH = "gacha/past/"
-PAST_NOINDEX = True
+PAST_NOINDEX = False   # 2026-12-04 管理人：トップから過去のガチャへの導線を戻す
 PAST_CARD = (f'<a class="scard" href="{{{{root}}}}{PAST_PATH}"><h3>過去のガチャ</h3>'
              f'<p>ガチャ期間が終了したガチャの<span class="cp-nw">記事をまとめています。</span></p><span class="go" aria-hidden="true">→</span></a>')
 
