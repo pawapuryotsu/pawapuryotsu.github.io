@@ -1,0 +1,44 @@
+{
+  "id": "2026_1204_kamira_misa",
+  "title": "ループガチャ クリスマス記念’26 [サンタ]神良美砂 デビュー",
+  "chara": "[サンタ]神良美砂",
+  "char_page": "chars/0048/",
+  "icon": "img/chars/0048.png",
+  "period": "2026年12月4日(金)14:00〜12月26日(土)13:59",
+  "checked": "2026-12-04",
+  "sources": [
+    {"label": "ガチャのお知らせ", "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1204_Gacha_K-mVvY86D.php?set_user_id=0"},
+    {"label": "提供割合", "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/gacha_probs/event_6606_HLAWxNuR.php?set_user_id=0"}
+  ],
+  "loop": true,
+  "old_ver": true,
+  "old_name": "神良美砂（[サンタ]以外）",
+  "mix": {"n": 123, "name": "神良美砂", "short": "通常版"},
+  "share": {"PSR": 23.27, "SR": 23.27, "PR": 16.04, "R": 18.16},
+  "steps": [
+    {"name": "ステップ1", "pulls": 6, "cost": 25, "slots": [
+      {"n": 1, "label": "「SR」以上1枚確定枠", "rarity": {"PSR": 0.5, "SR": 99.5}, "target": "share"},
+      {"n": 5, "label": "上記以外", "rarity": {"PSR": 1, "SR": 6, "PR": 20.95, "R": 72.05}, "target": "share"}
+    ]},
+    {"name": "ステップ2", "pulls": 10, "cost": 40, "slots": [
+      {"n": 1, "label": "「PR」以上の「[サンタ]神良美砂」1枚確定枠", "rarity": {"PSR": 0.5, "SR": 3, "PR": 96.5}, "target": "only"},
+      {"n": 9, "label": "上記以外", "rarity": {"PSR": 1, "SR": 6, "PR": 20.95, "R": 72.05}, "target": "share"}
+    ]},
+    {"name": "ステップ3", "pulls": 10, "cost": 50, "slots": [
+      {"n": 8, "label": "「R」以上の「[サンタ]神良美砂」8枚確定枠", "rarity": {"PSR": 0.5, "SR": 3, "PR": 20.95, "R": 75.55}, "target": "only"},
+      {"n": 2, "label": "上記以外", "rarity": {"PSR": 1, "SR": 6, "PR": 20.95, "R": 72.05}, "target": "share"}
+    ]},
+    {"name": "ステップ4", "pulls": 10, "cost": 50, "slots": [
+      {"n": 1, "label": "「SR」以上の「[サンタ]神良美砂」1枚確定枠", "rarity": {"PSR": 20, "SR": 80}, "target": "only"},
+      {"n": 9, "label": "上記以外", "rarity": {"PSR": 1, "SR": 6, "PR": 20.95, "R": 72.05}, "target": "share"}
+    ]}
+  ],
+  "comment": [
+    "{太:結論：1ループできる石(165個)があるならガチャ引くべきです。古書館高校で必要なものが揃っていて非常に強力です。}",
+    "{青太:現段階で基礎ボーナスの合計とコツイベントボーナスが非常に高いだけでなく、筋力練習改革持ち、イベント回復3回(うち2回は大回復)、古書館高校と相性がいい捕球上限10持ちとメリットが非常に多いキャラクターです。}SR45でもかなり高水準の性能になっています。",
+    "イベキャラの上限開放も比較的行いやすく、{青太:ヴァンプ高校PR選択ガチャ券やハロウィンパーティSR選択ガチャ券などの過去イベント報酬チケットで、過去バージョンの神良を入手する事が出来ます。}",
+    "{赤太:ただしPSRを引ける確率が低く天井がないので、PSR50を目指す場合は沼にハマる可能性があります。そこだけは注意しましょう。}",
+    "筋力練習改革と捕球上限10はサポートデッキでも発動するので、環境終盤になってもサポートで活躍させられる可能性もあります。"
+  ],
+  "comment_date": "2026/12/04"
+}
