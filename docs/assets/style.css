@@ -199,7 +199,7 @@ footer .flinks{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-
 footer .flinks a{color:var(--field-ink);font-size:13px}
 
 /* ===== 広告枠：AdSenseの設定を入れるまでは何も表示しない ===== */
-.ad-slot{margin:8px 0;text-align:center;min-height:100px}
+.ad-slot{margin:24px 0;text-align:center;min-height:100px}
 .ad-slot::before{content:"スポンサーリンク";display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
 
 .guideimg{display:block;width:auto;max-width:100%;height:auto;border-radius:8px}
@@ -738,7 +738,7 @@ a.hg .scard:hover,.hg a.scard:hover{background:#f6f8fa}
 /* 過去のガチャ /gacha/past/ の表（2026-11-25 管理人） */
 table.gpast td{vertical-align:middle;padding:8px 6px}
 table.gpast td.gp-ic,table.gpast th.gp-ic{width:1%;padding-left:0;padding-right:4px}
-table.gpast td.gp-ic a{display:flex;flex-direction:column;gap:3px}
+table.gpast td.gp-ic a,table.gpast td.gp-ic .gp-icw{display:flex;flex-direction:column;gap:3px}
 table.gpast td.gp-ic img{display:block;flex:none;width:44px;height:44px;max-width:none;border-radius:6px}
 table.gpast th:first-child{white-space:nowrap}
 table.gpast td.gp-name{white-space:normal;font-weight:700}
@@ -814,3 +814,7 @@ details.se-d>.se-t{margin-top:8px}
 .prose .sc-yt-note{max-width:640px;margin:0 auto 6px}
 /* イベキャラ評価の「過去の評価はコチラ」（2026-12-02 管理人）。ランキングの評価行の下に出す */
 .rk-past{margin:14px 0 6px}.rk-past .rs-old-in{padding-top:8px}
+
+/* カードの上の画像（トップのランキング・パワクエ欄など、2026-12-04） */
+.hg .scard .th{display:block;width:100%;max-width:200px;aspect-ratio:16/9;margin:0 auto 2px}
+.hg .scard .th img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}
