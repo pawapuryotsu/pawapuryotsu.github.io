@@ -275,15 +275,34 @@ def generate(src):
         pages.append(f"<!--\n{meta}-->\n" + _body(g, "", src))
         # カードにイベキャラのアイコンを付ける（json の icon、2キャラのガチャは charas の icon を全員分。2026-11-24 管理人）
         icons = "".join(f'<img src="{{{{root}}}}{e(ch["icon"])}" alt="" width="48" height="48" loading="lazy">' for ch in (g.get("charas") or [g]) if ch.get("icon"))
-        cards.append((g["id"], _ended(g), f'<a class="scard gcard" href="{{{{root}}}}{path}">' + (f'<span class="gc-icons">{icons}</span>' if icons else "") + f'<span class="tag p">{e(g["chara"])}</span><h3><span class="cp-nw">{e(g["chara"])}の</span><span class="cp-nw">{gw(g)}は</span><span class="cp-nw">引くべき？</span></h3>'
+        end = _end_dt(g)
+        gend = f' data-gend="{end.isoformat()}"' if end and not _ended(g) else ""   # 終了日時にトップから自動で消す（2026-12-04 管理人）
+        cards.append((g["id"], _ended(g), f'<a class="scard gcard"{gend} href="{{{{root}}}}{path}">' + (f'<span class="gc-icons">{icons}</span>' if icons else "") + f'<span class="tag p">{e(g["chara"])}</span><h3><span class="cp-nw">{e(g["chara"])}の</span><span class="cp-nw">{gw(g)}は</span><span class="cp-nw">引くべき？</span></h3>'
                                f'<p>SR Lv45・PSR Lv50の完成確率と<span class="cp-nw">シミュレータ。</span></p><span class="go" aria-hidden="true">→</span></a>'))
         if _ended(g):
-            past_rows.append((_end_dt(g), g, path))
+            past_rows.append((_end_dt(g), g, path, False))
+        elif end and "past" not in g:
+            past_rows.append((end, g, path, True))   # まだ期間中：表には入れておき、終了日時にページ内スクリプトで表示（2026-12-04 管理人）
+    # 記事を作らなかったガチャも、過去のガチャの表に記事リンク無しで載せる（src/gacha_past_no_article.json、2026-12-04 管理人）
+    na = src / "gacha_past_no_article.json"
+    for g in (json.loads(na.read_text(encoding="utf-8"))["list"] if na.exists() else []):
+        end = _end_dt(g)
+        if _ended(g):
+            past_rows.append((end, g, None, False))
+        elif end:
+            past_rows.append((end, g, None, True))
     cards.sort(key=lambda x: x[0], reverse=True)   # 新しいガチャを上に
     past_rows.sort(key=lambda x: (x[0] is not None, x[0] or 0, x[1]["id"]), reverse=True)   # 過去のガチャは終了日時が新しい順（2026-11-25 管理人）
     pages.append(_past_page(past_rows))
     now = [c for _, ended, c in cards if not ended] + ([] if PAST_NOINDEX else [PAST_CARD])   # 検索に出さない間は「過去のガチャ」へのカードを出さない（2026-11-29）
+    if any(c[1] is False and "data-gend" in c[2] for c in cards):
+        now.append(GEND_SCRIPT)
     return pages, "\n  ".join(now)
+
+
+# トップ「ガチャ」欄のカードを終了日時（日本時間14時）に自動で消す。ビルドし直さなくても消える（2026-12-04 管理人）
+GEND_SCRIPT = ("<script>(function(){var n=Date.now();document.querySelectorAll('.gcard[data-gend]').forEach(function(e){"
+               "if(n>=Date.parse(e.getAttribute('data-gend')))e.parentNode.removeChild(e)})})();</script>")
 
 
 # 「過去のガチャ」ページ（/gacha/past/、2026-11-17 管理人）。ガチャ期間が終わったガチャの記事のカードをここに並べる。
@@ -344,7 +363,9 @@ def _name_html(name):
     m = re.match(r"(\[[^\]]*\])(.+)", name)
     if not m:
         return f'<span class="cp-nw">{e(name)}</span>'
-    return f'<span class="cp-nw">{e(m.group(1))}</span><wbr><span class="cp-nw">{e(m.group(2))}</span>'
+    # 長い名前（ルーカス・ジョンソン等）は「・」の後でも折り返す（2026-12-04）
+    rest = "<wbr>".join(f'<span class="cp-nw">{e(x)}</span>' for x in re.findall(r"[^・]+・?", m.group(2)))
+    return f'<span class="cp-nw">{e(m.group(1))}</span><wbr>{rest}'
 
 
 def _past_page(rows):
@@ -360,7 +381,8 @@ def _past_page(rows):
     if not rows:
         return f"<!--\n{meta}-->\n" + body + '<div class="prose"><p>まだ期間が終了したガチャは<span class="cp-nw">ありません。</span></p></div>\n'
     trs = []
-    for _, g, path in rows:
+    has_wait = False
+    for _, g, path, wait in rows:
         chs = g.get("charas") or [g]
         icons = "".join(f'<img src="{{{{root}}}}{e(ch["icon"])}" alt="" width="44" height="44" loading="lazy">' for ch in chs if ch.get("icon"))
         names = "".join(f'<span class="gp-nm">{_name_html(ch["chara"])}</span>' for ch in chs)
@@ -371,11 +393,20 @@ def _past_page(rows):
             if len(chs) > 1 and rk:
                 rk = f'<span class="gp-who">{e(ch["chara"])}</span>' + rk
             evals += rk
-        trs.append(f'<tr><td class="gp-ic"><a href="{{{{root}}}}{path}">{icons}</a></td>'
-                   f'<td class="gp-name"><a href="{{{{root}}}}{path}">{names}</a></td>'
+        # まだ期間中のガチャは hidden で入れておき、終了日時にページ内スクリプトで表示する（2026-12-04 管理人）
+        attr = f' hidden data-gshow="{_end_dt(g).isoformat()}"' if wait else ""
+        has_wait = has_wait or wait
+        if path:
+            ic, nm = f'<a href="{{{{root}}}}{path}">{icons}</a>', f'<a href="{{{{root}}}}{path}">{names}</a>'
+        else:   # 記事なし
+            ic, nm = f'<span class="gp-icw">{icons}</span>', names
+        trs.append(f'<tr{attr}><td class="gp-ic">{ic}</td>'
+                   f'<td class="gp-name">{nm}</td>'
                    f'<td class="gp-pd">{_period_label(g)}</td>'
                    f'<td class="gp-ev">{evals or "－"}</td></tr>')
     body += ('<div class="prose"><div class="tablewrap"><table class="gpast"><thead><tr><th class="gp-ic" aria-label="アイコン"></th><th>イベキャラ</th><th>ガチャ期間</th><th>評価</th></tr></thead>\n<tbody>\n'
              + "\n".join(trs) + '\n</tbody></table></div>\n'
-             '<p class="muted">イベキャラ名を押すと、そのガチャの「引くべき？」記事を開きます。評価はランキングでのランクです。</p></div>\n')
+             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。評価はランキングでのランクです。</p></div>\n'
+             + ("<script>(function(){var n=Date.now();document.querySelectorAll('tr[data-gshow]').forEach(function(e){"
+                "if(n>=Date.parse(e.getAttribute('data-gshow')))e.removeAttribute('hidden')})})();</script>\n" if has_wait else ""))
     return f"<!--\n{meta}-->\n" + body

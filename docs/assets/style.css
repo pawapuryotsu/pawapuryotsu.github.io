@@ -738,7 +738,7 @@ a.hg .scard:hover,.hg a.scard:hover{background:#f6f8fa}
 /* 過去のガチャ /gacha/past/ の表（2026-11-25 管理人） */
 table.gpast td{vertical-align:middle;padding:8px 6px}
 table.gpast td.gp-ic,table.gpast th.gp-ic{width:1%;padding-left:0;padding-right:4px}
-table.gpast td.gp-ic a{display:flex;flex-direction:column;gap:3px}
+table.gpast td.gp-ic a,table.gpast td.gp-ic .gp-icw{display:flex;flex-direction:column;gap:3px}
 table.gpast td.gp-ic img{display:block;flex:none;width:44px;height:44px;max-width:none;border-radius:6px}
 table.gpast th:first-child{white-space:nowrap}
 table.gpast td.gp-name{white-space:normal;font-weight:700}
