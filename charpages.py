@@ -1211,13 +1211,31 @@ q.addEventListener("input",run);
 def guide_html(r):
     """ランキングの解説欄（評価基準・加点要素など）。Tier表の下に、見出しごとのまとまりで出す"""
     out = ""
-    for g in r.get("解説欄", []):
+    for gi, g in enumerate(r.get("解説欄", []), 1):
         body = ""
         if g.get("箇条書き"):
             body += '<ul class="rk-list">' + "".join(f"<li>{rich(x)}</li>" for x in g["箇条書き"]) + "</ul>"
         body += paras(g.get("文章", []))
-        out += f'<section class="cp-sec"><h2>{e(g["見出し"])}</h2>{body}</section>'
+        out += f'<section class="cp-sec" id="g{gi}"><h2>{e(g["見出し"])}</h2>{body}</section>'
     return out + video_html(r)
+
+
+def ranking_toc_html(r):
+    """ランキングの目次。Tier表の下に、キャラページ上部の目次と同じ見た目で出す（2026-12-04 管理人「ランキング形式のページは下に目次」）。
+    全ランキングに出す（出さない時だけ ranking.json に "目次": false）。見出しの【】は外して出す。長い見出しは各見出しの「目次名」で短くできる。
+    並びはページと同じ：上の解説欄 → 解説動画(上) → ボーナス一覧 → 解説欄 → 解説動画 → ギミック貢献度"""
+    name = lambda g: g.get("目次名") or g["見出し"].strip("【】")
+    items = [(name(g), f"t{gi}") for gi, g in enumerate(r.get("上の解説欄", []), 1)]
+    if r.get("動画") and r.get("上の解説欄"):
+        items.append(("解説動画", "video"))
+    if r.get("ボーナス表"):
+        items.append(("ボーナス一覧", "bonus"))
+    items += [(name(g), f"g{gi}") for gi, g in enumerate(r.get("解説欄", []), 1)]
+    if video_html(r):
+        items.append((r.get("動画見出し", "【解説動画】").strip("【】"), "video"))
+    if r.get("ギミック貢献度"):
+        items.append(("ギミック貢献度", "gimmick"))
+    return toc_html(items) if items else ""
 
 
 def video_html(r):
@@ -1229,7 +1247,7 @@ def video_html(r):
     if not re.fullmatch(r"[\w-]{11}", vid):
         raise SystemExit(f"ランキング {r['title']} の「動画」がYouTubeのIDの形ではありません：{vid}")
     url = f"https://www.youtube.com/watch?v={vid}"
-    return (f'<section class="cp-sec"><h2>{e(r.get("動画見出し", "【解説動画】"))}</h2>'
+    return (f'<section class="cp-sec" id="video"><h2>{e(r.get("動画見出し", "【解説動画】"))}</h2>'
             f'<a class="yt" href="{url}" data-id="{vid}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="動画のサムネイル" loading="lazy" onerror="this.parentNode.style.display=\'none\'"><span class="play">▶</span></a>'
             f'<a class="video" href="{url}">YouTubeで見る</a></section>'
             '<script>(function(){if(matchMedia("(hover: none) and (pointer: coarse)").matches)return;'
@@ -1280,7 +1298,7 @@ def bonus_table_html(r, chars, icons=None):
             rows += (f'<tr><td class="bt-t"><span class="tier tier-{t}">{t}</span></td><th><div class="bt-nm">{icons.get(x["name"], "") if icons else ""}<div>{nick}<span>{"".join(f"<b>{e(w)}</b>" for w in re.findall(r"[^・=]+[・=]?", c["苗字"] + (c["名前"] or "")))}</span></div></div></th>'
                      f'<td>{e(ev)}</td><td class="bt-mx">{fmt(top[0])}</td><td>{fmt(low[0])}</td>'
                      f'<td class="bt-mx">{fmt(top[1])}</td><td>{fmt(low[1])}</td><td>{e(recommended_lv(c))}</td></tr>')
-    return ('<section class="cp-sec"><h2>ボーナス一覧</h2><div class="bt-wrap"><table class="bt">'
+    return ('<section class="cp-sec" id="bonus"><h2>ボーナス一覧</h2><div class="bt-wrap"><table class="bt">'
             '<thead><tr><th rowspan="2"></th><th rowspan="2">キャラ</th><th rowspan="2">前後</th><th colspan="2">基礎合計</th><th colspan="2">コツボナ</th><th rowspan="2">推奨Lv</th></tr>'
             '<tr><th>PSR50</th><th>Lv35</th><th>PSR50</th><th>Lv35</th></tr></thead>'
             f'<tbody>{rows}</tbody></table></div>'
@@ -1314,7 +1332,7 @@ def notice_html(r):
 def top_guide_html(r):
     """Tier表の上に出す解説（「上の解説欄」。見出し・文章・箇条書き）。書き方は「解説欄」と同じ"""
     out, need_x = "", False
-    for g in r.get("上の解説欄", []):
+    for gi, g in enumerate(r.get("上の解説欄", []), 1):
         body = ""
         for t in g.get("文章", []):
             m = re.fullmatch(r"https://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)\S*", t.strip())
@@ -1328,12 +1346,12 @@ def top_guide_html(r):
                 body += f"<p>{_autolink(rich(t))}</p>"
         if g.get("箇条書き"):
             body += '<ul class="rk-list">' + "".join(f"<li>{_autolink(rich(x))}</li>" for x in g["箇条書き"]) + "</ul>"
-        out += f'<section class="cp-sec"><h2>{e(g["見出し"])}</h2>{body}</section>'
+        out += f'<section class="cp-sec" id="t{gi}"><h2>{e(g["見出し"])}</h2>{body}</section>'
     if need_x:
         out += '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>'
     if r.get("動画") and r.get("上の解説欄"):   # 解説動画（YouTubeの動画ID）。「上の解説欄」がある記事型のランキングだけ、ここ（Tier表の上）に出す。それ以外は video_html で解説欄の下に出す
         vid = e(r["動画"])
-        out += (f'<section class="cp-sec"><h2>【解説動画】</h2><a class="rk-video" href="https://youtu.be/{vid}" target="_blank" rel="noopener">'
+        out += (f'<section class="cp-sec" id="video"><h2>【解説動画】</h2><a class="rk-video" href="https://youtu.be/{vid}" target="_blank" rel="noopener">'
                 f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="解説動画（YouTube）" width="480" height="360" loading="lazy"></a></section>')
     return out
 
@@ -1419,13 +1437,15 @@ def ranking_pages(items, config, chars, chars_path):
                 + (f'<div class="rk-intro">{intro}</div>' if intro else "")
                 + top_guide_html(r)
                 + (f'<div class="tier-table">{rows}</div>' if n else '<p class="muted">準備中です。</p>')
+                + (ranking_toc_html(r) if r.get("目次", True) else "")   # Tier表の下に目次（2026-12-04 管理人）
                 + (bonus_table_html(r, chars, bt_icons) if r.get("ボーナス表") else "")
                 + guide_html(r)
                 + (gimmick_table_html(r) if r.get("ギミック貢献度") else "")   # 解説欄（評価基準など）の下（2026-11-30 管理人）
                 + sknav_html(key))   # キャラごとの評価文章は、各キャラのページ（src/chars/texts/<名前>.json の「評価」）にだけ書く
         # 「検索用タイトル」があれば <title> だけそれにする（見出し・パンくず・SNS画像は title のまま。2026-11-12 管理人OK）
         meta = "\n".join([f'title: {r.get("検索用タイトル") or r["title"]}｜パワプロアプリ攻略ベース', f'crumb: {r["title"]}', f'og_title: {r["title"]}',
-                          f'description: パワプロアプリのイベキャラを、Tier表（{"・".join(t for t in TIERS if r["ランク"].get(t))}）でランク付けしました。{r["title"]}の評価基準と、各キャラのランクをまとめています。',
+                          # 「検索用説明」があれば description をそれにする（2026-12-04 管理人OK）
+                          f'description: {r.get("検索用説明") or ("パワプロアプリのイベキャラを、Tier表（" + "・".join(t for t in TIERS if r["ランク"].get(t)) + "）でランク付けしました。" + r["title"] + "の評価基準と、各キャラのランクをまとめています。")}',
                           f'path: {r["path"]}', "nav: none"] + (["noindex: yes"] if r.get("公開") is False else [])) + "\n"
         pages.append(f"<!--\n{meta}-->\n{body}")
     return pages
