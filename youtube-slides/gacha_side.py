@@ -113,6 +113,7 @@ html,body{width:608px;height:1080px;overflow:hidden;background:transparent;font-
 .nm{font-weight:900;font-size:44px;line-height:1.15;padding-left:18px;border-left:12px solid #2e7d32;margin-bottom:10px;white-space:nowrap}
 .nm small{display:block;font-size:.55em;color:#555}
 .sec{margin-top:12px}
+.sec+.sec:not(.gx){padding-top:12px;border-top:2px solid #c9d3e3}   /* 項目の境目に薄い線（2026-12-04 管理人） */
 .sec h3{font-weight:900;font-size:28px;padding-left:14px;border-left:9px solid #1a5fd0;margin-bottom:4px}
 table{width:100%;border-collapse:collapse}
 tr{border-top:2px solid #e3e6ea}tr:first-child{border-top:0}
