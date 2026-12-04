@@ -1379,6 +1379,15 @@ def notice_html(r):
     lines = r.get("お知らせ", [])
     if not lines:
         return ""
+    # 「お知らせ期限」（"2026-12-11T14:00"、日本時間）：その時刻を過ぎたら赤枠ごと消す。ビルド時にも出さない＋ページ内スクリプトで消す（2026-12-04 管理人「1週間後に自動で消す」）
+    end = r.get("お知らせ期限")
+    if end and _now_jst() >= end:
+        return ""
+    if end:
+        return (f'<div class="dr-update" id="rk-notice" data-until="{e(end)}">' + "".join(f"<p>{rich(x)}</p>" for x in lines)
+                + (f'<p><a class="tx-bold" href="../../{e(r["お知らせリンク"]["先"])}">{rich(r["お知らせリンク"]["文字"])}</a></p>' if r.get("お知らせリンク") else "")
+                + "</div><script>(function(){var n=document.getElementById('rk-notice');"
+                  "if(n&&n.getAttribute('data-until')<=new Date(Date.now()+9*36e5).toISOString().slice(0,16))n.remove();})();</script>")
     # 「お知らせリンク」：赤枠の最後に出すリンク（{"文字": …, "先": "ranking/koshokan/"}。予想ページから実装後のランキングへ案内、2026-11-30 管理人）
     ln = r.get("お知らせリンク")
     link = f'<p><a class="tx-bold" href="../../{e(ln["先"])}">{rich(ln["文字"])}</a></p>' if ln else ""
