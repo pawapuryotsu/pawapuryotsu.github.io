@@ -1211,13 +1211,24 @@ q.addEventListener("input",run);
 def guide_html(r):
     """ランキングの解説欄（評価基準・加点要素など）。Tier表の下に、見出しごとのまとまりで出す"""
     out = ""
-    for g in r.get("解説欄", []):
+    for gi, g in enumerate(r.get("解説欄", []), 1):
         body = ""
         if g.get("箇条書き"):
             body += '<ul class="rk-list">' + "".join(f"<li>{rich(x)}</li>" for x in g["箇条書き"]) + "</ul>"
         body += paras(g.get("文章", []))
-        out += f'<section class="cp-sec"><h2>{e(g["見出し"])}</h2>{body}</section>'
+        out += f'<section class="cp-sec" id="g{gi}"><h2>{e(g["見出し"])}</h2>{body}</section>'
     return out + video_html(r)
+
+
+def ranking_toc_html(r):
+    """ランキングの目次（ranking.json に "目次": true）。Tier表の下に、キャラページ上部の目次と同じ見た目で出す（2026-12-04 管理人）。
+    見出しの【】は外して出す。解説欄 → 解説動画 → ギミック貢献度 の順（ページの並びと同じ）"""
+    items = [(g["見出し"].strip("【】"), f"g{gi}") for gi, g in enumerate(r.get("解説欄", []), 1)]
+    if video_html(r):
+        items.append((r.get("動画見出し", "【解説動画】").strip("【】"), "video"))
+    if r.get("ギミック貢献度"):
+        items.append(("ギミック貢献度", "gimmick"))
+    return toc_html(items) if items else ""
 
 
 def video_html(r):
@@ -1229,7 +1240,7 @@ def video_html(r):
     if not re.fullmatch(r"[\w-]{11}", vid):
         raise SystemExit(f"ランキング {r['title']} の「動画」がYouTubeのIDの形ではありません：{vid}")
     url = f"https://www.youtube.com/watch?v={vid}"
-    return (f'<section class="cp-sec"><h2>{e(r.get("動画見出し", "【解説動画】"))}</h2>'
+    return (f'<section class="cp-sec" id="video"><h2>{e(r.get("動画見出し", "【解説動画】"))}</h2>'
             f'<a class="yt" href="{url}" data-id="{vid}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="動画のサムネイル" loading="lazy" onerror="this.parentNode.style.display=\'none\'"><span class="play">▶</span></a>'
             f'<a class="video" href="{url}">YouTubeで見る</a></section>'
             '<script>(function(){if(matchMedia("(hover: none) and (pointer: coarse)").matches)return;'
@@ -1419,6 +1430,7 @@ def ranking_pages(items, config, chars, chars_path):
                 + (f'<div class="rk-intro">{intro}</div>' if intro else "")
                 + top_guide_html(r)
                 + (f'<div class="tier-table">{rows}</div>' if n else '<p class="muted">準備中です。</p>')
+                + (ranking_toc_html(r) if r.get("目次") else "")   # Tier表の下に目次（2026-12-04 管理人）
                 + (bonus_table_html(r, chars, bt_icons) if r.get("ボーナス表") else "")
                 + guide_html(r)
                 + (gimmick_table_html(r) if r.get("ギミック貢献度") else "")   # 解説欄（評価基準など）の下（2026-11-30 管理人）
