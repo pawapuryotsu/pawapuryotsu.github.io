@@ -200,7 +200,7 @@ def _body(g, root_icon, src_dir):
   {old_box}
   <div class="g-goal" role="group" aria-label="目標"><button type="button" data-goal="LV40">Lv40</button><button type="button" data-goal="SR45">SR Lv45</button><button type="button" data-goal="PSR50">PSR Lv50</button></div>
   <div class="g-stat"><div>50%で達成<b id="g-p50"></b><small id="g-p50s"></small></div><div>80%で達成<b id="g-p80"></b><small id="g-p80s"></small></div><div>90%で達成<b id="g-p90"></b><small id="g-p90s"></small></div></div>
-  <h3>周回ごとの確率</h3>
+  <h3 class="g-line">周回ごとの確率</h3>
   <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">周回</th><th scope="col">Lv40</th><th scope="col">SR<br>Lv45</th><th scope="col">PSR<br>Lv50</th></tr></thead><tbody id="g-tbl"></tbody></table></div>
   <p>{loop_note}{used_txt}を使い、引き終わってから<span class="cp-nw">合成した場合の</span><span class="cp-nw">確率です。</span><br>Lv40は「PSRが1枚以上出る」か<span class="cp-nw">「SRを+3まで</span><span class="cp-nw">上限開放できる」</span><span class="cp-nw">確率です。</span><br><b>SR Lv45は、出たPSRもSRに<span class="cp-nw">合成する</span><span class="cp-nw">前提の確率です。</span></b><br>（くわしくは下の<span class="cp-nw">「計算のしかた」）</span></p>
   {both_box}

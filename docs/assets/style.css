@@ -475,6 +475,7 @@ table.slots th:not(:first-child):not(:last-child),table.slots td:not(.name):not(
 .rk-xpost blockquote.twitter-tweet{padding:12px;border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
 .cp-evdate{margin:12px 0 0;text-align:right}
 /* ===== ガチャ記事（/gacha/<id>/、gachapages.py・gacha.js） ===== */
+.prose h3.g-line{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
 .g-note{background:var(--clay-soft);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:14px}.g-note ul{margin:4px 0 0;padding-left:1.2em}.g-note li{margin:2px 0}
 .g-info{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 20px}.g-info>p{margin:6px 0}
 .g-meta{display:flex;gap:10px;align-items:center;font-size:14px}.g-meta img{flex:none;border-radius:6px}
