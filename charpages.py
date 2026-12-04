@@ -1138,6 +1138,21 @@ def _nice_name(name):
     return f'{e(m.group(1))}<wbr><span class="cp-nw">{e(m.group(2))}</span>' if m else e(name)
 
 
+TOP_NEW_ICONS = ""   # トップ「イベキャラ一覧」カードに出す、登場日（実装日）が新しい2人のアイコン（2026-12-04 管理人）。build.py の {{chars_new_icons}}
+
+
+def top_new_icons(items):
+    now, out = _now_jst()[:10], []
+    for pid, c, full in sorted(items, key=lambda t: (t[1].get("実装日") or "", t[0]), reverse=True):
+        d = (c.get("実装日") or "").replace("/", "-")
+        if not d or d > now or not c.get("_icon"):
+            continue
+        out.append(f'<img src="{{{{root}}}}img/chars/{pid}.png" alt="{e(full)}" width="48" height="48" loading="lazy">')
+        if len(out) == 2:
+            break
+    return f'<span class="gc-icons">{"".join(out)}</span>' if out else ""
+
+
 def new_chars_html(items):
     """イベキャラ一覧の上の「新キャラクター」欄（2026-11-26 管理人）。見た目はトップの「最近の更新」と同じ。
     初登場日（実装日）から3週間の日の14時（日本時間）に外す。サイトを更新しない日でも消えるように、ページの中でも日時を見て消す"""
@@ -1182,6 +1197,8 @@ def index_page(items, config, noindex):
     # 「兼用」の絞り込みボタンは出さず、兼用のキャラは投手用・野手用のどちらで絞っても出す（2026-11-26 管理人）
     kinds_ = [k for k in kinds_ if k != "兼用"]
     chips = "".join(f'<button type="button" class="cl-chip" data-t="{e(k)}">{e(k)}</button>' for k in kinds_)
+    global TOP_NEW_ICONS
+    TOP_NEW_ICONS = top_new_icons(items)
     new_html = new_chars_html(items)
     meta = ("title: イベキャラ一覧（評価・イベント・金特）｜パワプロアプリ攻略ベース\ncrumb: イベキャラ一覧\n"
             "description: パワプロアプリのイベキャラのボーナス・金特・イベントをまとめたページの一覧です。名前や読みで検索できます。\n"
