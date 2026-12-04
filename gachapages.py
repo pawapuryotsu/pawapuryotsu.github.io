@@ -311,7 +311,7 @@ GEND_SCRIPT = ("<script>(function(){var n=Date.now();document.querySelectorAll('
 # json に "past": true / false を書けば、そちらを優先する（手で移したい・戻したいとき用）。
 # まだ終わったガチャが無いので noindex（管理人指示）。トップ「最近の更新」にも出さない（src/home_updates.json）。
 PAST_PATH = "gacha/past/"
-PAST_NOINDEX = True
+PAST_NOINDEX = False   # 2026-12-04 管理人：トップから過去のガチャへの導線を戻す
 PAST_CARD = (f'<a class="scard" href="{{{{root}}}}{PAST_PATH}"><h3>過去のガチャ</h3>'
              f'<p>ガチャ期間が終了したガチャの<span class="cp-nw">記事をまとめています。</span></p><span class="go" aria-hidden="true">→</span></a>')
 
