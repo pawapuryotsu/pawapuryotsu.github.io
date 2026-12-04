@@ -137,13 +137,12 @@ def _body(g, root_icon, src_dir):
         rows = "".join(f'<tr><th scope="row" class="g-{r}">{r}</th>' + "".join(
             f'<td><input type="number" inputmode="numeric" min="0" max="9" data-old="{3 - i}_{l}" autocomplete="off" aria-label="旧バージョンの{r}+{l}の枚数"></td>' for l in range(6))
             + "</tr>" for i, r in enumerate(RS))
-        old_box = (f'<div class="g-dj g-old" data-nb><p class="g-h">旧バージョンの{e(g.get("old_name") or c)}を持っている場合（枚数を入れる）</p>'
+        old_box = (f'<details class="g-dj g-old" data-nb><summary class="g-h">旧バージョンの{e(g.get("old_name") or c)}を持っている場合はこちら（枚数を入れる）<span class="g-chev">▼</span></summary>'
                    '<table class="g-oldt"><thead><tr><th></th>' + "".join(f'<th scope="col">+{l}</th>' for l in range(6)) + f'</tr></thead><tbody>{rows}</tbody></table>'
                    '<p class="g-oldb"><button type="button" id="g-oldgo">計算する</button><button type="button" id="g-oldclr" class="ghost">クリア</button></p>'
                    '<p class="g-olds" id="g-olds" aria-live="polite"></p>'
-                   '<p class="muted">+0〜+5は上限開放の段階です。持っている旧バージョンのカードを素材として使う前提で、下の確率とシミュレータの確率が変わります'
-                   '（完成させるのは今回のバージョンです）。旧バージョンが2種類以上あるときは、まとめて入れてください。<br>'
-                   '<b><span class="cp-nw">旧バージョン込みの確率は、</span><span class="cp-nw">実際より少し低めに</span><span class="cp-nw">出ることがあります</span></b><span class="cp-nw">（くわしくは下の</span><span class="cp-nw">「計算のしかた」）。</span></p></div>')
+                   '<p class="muted">+0〜+5は上限開放の段階です。2種類以上あるときはまとめて入れてください。<br>'
+                   '<b><span class="cp-nw">少し低めに</span><span class="cp-nw">出ることがあります</span></b><span class="cp-nw">（くわしくは下の</span><span class="cp-nw">「計算のしかた」）。</span></p></details>')
         old_notes = "".join("\n    <li>" + x + "</li>" for x in [
             "<b>旧バージョンの手持ちを入れたとき</b>：旧バージョンのカードは素材として使います（完成させるのは今回のバージョンのカードです）。旧バージョンが2種類以上あっても、まとめて1つの旧バージョンとして計算します。",
             "旧バージョンを同じレアリティに合成するときの確率（+0で50%〜+4で100%、+5は75%で+3・25%で+2）のうち、<b>+5素材の「75%で+3」は推測値です</b>（ゲーム内で確認できないため、運営者の過去の調査によるおおよその値）。",
@@ -196,13 +195,13 @@ def _body(g, root_icon, src_dir):
   <h2 id="result">何周で完成する？</h2>
   {ch_btns}
   <div class="g-dj" data-nb><p class="g-h">ダイジョーブ博士像を使う場合（枚数を選ぶ）</p><div class="g-djs">{dj}</div>
-  <p class="muted">選んだ枚数の博士像を使える前提で、下の確率とシミュレータの確率が変わります。PSR像はPSR Lv50の計算だけに使います。</p></div>
+  <p class="muted">選んだ枚数で下の確率とシミュレータが変わります（PSR像はPSR Lv50だけに使います）。</p></div>
   {old_box}
   <div class="g-goal" role="group" aria-label="目標"><button type="button" data-goal="LV40">Lv40</button><button type="button" data-goal="SR45">SR Lv45</button><button type="button" data-goal="PSR50">PSR Lv50</button></div>
   <div class="g-stat"><div>50%で達成<b id="g-p50"></b><small id="g-p50s"></small></div><div>80%で達成<b id="g-p80"></b><small id="g-p80s"></small></div><div>90%で達成<b id="g-p90"></b><small id="g-p90s"></small></div></div>
   <h3 class="g-line">周回ごとの確率</h3>
   <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">周回</th><th scope="col">Lv40</th><th scope="col">SR<br>Lv45</th><th scope="col">PSR<br>Lv50</th></tr></thead><tbody id="g-tbl"></tbody></table></div>
-  <p>{loop_note}{used_txt}を使い、引き終わってから<span class="cp-nw">合成した場合の</span><span class="cp-nw">確率です。</span><br>Lv40は「PSRが1枚以上出る」か<span class="cp-nw">「SRを+3まで</span><span class="cp-nw">上限開放できる」</span><span class="cp-nw">確率です。</span><br><b>SR Lv45は、出たPSRもSRに<span class="cp-nw">合成する</span><span class="cp-nw">前提の確率です。</span></b><br>（くわしくは下の<span class="cp-nw">「計算のしかた」）</span></p>
+  <p class="g-tnote">引き終わってから<span class="cp-nw">合成した場合の確率です。</span><br>Lv40＝<span class="cp-nw">PSRが1枚以上</span>か<span class="cp-nw">SRを+3まで上限開放。</span><br><b>SR Lv45は、出たPSRも<span class="cp-nw">SRに合成する前提です。</span></b><br><span class="cp-nw">（くわしくは下の</span><span class="cp-nw">「計算のしかた」）</span></p>
   {both_box}
   <h3>SR・PSRが引ける確率</h3>
   <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">ステップ</th><th scope="col">石</th><th scope="col">SRが<span class="cp-nw">1枚以上</span></th><th scope="col">PSRが<span class="cp-nw">1枚以上</span></th></tr></thead><tbody id="g-tbl2"></tbody></table></div>
