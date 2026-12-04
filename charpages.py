@@ -1444,7 +1444,8 @@ def ranking_pages(items, config, chars, chars_path):
                 + sknav_html(key))   # キャラごとの評価文章は、各キャラのページ（src/chars/texts/<名前>.json の「評価」）にだけ書く
         # 「検索用タイトル」があれば <title> だけそれにする（見出し・パンくず・SNS画像は title のまま。2026-11-12 管理人OK）
         meta = "\n".join([f'title: {r.get("検索用タイトル") or r["title"]}｜パワプロアプリ攻略ベース', f'crumb: {r["title"]}', f'og_title: {r["title"]}',
-                          f'description: パワプロアプリのイベキャラを、Tier表（{"・".join(t for t in TIERS if r["ランク"].get(t))}）でランク付けしました。{r["title"]}の評価基準と、各キャラのランクをまとめています。',
+                          # 「検索用説明」があれば description をそれにする（2026-12-04 管理人OK）
+                          f'description: {r.get("検索用説明") or ("パワプロアプリのイベキャラを、Tier表（" + "・".join(t for t in TIERS if r["ランク"].get(t)) + "）でランク付けしました。" + r["title"] + "の評価基準と、各キャラのランクをまとめています。")}',
                           f'path: {r["path"]}', "nav: none"] + (["noindex: yes"] if r.get("公開") is False else [])) + "\n"
         pages.append(f"<!--\n{meta}-->\n{body}")
     return pages
