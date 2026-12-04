@@ -212,7 +212,7 @@ def _body(g, root_icon, src_dir):
   <div data-nb>
   <p>ボタンを押すと、公式の提供割合どおりの確率で{c}が出ます。{mix_sim}{sim_ex}「達成できる確率」は、今の手持ち（と上で選んだ博士像）を一番成功率が高い順番で合成した場合のおおよその確率です。</p>
   <div class="g-sim">
-    <div class="g-btns"><button type="button" data-pull="1">1ステップ</button><button type="button" data-pull="{len(g["steps"])}">1周</button><button type="button" data-pull="{10 * len(g["steps"])}" class="ghost">10周</button></div>
+    <div class="g-btns"><button type="button" data-pull="1">1ステップ</button><button type="button" data-pull="{len(g["steps"])}">1周</button></div>
     <p class="g-next">次は <b id="g-next"></b> <button type="button" id="g-reset">リセット</button></p>
     <div class="g-stat g-stat2"><div>引いた回数<b id="g-pulls">0連</b></div><div>使った石<b id="g-stones">0個</b></div></div>
     <p class="g-h">手持ちの{c}</p>

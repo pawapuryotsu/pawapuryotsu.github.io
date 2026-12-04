@@ -555,6 +555,7 @@ for _f in sorted(out.rglob("*.html")):
 # 広告コード（pagead2）が入っているページだけが対象なので、noindex・404・お問い合わせ・作りかけのページには自動で入らない。
 # AD_SLOT が空なら何も入れない。src/ に {{ad}} を書く必要はない。
 _AD_NO_SLOT = {"about/index.html", "privacy/index.html"}   # 運営者情報・プライバシーポリシーには広告枠を出さない
+_AD_NO_MID = {"index.html"}   # トップは文章が少なく広告の間隔が狭く見えるので、真ん中の枠は出さない（2026-12-04 管理人）
 _AD_BAN = {"details", "summary", "table", "ul", "ol", "li", "dl", "nav", "figure", "form", "a", "button", "aside", "p", "blockquote", "header", "footer"}
 _AD_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "use", "path", "circle", "rect", "polygon", "line", "polyline", "ellipse"}
 
@@ -612,7 +613,7 @@ if AD_SLOT:
             _ins.add(_heads[1])
         # 3枠目：見出しが6個以上ある長いページだけ、真ん中の見出しの直前（2026-12-03 管理人が選択）
         _body_heads = [x for x in _heads if _rel is None or x < _rel]
-        if len(_body_heads) >= 6:
+        if len(_body_heads) >= 6 and _f.relative_to(out).as_posix() not in _AD_NO_MID:
             _ins.add(_body_heads[len(_body_heads) // 2])
         _ins.add(_rel if _rel is not None else len(_page))
         for _o in sorted(_ins, reverse=True):
