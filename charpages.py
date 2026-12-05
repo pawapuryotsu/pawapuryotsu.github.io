@@ -1296,6 +1296,18 @@ def ranking_toc_html(r):
     return toc_html(items) if items else ""
 
 
+def video_heading(r):
+    """解説動画の見出し。「動画投稿日」（YYYY-MM-DD）があれば【解説動画 ※M/D投稿】にする"""
+    h = r.get("動画見出し", "【解説動画】")
+    d = r.get("動画投稿日", "")
+    if d:
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", d)
+        if not m:
+            raise SystemExit(f"ランキング {r['title']} の「動画投稿日」は 2026-11-30 の形で書いてください：{d}")
+        h = h.rstrip("】") + f" ※{int(m.group(2))}/{int(m.group(3))}投稿】"
+    return h
+
+
 def video_html(r):
     """ランキングの解説動画（「動画」にYouTubeのIDを書く）。解説欄の下に出す。デッキページと同じ動き：
     スマホは普通のリンク（タップでYouTubeアプリが開く）、PCはサムネを押すとその場で再生・リンクは別タブ"""
@@ -1305,7 +1317,7 @@ def video_html(r):
     if not re.fullmatch(r"[\w-]{11}", vid):
         raise SystemExit(f"ランキング {r['title']} の「動画」がYouTubeのIDの形ではありません：{vid}")
     url = f"https://www.youtube.com/watch?v={vid}"
-    return (f'<section class="cp-sec" id="video"><h2>{e(r.get("動画見出し", "【解説動画】"))}</h2>'
+    return (f'<section class="cp-sec" id="video"><h2>{e(video_heading(r))}</h2>'
             f'<a class="yt" href="{url}" data-id="{vid}" aria-label="動画を再生"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="動画のサムネイル" loading="lazy" onerror="this.parentNode.style.display=\'none\'"><span class="play">▶</span></a>'
             f'<a class="video" href="{url}">YouTubeで見る</a></section>'
             '<script>(function(){if(matchMedia("(hover: none) and (pointer: coarse)").matches)return;'
@@ -1418,7 +1430,7 @@ def top_guide_html(r):
         out += '<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>'
     if r.get("動画") and r.get("上の解説欄"):   # 解説動画（YouTubeの動画ID）。「上の解説欄」がある記事型のランキングだけ、ここ（Tier表の上）に出す。それ以外は video_html で解説欄の下に出す
         vid = e(r["動画"])
-        out += (f'<section class="cp-sec" id="video"><h2>【解説動画】</h2><a class="rk-video" href="https://youtu.be/{vid}" target="_blank" rel="noopener">'
+        out += (f'<section class="cp-sec" id="video"><h2>{e(video_heading(r))}</h2><a class="rk-video" href="https://youtu.be/{vid}" target="_blank" rel="noopener">'
                 f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="解説動画（YouTube）" width="480" height="360" loading="lazy"></a></section>')
     return out
 
