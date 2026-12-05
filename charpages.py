@@ -871,7 +871,7 @@ def build_page(c, text, config, decks, kinds, root="../../"):
     toc = [("基本情報", "basic"), ("重要ボーナス", "bonus"), ("イベント", "event"), ("評価", "eval")]
     parts = [
         section(f"{name}の基本情報", basic, sid="basic"),
-        section(f"{name}の重要ボーナス", imp, sid="bonus"),
+        section(f"{name}の重要ボーナス・テーブル", imp, sid="bonus"),
         section(f"{name}のイベント詳細", event_detail(ev), sid="event"),
     ]
     cbs = combos_of(c)
@@ -1148,7 +1148,7 @@ def stub_body(full, st, c=None, kinds=None):
     bon = ('<table class="cp-basic"><tbody>' + "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in bl) + "</tbody></table>"
            '<p class="cp-note">※ 判明している一部のみ。その他は準備中です。</p>') if bl else ""
     return (section(f"{full}の基本情報", basic)
-            + section(f"{full}の重要ボーナス", bon)
+            + section(f"{full}の重要ボーナス・テーブル", bon)
             + section(f"{full}の金特イベント選択肢", "")
             + section(f"{full}の共通イベント", "")
             + section(f"{full}の自己紹介", "")
