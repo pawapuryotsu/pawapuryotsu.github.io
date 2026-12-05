@@ -392,8 +392,8 @@ def _choice_name(t):
 _CELL_ORDER = ("三塁手", "その他野手", "投手", "野手")
 # 【野手】【投手】の並び順はキャラの種別で固定（野手用＝野手が上、投手用＝投手が上。兼用は管理人に確認）
 _CELL_ORDER_BY_TYPE = {
-    "野手用": ("三塁手", "その他野手", "捕手", "捕手以外の野手", "野手", "投手"),
-    "投手用": ("投手", "三塁手", "その他野手", "捕手", "捕手以外の野手", "野手"),
+    "野手用": ("三塁手", "捕手", "その他野手", "捕手以外の野手", "野手", "投手"),
+    "投手用": ("投手", "三塁手", "捕手", "その他野手", "捕手以外の野手", "野手"),
 }
 _CTYPE = [None]
 _CELL_SKIP = ("選択肢", "効果", "正解", "その他")
@@ -403,7 +403,10 @@ def _cell(x):
     """1行ぶんの「その他」欄。【投手】【野手】【三塁手】など見出しごとの項目と、見出し無しのその他を縦に並べる"""
     out = "".join(_item(i) for i in x.get("その他", []))  # 見出し無し（ランダムコツ等）は一番上。下だと最後の【野手】等だけの物に見えるため（管理人指示）
     order = _CELL_ORDER_BY_TYPE.get(_CTYPE[0], _CELL_ORDER)
-    labs = [k for k in order if k in x] + [k for k in x if k not in order and k not in _CELL_SKIP]
+    known = [k for k in order if k in x]
+    extra = [k for k in x if k not in order and k not in _CELL_SKIP]   # 【遊撃手】【遊撃手以外の野手】など一覧に無い守備位置は【野手】のすぐ上に書いた順で出す（ピンク、2026-12-05）
+    i = known.index("野手") if "野手" in known else (len(known) - 1 if known[-1:] == ["投手"] and order[0] != "投手" else len(known))
+    labs = known[:i] + extra + known[i:]
     for lab in labs:
         if x.get(lab):
             out += f'<div class="cp-t-lab">【{lab}】</div>' + "".join(_item(i) for i in x[lab])
