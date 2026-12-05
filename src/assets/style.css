@@ -821,3 +821,7 @@ details.se-d>.se-t{margin-top:8px}
 /* カードの上の画像（トップのランキング・パワクエ欄など、2026-12-04） */
 .hg .scard .th{display:block;width:100%;max-width:200px;aspect-ratio:16/9;margin:0 auto 2px}
 .hg .scard .th img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}
+/* 神前試合まとめ：隠し契約書まとめ（2026-12-05） */
+
+.prose .sz-hidden li{margin-bottom:14px}
+.sz-hidden .sz-hid-img{max-width:min(100%,420px)}
