@@ -871,7 +871,7 @@ def build_page(c, text, config, decks, kinds, root="../../"):
     toc = [("基本情報", "basic"), ("重要ボーナス", "bonus"), ("イベント", "event"), ("評価", "eval")]
     parts = [
         section(f"{name}の基本情報", basic, sid="basic"),
-        section(f"{name}の重要ボーナス", imp, sid="bonus"),
+        section(f"{name}の重要ボーナス・テーブル", imp, sid="bonus"),
         section(f"{name}のイベント詳細", event_detail(ev), sid="event"),
     ]
     cbs = combos_of(c)
@@ -1002,8 +1002,10 @@ def generate(chars_path, src, decks, noindex=True):
         # 評価が書いてあるキャラは title に「評価」を入れる（検索で多い「キャラ名 評価」に合わせる。2026-11-12 管理人OK）
         if has_eval(c, text):
             alias = config.get("タイトルに入れる別の呼び方", {}).get(name)   # 例 早乙女乱馬 → らんま（検索は「らんま」が多い。Search Console 2026-11-12）
-            meta = (f"title: {full}{'（' + alias + '）' if alias else ''}の評価とイベント・金特｜パワプロアプリ攻略ベース\n"
-                    f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} の評価（シナリオ別ランキング・長所と短所）、ボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
+            stitle = config.get("キャラページの検索用タイトル", {}).get(name)   # <title> だけ差し替え（パンくず・SNS画像は今まで通り。2026-12-05 管理人）
+            meta = ((f"title: {stitle}｜パワプロアプリ攻略ベース\ncrumb: {full}の評価とイベント・金特\nog_title: {full}の評価とイベント・金特\n" if stitle else
+                     f"title: {full}{'（' + alias + '）' if alias else ''}の評価とイベント・金特｜パワプロアプリ攻略ベース\n")
+                    + f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} の評価（シナリオ別ランキング・長所と短所）、ボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
         else:
             meta = (f"title: {full}のデータ・イベントまとめ｜パワプロアプリ攻略ベース\n"
                     f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} のボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
@@ -1148,7 +1150,7 @@ def stub_body(full, st, c=None, kinds=None):
     bon = ('<table class="cp-basic"><tbody>' + "".join(f"<tr><th>{e(k)}</th><td>{e(v)}</td></tr>" for k, v in bl) + "</tbody></table>"
            '<p class="cp-note">※ 判明している一部のみ。その他は準備中です。</p>') if bl else ""
     return (section(f"{full}の基本情報", basic)
-            + section(f"{full}の重要ボーナス", bon)
+            + section(f"{full}の重要ボーナス・テーブル", bon)
             + section(f"{full}の金特イベント選択肢", "")
             + section(f"{full}の共通イベント", "")
             + section(f"{full}の自己紹介", "")
