@@ -122,6 +122,8 @@ def rec_card(x):
     cc, isP = CON[n], CH[n]["ポジション"] == "投"
     if "対戦相手" in x:
         team = e(x["対戦相手"])
+        # 「・」の後ろで折り返す（例：花丸(6人・隠し契約書)、2026-12-05）
+        team = re.sub(r"・([^・]+)$", r'・<span class="cp-nw">\1</span>', team)
     else:
         t, c = TEAM[x.get("スカウト候補の表記", n)]
         team = f"{e(t)}(候補{c}人)"
