@@ -56,15 +56,12 @@ def _eval_html(g, src_dir):
     if isinstance(com, str):
         com = [com] if com else []
     chs = _chars(g)
-    def rows(name):   # 評価日の新しい順。過去の評価（キャラページで「過去の評価はコチラ」に入れるもの）はガチャ記事では出さない（管理人 2026-12-02）
-        def box(r, t):
-            return (f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
-                    f'<a href="{{{{root}}}}{r["path"]}">{e(r["短い名前"])}</a>{charpages.date_label(r)}</div></div>')
-        now, _past = charpages.split_rankings(name)
-        return "".join(box(r, t) for r, t, _ in now)
+    def rows(name):   # ガチャ実装時の評価で固定（2026-12-05 管理人）。評価日の新しい順
+        return "".join(f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{x["ランク"]}">{x["ランク"]}</span>'
+                       f'{_rk_name(x)}{charpages.date_label(x)}</div></div>' for x in fixed_evals(g, name))
     chara_eval = "".join(rows(ch["chara"]) for ch in chs)
     if len(chs) > 1:   # キャラごとに分けて出す
-        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if charpages.split_rankings(ch["chara"])[0])
+        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if fixed_evals(g, ch["chara"]))
     if not com and not chara_eval:
         return ""
     out = '<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
@@ -74,6 +71,56 @@ def _eval_html(g, src_dir):
         out += f'<h3>イベキャラとしての評価</h3>{chara_eval}' + "".join(
             f'<p><a href="{{{{root}}}}{e(ch["char_page"])}">{e(ch["chara"])}の<span class="cp-nw">ページを見る</span></a></p>' for ch in chs)
     return out
+
+
+# イベキャラとしての評価は「ガチャ実装時の評価」で固定する（2026-12-05 管理人）。
+# src/gacha_eval_fixed.json に {ガチャid: {キャラ名: [{"ランキング": キー, "ランク": "S", "短い名前": …, "評価日": …}]}} で保存。
+# まだ無いキャラは、ガチャ開始日時を過ぎてから build した時に、その時の評価（ガチャ記事と同じ「今の評価」）を読み取って書き込む。
+# 一度書き込んだら、ランキングを直しても変わらない（直したい時は、このファイルを手で書き換える）。
+# 評価がまだ無いキャラ（新キャラなど）は空のままにしておき、初めてランキングに載った後の build で書き込む。
+FIXED_FILE = "gacha_eval_fixed.json"
+_FIXED = {"data": {}, "path": None, "changed": False}
+
+
+def _load_fixed(src):
+    f = src / FIXED_FILE
+    _FIXED.update(path=f, changed=False, data=json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})
+    _FIXED["data"].pop("_説明", None)
+
+
+def _save_fixed(src):
+    if _FIXED["changed"]:
+        d = {"_説明": "ガチャ記事・過去のガチャの表に出す「イベキャラとしての評価」。ガチャ実装時の評価で固定（2026-12-05 管理人）。build が自動で書き込み、一度入ったら変えない。"}
+        d.update(sorted(_FIXED["data"].items()))
+        _FIXED["path"].write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def fixed_evals(g, name):
+    """このガチャでのキャラの評価（固定）。［{"ランキング", "ランク", "短い名前", "評価日"}］評価日の新しい順"""
+    from datetime import datetime, timedelta, timezone
+    got = _FIXED["data"].get(g["id"], {}).get(name)
+    if got:
+        return got
+    p = _period_dt(g)
+    started = p is None or datetime.now(timezone(timedelta(hours=9))) >= p[0]
+    keys = {id(r): k for k, r in charpages._RANKING.get("ranking", {}).items()}
+    now = [{"ランキング": keys.get(id(r), ""), "ランク": t, "短い名前": r.get("短い名前", ""), "評価日": r.get("評価日", "")}
+           for r, t, _ in charpages.split_rankings(name)[0]]
+    if started and now:   # 開始前は今の評価をそのまま出し、開始後の最初の build で固定する
+        _FIXED["data"].setdefault(g["id"], {})[name] = now
+        _FIXED["changed"] = True
+    return now
+
+
+def _rk_label(x):
+    """ランキング名は今の名前（名前だけ直した時に合わせる）。ランキングが無くなっていたら保存した名前"""
+    r = charpages._RANKING.get("ranking", {}).get(x.get("ランキング"))
+    return r.get("短い名前", x["短い名前"]) if r else x["短い名前"]
+
+
+def _rk_name(x):
+    r = charpages._RANKING.get("ranking", {}).get(x.get("ランキング"))
+    return f'<a href="{{{{root}}}}{r["path"]}">{e(_rk_label(x))}</a>' if r and r.get("path") else e(_rk_label(x))
 
 
 def _chars(g):
@@ -250,6 +297,7 @@ def _body(g, root_icon, src_dir):
 
 def generate(src):
     pages, cards, past_rows = [], [], []
+    _load_fixed(src)
     for f in sorted((src / "gacha").glob("*.json")):
         if f.name.endswith(".tables.json"):
             continue
@@ -294,6 +342,7 @@ def generate(src):
     cards.sort(key=lambda x: x[0], reverse=True)   # 新しいガチャを上に
     past_rows.sort(key=lambda x: (x[0] is not None, x[0] or 0, x[1]["id"]), reverse=True)   # 過去のガチャは終了日時が新しい順（2026-11-25 管理人）
     pages.append(_past_page(past_rows))
+    _save_fixed(src)   # 新しく固定した評価を src/gacha_eval_fixed.json に書き込む
     now = [c for _, ended, c in cards if not ended] + ([] if PAST_NOINDEX else [PAST_CARD])   # 検索に出さない間は「過去のガチャ」へのカードを出さない（2026-11-29）
     if any(c[1] is False and "data-gend" in c[2] for c in cards):
         now.append(GEND_SCRIPT)
@@ -371,7 +420,7 @@ def _name_html(name):
 def _past_page(rows):
     """rows＝［(終了日時, ガチャjson, 記事のパス)］終了日時が新しい順。
     表は「イベキャラのアイコン | イベキャラ名 | ガチャ開始日～終了日 | 評価」（2026-11-25 管理人）。
-    評価はガチャ記事の「イベキャラとしての評価」と同じ、ランキングでのランク（build した時点のもの）"""
+    評価はガチャ記事の「イベキャラとしての評価」と同じ、ガチャ実装時のランキングでのランク（固定。fixed_evals、2026-12-05 管理人）"""
     meta = (f"title: 過去のガチャ（期間終了したガチャの記事まとめ）｜パワプロアプリ攻略ベース\n"
             f"description: パワプロアプリで2026年11月以降に追加されたガチャのうち、ガチャ期間が終了したものの「引くべき？」記事をまとめています。\n"
             f"path: {PAST_PATH}\nnav: home\ncrumb: 過去のガチャ\n" + ("noindex: yes\n" if PAST_NOINDEX else ""))
@@ -388,8 +437,8 @@ def _past_page(rows):
         names = "".join(f'<span class="gp-nm">{_name_html(ch["chara"])}</span>' for ch in chs)
         evals = ""
         for ch in chs:
-            rk = "".join(f'<span class="gp-rk"><span class="tier tier-{t}">{t}</span><span class="gp-rn">{e(r["短い名前"])}</span></span>'
-                         for r, t, _ in charpages.rankings_of(ch["chara"]))
+            rk = "".join(f'<span class="gp-rk"><span class="tier tier-{x["ランク"]}">{x["ランク"]}</span><span class="gp-rn">{e(_rk_label(x))}</span></span>'
+                         for x in fixed_evals(g, ch["chara"]))   # ガチャ実装時の評価で固定（2026-12-05 管理人）
             if len(chs) > 1 and rk:
                 rk = f'<span class="gp-who">{e(ch["chara"])}</span>' + rk
             evals += rk
@@ -406,7 +455,7 @@ def _past_page(rows):
                    f'<td class="gp-ev">{evals or "－"}</td></tr>')
     body += ('<div class="prose"><div class="tablewrap"><table class="gpast"><thead><tr><th class="gp-ic" aria-label="アイコン"></th><th>イベキャラ</th><th>ガチャ期間</th><th>評価</th></tr></thead>\n<tbody>\n'
              + "\n".join(trs) + '\n</tbody></table></div>\n'
-             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。評価はランキングでのランクです。</p></div>\n'
+             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。評価はガチャ実装時のランキングでのランクです（その後ランキングが変わっても、ここは変わりません）。</p></div>\n'
              + ("<script>(function(){var n=Date.now();document.querySelectorAll('tr[data-gshow]').forEach(function(e){"
                 "if(n>=Date.parse(e.getAttribute('data-gshow')))e.removeAttribute('hidden')})})();</script>\n" if has_wait else ""))
     return f"<!--\n{meta}-->\n" + body
