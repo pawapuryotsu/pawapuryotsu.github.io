@@ -96,20 +96,27 @@ def _save_fixed(src):
 
 
 def fixed_evals(g, name):
-    """このガチャでのキャラの評価（固定）。［{"ランキング", "ランク", "短い名前", "評価日"}］評価日の新しい順"""
+    """このガチャでのキャラの評価（固定）。［{"ランキング", "ランク", "短い名前", "評価日"}］評価日の新しい順
+    ・ガチャ開始時にある評価＋ガチャ期間中に新しく出た評価（新しいランキング記事・新キャラがランキングに載った時）を載せる（2026-12-06 管理人）
+    ・一度入れた評価は、その後ランキングを直しても変えない。期間が終わったら増えない
+    ・予想のランキング（ranking.json に "予想": true）は載せない（2026-12-06 管理人）"""
     from datetime import datetime, timedelta, timezone
-    got = _FIXED["data"].get(g["id"], {}).get(name)
-    if got:
-        return got
-    p = _period_dt(g)
-    started = p is None or datetime.now(timezone(timedelta(hours=9))) >= p[0]
+    got = list(_FIXED["data"].get(g["id"], {}).get(name) or [])
     keys = {id(r): k for k, r in charpages._RANKING.get("ranking", {}).items()}
     now = [{"ランキング": keys.get(id(r), ""), "ランク": t, "短い名前": r.get("短い名前", ""), "評価日": r.get("評価日", "")}
-           for r, t, _ in charpages.split_rankings(name)[0]]
-    if started and now:   # 開始前は今の評価をそのまま出し、開始後の最初の build で固定する
-        _FIXED["data"].setdefault(g["id"], {})[name] = now
-        _FIXED["changed"] = True
-    return now
+           for r, t, _ in charpages.split_rankings(name)[0] if not r.get("予想")]
+    p = _period_dt(g)
+    t = datetime.now(timezone(timedelta(hours=9)))
+    if p and t < p[0]:   # 開始前は今の評価をそのまま出す（固定しない）
+        return now
+    if not _ended(g):   # 期間中：まだ入っていない評価だけ足す
+        have = {x["ランキング"] for x in got}
+        add = [x for x in now if x["ランキング"] not in have]
+        if add:
+            got = sorted(got + add, key=lambda x: charpages._ymd(x.get("評価日", "")), reverse=True)
+            _FIXED["data"].setdefault(g["id"], {})[name] = got
+            _FIXED["changed"] = True
+    return got
 
 
 def _rk_label(x):
@@ -455,7 +462,7 @@ def _past_page(rows):
                    f'<td class="gp-ev">{evals or "－"}</td></tr>')
     body += ('<div class="prose"><div class="tablewrap"><table class="gpast"><thead><tr><th class="gp-ic" aria-label="アイコン"></th><th>イベキャラ</th><th>ガチャ期間</th><th>評価</th></tr></thead>\n<tbody>\n'
              + "\n".join(trs) + '\n</tbody></table></div>\n'
-             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。評価はガチャ実装時のランキングでのランクです（その後ランキングが変わっても、ここは変わりません）。</p></div>\n'
+             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。評価は、ガチャ開始時とガチャ期間中に出たランキングでのランクです（その後ランキングが変わっても、ここは変わりません）。</p></div>\n'
              + ("<script>(function(){var n=Date.now();document.querySelectorAll('tr[data-gshow]').forEach(function(e){"
                 "if(n>=Date.parse(e.getAttribute('data-gshow')))e.removeAttribute('hidden')})})();</script>\n" if has_wait else ""))
     return f"<!--\n{meta}-->\n" + body
