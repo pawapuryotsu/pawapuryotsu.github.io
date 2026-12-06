@@ -1233,14 +1233,26 @@ def index_page(items, config, noindex):
         yomi = c.get("二つ名読み") or ""
         yomi = " ".join(yomi) if isinstance(yomi, list) else yomi
         key = " ".join(x for x in (full, c.get("読み"), yomi, c.get("苗字"), c.get("名前")) if x)
-        lis.append(f'<li class="cl-item" data-k="{e(key)}" data-t="{e(kind)}"><a href="{pid}/">'
+        bunrui = c.get("分類") or ""
+        g = "相棒" if bunrui == "相棒" else "彼女" if "彼女" in bunrui else ""
+        mae = (c.get("プロフィール") or {}).get("前後イベ") or ""
+        lis.append(f'<li class="cl-item" data-k="{e(key)}" data-t="{e(kind)}" data-p="{e("|".join(c.get("得意練習") or []))}" data-g="{g}" data-e="{e(mae)}"><a href="{pid}/">'
                    + (f'<img class="cl-icon" src="../img/chars/{pid}.png" alt="" width="52" height="52" loading="lazy">' if c.get("_icon") else '<span class="cl-icon"></span>')
                    + f'<span class="cl-name"><span class="cl-nick">{e(c["二つ名"] or "")}</span><b>{e(c["苗字"])}{e(c["名前"] or "")}</b></span>'
                    '</a></li>')   # 野手用・投手用・兼用は絞り込み用のデータ（data-t）だけで、カードには出さない（2026-11-26 管理人）
     kinds_ = sorted({char_type(c, config["種別の判定"]) for _, c, _ in items if not c.get("_準備中") or (c.get("_公開") and c.get("得意練習"))}) if items else []
     # 「兼用」の絞り込みボタンは出さず、兼用のキャラは投手用・野手用のどちらで絞っても出す（2026-11-26 管理人）
     kinds_ = [k for k in kinds_ if k != "兼用"]
-    chips = "".join(f'<button type="button" class="cl-chip" data-t="{e(k)}">{e(k)}</button>' for k in kinds_)
+    def chip(grp, val, label=None):
+        return f'<button type="button" class="cl-chip" data-f="{grp}" data-v="{e(val)}" aria-pressed="false">{e(label or val)}</button>'
+    # 絞り込み（2026-12-06 管理人）：得意練習（投手・野手の各6つ）・彼女/相棒・前イベ/後イベ。グループ同士は組み合わせて絞れる。
+    # 得意練習は複数押すと「全部持っているキャラ」、彼女/相棒・前後・投手用/野手用は1つだけ選ぶ（もう一度押すと解除）。押している間は色が変わる
+    def row(label, inner, cls=""):
+        return f'<div class="cl-row"><span class="cl-lab">{label}</span><div class="cl-btns{cls}">{inner}</div></div>'
+    chips = (row("投手<br>練習", "".join(chip("p", v, v.replace("(投手)", "")) for v in ("球速", "コントロール", "スタミナ", "変化球", "守備(投手)", "メンタル(投手)")), " cl-g6")
+             + row("野手<br>練習", "".join(chip("p", v, v.replace("(野手)", "")) for v in ("打撃", "筋力", "走塁", "肩力", "守備(野手)", "メンタル(野手)")), " cl-g6")
+             + row("種類", "".join(chip("t", k) for k in kinds_) + '<span class="cl-sep"></span>' + chip("g", "彼女") + chip("g", "相棒"))
+             + row("前後", chip("e", "前", "前イベ") + chip("e", "後", "後イベ")))
     global TOP_NEW_ICONS
     TOP_NEW_ICONS = top_new_icons(items)
     new_html = new_chars_html(items)
@@ -1252,18 +1264,25 @@ def index_page(items, config, noindex):
 <div class="cl">
 <input type="search" id="cl-q" class="cl-q" placeholder="名前・読み・二つ名で検索" aria-label="イベキャラを検索">
 <div class="cl-chips">{chips}</div>
-<p class="muted" id="cl-n">{len(items)}人</p>
+<p class="muted cl-count"><span id="cl-n">{len(items)}人</span><button type="button" class="cl-clear" id="cl-clear" hidden>絞り込みを解除</button></p>
 <ul class="cl-list">{"".join(lis)}</ul>
 </div>
 <script>
 (function(){{
-var q=document.getElementById("cl-q"),items=[].slice.call(document.querySelectorAll(".cl-item")),n=document.getElementById("cl-n"),t="";
+var q=document.getElementById("cl-q"),items=[].slice.call(document.querySelectorAll(".cl-item")),n=document.getElementById("cl-n"),clr=document.getElementById("cl-clear"),chips=[].slice.call(document.querySelectorAll(".cl-chip"));
 function hira(s){{return s.replace(/[ァ-ヶ]/g,function(c){{return String.fromCharCode(c.charCodeAt(0)-96)}}).toLowerCase()}}
-function run(){{var w=hira(q.value).split(/\\s+/).filter(Boolean),c=0;
-items.forEach(function(li){{var k=hira(li.dataset.k),ok=(!t||li.dataset.t===t||li.dataset.t==="兼用")&&w.every(function(x){{return k.indexOf(x)>=0}});li.hidden=!ok;if(ok)c++}});
-n.textContent=c+"人"}}
+function on(f){{return chips.filter(function(b){{return b.dataset.f===f&&b.classList.contains("on")}}).map(function(b){{return b.dataset.v}})}}
+function run(){{var w=hira(q.value).split(/\s+/).filter(Boolean),c=0,t=on("t")[0],p=on("p"),g=on("g")[0],ev=on("e")[0];
+items.forEach(function(li){{var k=hira(li.dataset.k),lp=(li.dataset.p||"").split("|");
+var ok=(!t||li.dataset.t===t||li.dataset.t==="兼用")&&p.every(function(x){{return lp.indexOf(x)>=0}})&&(!g||li.dataset.g===g)&&(!ev||li.dataset.e===ev)&&w.every(function(x){{return k.indexOf(x)>=0}});
+li.hidden=!ok;if(ok)c++}});
+n.textContent=c+"人";clr.hidden=!chips.some(function(b){{return b.classList.contains("on")}})}}
+function set(b,v){{b.classList.toggle("on",v);b.setAttribute("aria-pressed",v?"true":"false")}}
 q.addEventListener("input",run);
-[].forEach.call(document.querySelectorAll(".cl-chip"),function(b){{b.addEventListener("click",function(){{var on=b.classList.contains("on");[].forEach.call(document.querySelectorAll(".cl-chip"),function(x){{x.classList.remove("on")}});t=on?"":b.dataset.t;if(!on)b.classList.add("on");run()}})}});
+chips.forEach(function(b){{b.addEventListener("click",function(){{var v=!b.classList.contains("on");
+if(b.dataset.f!=="p")chips.forEach(function(x){{if(x.dataset.f===b.dataset.f)set(x,false)}});
+set(b,v);run()}})}});
+clr.addEventListener("click",function(){{chips.forEach(function(x){{set(x,false)}});run()}});
 }})();
 </script>''')
     return f"<!--\n{meta}-->\n{body}"
