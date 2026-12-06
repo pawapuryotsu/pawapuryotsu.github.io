@@ -409,7 +409,7 @@ def _cell(x):
     labs = known[:i] + extra + known[i:]
     for lab in labs:
         if x.get(lab):
-            out += f'<div class="cp-t-lab">【{lab}】</div>' + "".join(_item(i) for i in x[lab])
+            out += f'<div class="cp-t-lab">【{e(lab).replace("以外の", "以外の<wbr>")}】</div>' + "".join(_item(i) for i in x[lab])   # 【捕手以外の野手】は狭い幅で「以外の」の後で折り返す（ルーカス・ジョンソン 375px、2026-12-06）
     return out
 
 
