@@ -1252,7 +1252,7 @@ def index_page(items, config, noindex):
     # 投手練習は薄い赤ピンク枠・野手練習は薄い緑枠、選んだボタンは濃い色。投手用/野手用のボタンは無し。彼女・相棒は同時に選べない（2026-12-06 管理人）
     chips = (row("投手<br>練習", "".join(chip("p", v, v.replace("(投手)", "")) for v in ("球速", "コントロール", "スタミナ", "変化球", "守備(投手)", "メンタル(投手)")), " cl-g6", " cl-pit")
              + row("野手<br>練習", "".join(chip("p", v, v.replace("(野手)", "")) for v in ("打撃", "筋力", "走塁", "肩力", "守備(野手)", "メンタル(野手)")), " cl-g6", " cl-bat")
-             + row("彼女<br>相棒", chip("g", "彼女") + chip("g", "相棒"))
+             + row("彼女<span class=\"cl-dot\">・</span><br>相棒", chip("g", "彼女") + chip("g", "相棒"))
              + row("前後", chip("e", "前", "前イベ") + chip("e", "後", "後イベ")))
     global TOP_NEW_ICONS
     TOP_NEW_ICONS = top_new_icons(items)
