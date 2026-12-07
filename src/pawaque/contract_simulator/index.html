@@ -98,6 +98,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
   <div class="row note" id="posnote" hidden></div>
   <div class="row" id="polrow" hidden><label>投手の育成方針</label><span id="pol" class="tabs"></span></div>
   <div class="row"><label><input type="checkbox" id="p7" checked> 投手：覚えている変化球をすべて7にする</label></div>
+  <div class="row" id="masurow" hidden><label><input type="checkbox" id="masu"> 強化マスで能力を最大にする</label><div class="note">育成の途中のマス強化で、球速190・コントロール+50・スタミナ+50・変化球は覚えている球種すべて7にする前提で計算します（特訓値は野手能力に回します）。</div></div>
   <div class="row"><label><input type="checkbox" id="needExp" checked> サポートに「獲得経験点上限」持ちを必ず入れる</label></div>
   <div class="row"><button class="primary" id="run">計算する</button><span id="status" class="note"></span></div>
 </div>
@@ -127,6 +128,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
   <div class="fld" id="cforcerow" hidden><label>西球記：虹特化させる金特</label><label><input type="checkbox" id="cfAnda"> 安打製造機を取る</label> <label><input type="checkbox" id="cfArch"> アーチストを取る</label><div class="note">チェックした金特を必ず取ったうえで、査定が最大になるように計算します（スタメンのみ）。</div><div class="note" id="cfwarn" style="color:#c62828;font-weight:bold"></div></div>
   <div class="row" id="cpolrow" hidden><label>投手の育成方針</label><span id="cpol" class="tabs"></span></div>
   <div class="row"><label><input type="checkbox" id="cp7" checked> 投手：覚えている変化球をすべて7にする</label></div>
+  <div class="row" id="cmasurow" hidden><label><input type="checkbox" id="cmasu"> 強化マスで能力を最大にする</label><div class="note">育成の途中のマス強化で、球速190・コントロール+50・スタミナ+50・変化球は覚えている球種すべて7にする前提で計算します（特訓値は野手能力に回します）。</div></div>
   <div class="row"><label><input type="checkbox" id="cneedExp" checked> サポートに「獲得経験点上限」持ちを必ず入れる</label></div>
   <div class="row"><button class="primary" id="crun">比べる</button><span id="cstatus" class="note"></span></div>
 </div>
@@ -219,6 +221,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
 <div class="card">
 <h2>アップデート情報</h2>
 <ul>
+<li><b>2026-12-07</b>　投手に「強化マスで能力を最大にする」のチェックを付けました。チェックすると、育成の途中のマス強化で球速190・コントロール+50・スタミナ+50・変化球は覚えている球種すべて7にする前提で計算します（特訓値は野手能力に回します）。</li>
 <li><b>2026-12-07</b>　「1人を調べる」「契約書を比べる」の西球記先発に「精密機械を取らない」「鉄仮面を取らない」のチェックを付けました。チェックした金特は伝授しないで計算します。</li>
 <li><b>2026-12-07</b>　五条悟は、実際のゲームでは査定表の計算より投手力が高く出るため（入れ替えで先発+48・中継ぎ+24を確認、原因は不明）、「ゲーム補正」として先発+48・中継ぎ抑え+24を足すようにしました。基礎能力の表に「ゲーム補正（投手力）」の行が出ます。理論値ランキングは、先発 9,439→9,487・西球記先発 12,979→13,027・中継ぎ抑え 5,354→5,378 です（順位はどれも1位のまま）。</li>
 <li><b>2026-11-21</b>　西球記の虹特（真・〇〇）17種類に対応しました（管理人の実測）。
@@ -469,10 +472,12 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
       if (subOn(mode)) { const g = ["肩力", "守備力", "捕球"].reduce((a, s) => a + detail[s][2], 0); const adj = Math.floor((g * root.SimEngine.opts.subF) / 5) * 5 - g; detail.サブポジ調整 = [0, 0, adj]; total += adj; }
       // 野手キャラの投手能力は投手力0（推定）なので数えない
     } else {
-      const spd0 = levelStat(ch.能力_投手.球速, lv, true), spd = Math.min(190, spd0 + t("球速"));
+      // masu：途中のマス強化で投手能力を最大にする前提（球速190・コントロール+50・スタミナ+50・変化球は覚えている全方向7）。特訓値は野手能力に回す（2026-12-07 管理人）
+      const masu = !!root.SimEngine.opts.masu;
+      const spd0 = levelStat(ch.能力_投手.球速, lv, true), spd = masu ? 190 : Math.min(190, spd0 + t("球速"));
       const sv = extrapolate(base.投手_球速, spd, col, mode === "main" ? 12 : 6); detail.球速 = [spd0, spd, sv]; total += sv;
       for (const s of ["コントロール", "スタミナ"]) {
-        const v0 = levelStat(ch.能力_投手[s], lv), v = v0 + t(s);
+        const v0 = levelStat(ch.能力_投手[s], lv), v = v0 + (masu ? 50 : t(s));
         const val = extrapolate(base["投手_" + s], Math.min(v, 190), col, mode === "main" ? 6 : 3); detail[s] = [v0, v, val]; total += val;
       }
       // 変化球＝元の変化量の合計にLvの式（他の基礎能力と同じ・未検証）→ そのあと pitch7 のときは覚えている全方向を7にする
@@ -480,7 +485,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
       let sum = 0, dirs = 0, second = 0;
       for (const [k, p] of Object.entries(ch.球種)) { if (k.startsWith("ストレート")) continue; if (k.startsWith("第二")) { second = 1; continue; } dirs++; sum += p[1] || 0; }
       const sum0 = sum + second; sum = Math.round(sum * (1 + (lv - 50) * 0.01));
-      if (root.SimEngine.opts.pitch7) sum = dirs * 7;
+      if (root.SimEngine.opts.pitch7 || masu) sum = dirs * 7;
       sum += second;
       const cv = sum * (mode === "main" ? 24 : 12); detail.変化球 = [sum0, sum, cv]; total += cv;
       for (const s of BAT_STATS) {
@@ -511,7 +516,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     return train;
   }
 
-  root.SimEngine = { opts: { pitch7: true, allStats50: false, subF: 1, jukuren: {}, saikyu: null, ban: [] }, JUKUREN, jukurenOf, POS_MAP, BAT_STATS, PIT_STATS, CAP_STATS, SCENARIO_GOLD, SCENARIO_OF, makeSkillBook, posMatch, lookup, closure, charSkills, skillValue, skillElemVal, levelStat, baseValue, trainFromDecks, GAME_ADJ };
+  root.SimEngine = { opts: { pitch7: true, allStats50: false, subF: 1, jukuren: {}, saikyu: null, ban: [], masu: false }, JUKUREN, jukurenOf, POS_MAP, BAT_STATS, PIT_STATS, CAP_STATS, SCENARIO_GOLD, SCENARIO_OF, makeSkillBook, posMatch, lookup, closure, charSkills, skillValue, skillElemVal, levelStat, baseValue, trainFromDecks, GAME_ADJ };
   if (typeof module !== "undefined") module.exports = root.SimEngine;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
@@ -1137,7 +1142,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     const spd0 = ch.能力_投手 && ch.能力_投手.球速 != null ? E.levelStat(ch.能力_投手.球速, lv, true) : 100;
     const policyOf = (k, t) => {
       if (!S.isP || !opts.pitchPolicy || opts.pitchPolicy === "balance") return 0;
-      if (opts.pitchPolicy === "speed") return k === "球速" ? 1000 * Math.min(t, Math.max(0, 190 - spd0)) : 0;
+      if (opts.pitchPolicy === "speed") return E.opts.masu ? 0 : k === "球速" ? 1000 * Math.min(t, Math.max(0, 190 - spd0)) : 0;
       return E.BAT_STATS.includes(k) ? 1000 * Math.min(50, t) : 0;
     };
     const Vtab = CS.map((k) => { const a = []; for (let t = 0; t <= 50; t++) { const tr = {}; tr[k] = t; a.push(E.baseValue(data.base, ch, lv, tr, mk).total - V0); } return a; });
@@ -1419,6 +1424,7 @@ function refreshMode() {
   refreshJk();
   const isP = state.cIdx !== null && CH[state.cIdx].ポジション === "投";
   $("polrow").hidden = !isP;
+  refreshMasu();
   // 起用：西球記（虹特あり）とその他。西球記の先発・スタメンは虹特になる金特を虹特の査定込みで数えて優先、西球記の中継ぎ・抑え・ベンチは虹特になる金特を伝授しない
   if (!isP && (state.rk === "smain" || state.rk === "ssub")) state.rk = state.rk.slice(1);
   btnGroup($("modeSel"), isP ? [["smain", "西球記先発"], ["ssub", "西球記中継ぎ・抑え"], ["main", "その他先発"], ["sub", "その他中継ぎ・抑え"]] : [["main", "スタメン"], ["sub", "ベンチ"]], "rk", () => { setRk(); refreshPos(); }, state);
@@ -1456,7 +1462,8 @@ function setLv() {
 btnGroup($("zukan"), ZK, "zukan", setLv, state);
 btnGroup($("coachN"), CN, "N", null, state);
 btnGroup($("brk"), BR, "brk", setLv, state);
-btnGroup($("pol"), PL, "pol", null, state);
+function refreshMasu() { const isP = state.cIdx !== null && CH[state.cIdx].ポジション === "投"; $("masurow").hidden = !isP; }
+btnGroup($("pol"), PL, "pol", refreshMasu, state);
 refreshMode();
 // 検索
 function renderSug() {
@@ -1549,7 +1556,8 @@ function renderResult(ch, lv, mode, N, r) {
   if (r.error) return `<div class="card warn">${r.error}</div>`;
   const isP = ch.ポジション === "投";
   const stats = isP ? ["球速", "コントロール", "スタミナ", "変化球", "ミート", "パワー", "走力", "肩力", "守備力", "捕球", "弾道"] : ["ミート", "パワー", "走力", "肩力", "守備力", "捕球", "弾道"];
-  const rows = stats.map((s) => { const d = r.baseDetail[s]; return `<tr><td>${s}</td><td>${d[0] ?? "-"}</td><td>${(r.train[s] || 0) ? "+" + r.train[s] : ""}</td><td>${d[1] ?? "-"}</td><td>${fmt(d[2])}</td></tr>`; }).join("");
+  const MASU = new Set(["球速", "コントロール", "スタミナ", "変化球"]);
+  const rows = stats.map((s) => { const d = r.baseDetail[s]; return `<tr><td>${s}</td><td>${d[0] ?? "-"}</td><td>${r.masu && isP && MASU.has(s) ? "強化マス" : (r.train[s] || 0) ? "+" + r.train[s] : ""}</td><td>${d[1] ?? "-"}</td><td>${fmt(d[2])}</td></tr>`; }).join("");
   const subAdj = r.baseDetail["サブポジ調整"] ? `<tr><td>サブポジ調整（肩・守・捕の合計×${SimEngine.opts.subF}）</td><td></td><td></td><td></td><td>${fmt(r.baseDetail["サブポジ調整"][2])}</td></tr>` : "";
   const gAdj = r.baseDetail["ゲーム補正"] ? `<tr><td>ゲーム補正（投手力）</td><td></td><td></td><td></td><td>+${fmt(r.baseDetail["ゲーム補正"][2])}</td></tr>` : "";
   const pills = (a, cls) => a.map((x) => `<span class="pill ${cls}">${x}</span>`).join("");
@@ -1578,7 +1586,7 @@ function renderResult(ch, lv, mode, N, r) {
   }).join("");
   const capRow = `<div class="card"><h2>特訓値（全デッキの合計${r.jukuren ? "＋熟練" : ""}、各+50まで）</h2><div style="overflow-x:auto"><table><tr><th></th>${head}</tr><tr><td style="text-align:left">合計</td>${CAPS.map((s) => `<td>${tot[s]}</td>`).join("")}</tr>${r.jukuren ? `<tr><td style="text-align:left">${r.jukuren}</td>${CAPS.map((s) => `<td>${SimEngine.jukurenOf(r.jukuren)[s] ? "+" + SimEngine.jukurenOf(r.jukuren)[s] : ""}</td>`).join("")}</tr>` : ""}<tr><td style="text-align:left">特訓値</td>${CAPS.map((s) => `<td><b>${r.train[s] || 0}</b></td>`).join("")}</tr></table></div></div>`;
   const trainTxt = Object.entries(r.train).filter(([k, v]) => v && (isP || !["球速", "コントロール", "スタミナ"].includes(k))).map(([k, v]) => `${k}+${v}`).join("　");
-  return `<div class="card"><div class="note">${withIco(ch.name, `${ch.name}／Lv${lv}／コーチ+${N}${r.jukuren ? `／${r.jukuren}` : ""}／${isP ? (SimEngine.opts.saikyu ? "西球記" : "その他") : ""}${isP ? (mode === "main" ? "先発" : "中継ぎ・抑え") : (mode === "main" ? "スタメン" : "ベンチ")}${SimEngine.opts.subF !== 1 ? `／サブポジ（守備力の査定×${SimEngine.opts.subF}）` : ""}${r.force && r.force.length ? `／${r.force.join("・")}を取る` : ""}`, "lg")}</div>${r.forceNote && r.forceNote.length ? `<div class="note" style="color:#c62828">${r.forceNote.join("<br>")}</div>` : ""}
+  return `<div class="card"><div class="note">${withIco(ch.name, `${ch.name}／Lv${lv}／コーチ+${N}${r.jukuren ? `／${r.jukuren}` : ""}／${isP ? (SimEngine.opts.saikyu ? "西球記" : "その他") : ""}${isP ? (mode === "main" ? "先発" : "中継ぎ・抑え") : (mode === "main" ? "スタメン" : "ベンチ")}${SimEngine.opts.subF !== 1 ? `／サブポジ（守備力の査定×${SimEngine.opts.subF}）` : ""}${r.force && r.force.length ? `／${r.force.join("・")}を取る` : ""}${r.masu ? "／強化マスで投手能力を最大" : ""}`, "lg")}</div>${r.forceNote && r.forceNote.length ? `<div class="note" style="color:#c62828">${r.forceNote.join("<br>")}</div>` : ""}
   <div class="big">${fmt(r.total)}</div><div class="note">基礎能力 ${fmt(r.baseNoTrain)} ＋ 特訓値 ${fmt(r.baseTotal - r.baseNoTrain)} ＋ 特殊能力 ${fmt(r.skills.value)}（うち伝授の上乗せ ${fmt(r.skills.gain)}）</div>${r.turns ? `<div class="note">特能をすべて取るのに必要なターン：<b>${r.turns.turns}ターン</b>（金特${r.turns.gold}個・青特${r.turns.blue}個、金青は別々に1ターン6個まで）</div>` : ""}</div>
   <div class="grid"><div class="card"><h2>基礎能力</h2><table><tr><th>能力</th><th>Lv時</th><th>特訓</th><th class="tot">合計</th><th>査定</th></tr>${rows}${subAdj}${gAdj}</table><div class="note">特訓値：${trainTxt || "なし"}</div>${gAdj ? GADJ_NOTE : ""}</div>
   </div>
@@ -1655,15 +1663,16 @@ function banList(pre, on) { return !on ? [] : [["Sei", "精密機械"], ["Tet", 
 function forceList(pre, on) { return !on ? [] : [["Anda", "安打製造機"], ["Arch", "アーチスト"]].filter(([id]) => $(pre + id).checked).map((x) => x[1]); }
 async function runOptimize(ch, lv, mode, N, opts) {
   const oldJk = SimEngine.opts.jukuren; SimEngine.opts.jukuren = SimEngine.jukurenOf(opts.jukuren);
+  SimEngine.opts.masu = !!opts.masu;
   try {
     const r = await SimExact.optimizeExact(DATA, ch, lv, mode, N, opts, (lp, o) => Solver.solve(lp, o));
-    r.jukuren = opts.jukuren || ""; return r;
+    r.jukuren = opts.jukuren || ""; r.masu = !!opts.masu; return r;
   } catch (err) {
     console.warn(err);
     const r = SimOpt.optimize(DATA, ch, lv, mode, N, opts);
-    r.fallback = String(err && err.message || err); r.jukuren = opts.jukuren || "";
+    r.fallback = String(err && err.message || err); r.jukuren = opts.jukuren || ""; r.masu = !!opts.masu;
     return r;
-  } finally { SimEngine.opts.jukuren = oldJk; }
+  } finally { SimEngine.opts.jukuren = oldJk; SimEngine.opts.masu = false; }
 }
 document.addEventListener("change", (e) => {
   const el = e.target; if (!el.dataset || el.dataset.ex === undefined) return;
@@ -1682,7 +1691,7 @@ $("run").onclick = () => {
   const tick = setInterval(() => { $("status").textContent = `厳密に計算中… ${Math.round((performance.now() - t) / 1000)}秒`; }, 500);
   const spM = state.mode === "main" && state.sp ? ch.サブ[state.sp] : null;
   SimEngine.opts.subF = SUBF[spM] || 1; SimEngine.opts.saikyu = state.sk; SimEngine.opts.ban = banList("b", state.sk === "main");
-  runOptimize(ch, lv, state.mode, state.N, { needExp: $("needExp").checked, pitchPolicy: state.pol, exclude: [...exclude], jukuren: $("jk").value, force: forceList("f", CH[state.cIdx].ポジション !== "投" && state.mode === "main") }).then((r) => {
+  runOptimize(ch, lv, state.mode, state.N, { needExp: $("needExp").checked, pitchPolicy: state.pol, masu: CH[state.cIdx].ポジション === "投" && $("masu").checked, exclude: [...exclude], jukuren: $("jk").value, force: forceList("f", CH[state.cIdx].ポジション !== "投" && state.mode === "main") }).then((r) => {
     $("out").innerHTML = renderResult(ch, lv, state.mode, state.N, r);
     const ex = r.exact;
     $("status").textContent = r.fallback ? `簡易探索で計算しました（${r.fallback}）` : (ex && /^Optimal\/Optimal\/Optimal$/.test(ex.status) ? `完了：最大であることを確認済み（${Math.round((performance.now() - t) / 1000)}秒）` : `完了（時間切れのため最良の解：${ex ? ex.status : ""}）`);
@@ -1786,7 +1795,8 @@ function makeSlot(P) {
 const slots = []; const SLN = ["A", "B", "C", "D", "E", "F"];
 function addSlot() { const used = new Set(slots.map((x) => x.P)); const P = SLN.find((x) => !used.has(x)); if (!P) return; slots.push(makeSlot(P)); if (slots.length >= 6) $("cadd").disabled = true; }
 slots.push(makeSlot("A")); slots.push(makeSlot("B")); $("cadd").onclick = addSlot;
-btnGroup($("cpol"), PL, "pol", null, cs);
+function refreshCmasu() { $("cmasurow").hidden = cIsP() !== true; }
+btnGroup($("cpol"), PL, "pol", refreshCmasu, cs);
 function cIsP() { const s = slots.find((x) => x.cIdx !== null); return s ? CH[s.cIdx].ポジション === "投" : null; }
 function refreshCpos() {
   const isP = cIsP(), old = $("cpos").value;
@@ -1796,6 +1806,7 @@ function refreshCpos() {
   $("cpos").innerHTML = o.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
   if (o.some((x) => x[0] === old)) $("cpos").value = old;
   $("cpolrow").hidden = !isP;
+  refreshCmasu();
   $("cforcerow").hidden = isP !== false || $("cpos").value === "bench";
   $("cbanrow").hidden = $("cpos").value !== "S:P先";
   refreshCfwarn();
@@ -1831,7 +1842,7 @@ $("crun").onclick = async () => {
       const showSt = () => { $("cstatus").textContent = `厳密に計算中 ${i + 1}/${jobs.length}（${Math.round((performance.now() - t0) / 1000)}秒）`; };
       showSt(); clearInterval(ctick); ctick = setInterval(showSt, 500); // 計算中も秒数を進める（2026-12-07 管理人「0秒から動かない」）
       SimEngine.opts.subF = j.f; SimEngine.opts.saikyu = skMode && pT[0] ? j.mode : null; SimEngine.opts.ban = banList("cb", skMode && pT[0] && j.mode === "main");
-      const r = await runOptimize(j.ch, j.lv, j.mode, j.s.N, { needExp: $("cneedExp").checked, pitchPolicy: cs.pol, exclude: [...exclude], jukuren: j.s.jk, force: forceList("cf", !pT[0] && j.mode === "main") });
+      const r = await runOptimize(j.ch, j.lv, j.mode, j.s.N, { needExp: $("cneedExp").checked, pitchPolicy: cs.pol, masu: pT[0] && $("cmasu").checked, exclude: [...exclude], jukuren: j.s.jk, force: forceList("cf", !pT[0] && j.mode === "main") });
       if (r.error) { $("cstatus").textContent = `${j.s.P}：${r.error}`; return; }
       res.push({ ...j, r, html: renderResult(j.ch, j.lv, j.mode, j.s.N, r) });
     }
