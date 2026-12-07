@@ -180,7 +180,7 @@ main{max-width:860px;padding:8px max(16px,env(safe-area-inset-right,0px)) 48px m
   <div class="fld" id="jkrow" hidden><label>熟練スキル</label><select id="jk" style="width:100%;max-width:100%;box-sizing:border-box"></select><div class="note">コーチなしで付く特訓値です。コーチ分と合わせて+50（球速は190）が上限なので、理論値は変わりません。</div></div>
   <div class="fld"><label>起用</label><span id="modeSel" class="tabs"></span></div>
   <p class="note" id="sknote" hidden></p>
-  <div class="fld" id="banrow" hidden><label>西球記先発：取らない金特</label><label><input type="checkbox" id="bHen"> 変幻自在を取らない</label> <label><input type="checkbox" id="bTet"> 鉄仮面を取らない</label><div class="note">チェックした金特は伝授しないで計算します（元から持っている金特はそのままです）。</div></div>
+  <div class="fld" id="banrow" hidden><label>西球記先発：取らない金特</label><label><input type="checkbox" id="bSei"> 精密機械を取らない</label> <label><input type="checkbox" id="bTet"> 鉄仮面を取らない</label><div class="note">チェックした金特は伝授しないで計算します（元から持っている金特はそのままです）。</div></div>
   <div class="fld" id="forcerow" hidden><label>西球記：虹特化させる金特</label><label><input type="checkbox" id="fAnda"> 安打製造機を取る</label> <label><input type="checkbox" id="fArch"> アーチストを取る</label><div class="note">チェックした金特を必ず取ったうえで、査定が最大になるように計算します（西球記の神前試合で虹特化させる場合に）。</div><div class="note" id="fwarn" style="color:#c62828;font-weight:bold"></div></div>
   <div class="row" id="posrow" hidden><label>守備位置</label><span id="posSel" class="tabs"></span></div>
   <div class="row note" id="posnote" hidden></div>
@@ -211,7 +211,7 @@ main{max-width:860px;padding:8px max(16px,env(safe-area-inset-right,0px)) 48px m
   <div class="grid" id="cmpWrap"></div>
   <div class="row"><button id="cadd">＋ 比べる人を追加</button><span class="note">（最大6人）</span></div>
   <div class="row"><label>比べるポジション</label><select id="cpos"></select></div>
-  <div class="fld" id="cbanrow" hidden><label>西球記先発：取らない金特</label><label><input type="checkbox" id="cbHen"> 変幻自在を取らない</label> <label><input type="checkbox" id="cbTet"> 鉄仮面を取らない</label><div class="note">チェックした金特は伝授しないで計算します（元から持っている金特はそのままです）。</div></div>
+  <div class="fld" id="cbanrow" hidden><label>西球記先発：取らない金特</label><label><input type="checkbox" id="cbSei"> 精密機械を取らない</label> <label><input type="checkbox" id="cbTet"> 鉄仮面を取らない</label><div class="note">チェックした金特は伝授しないで計算します（元から持っている金特はそのままです）。</div></div>
   <div class="fld" id="cforcerow" hidden><label>西球記：虹特化させる金特</label><label><input type="checkbox" id="cfAnda"> 安打製造機を取る</label> <label><input type="checkbox" id="cfArch"> アーチストを取る</label><div class="note">チェックした金特を必ず取ったうえで、査定が最大になるように計算します（スタメンのみ）。</div><div class="note" id="cfwarn" style="color:#c62828;font-weight:bold"></div></div>
   <div class="row" id="cpolrow" hidden><label>投手の育成方針</label><span id="cpol" class="tabs"></span></div>
   <div class="row"><label><input type="checkbox" id="cp7" checked> 投手：覚えている変化球をすべて7にする</label></div>
@@ -307,7 +307,7 @@ main{max-width:860px;padding:8px max(16px,env(safe-area-inset-right,0px)) 48px m
 <div class="card">
 <h2>アップデート情報</h2>
 <ul>
-<li><b>2026-12-07</b>　「1人を調べる」「契約書を比べる」の西球記先発に「変幻自在を取らない」「鉄仮面を取らない」のチェックを付けました。チェックした金特は伝授しないで計算します。</li>
+<li><b>2026-12-07</b>　「1人を調べる」「契約書を比べる」の西球記先発に「精密機械を取らない」「鉄仮面を取らない」のチェックを付けました。チェックした金特は伝授しないで計算します。</li>
 <li><b>2026-12-07</b>　五条悟は、実際のゲームでは査定表の計算より投手力が高く出るため（入れ替えで先発+48・中継ぎ+24を確認、原因は不明）、「ゲーム補正」として先発+48・中継ぎ抑え+24を足すようにしました。基礎能力の表に「ゲーム補正（投手力）」の行が出ます。理論値ランキングは、先発 9,439→9,487・西球記先発 12,979→13,027・中継ぎ抑え 5,354→5,378 です（順位はどれも1位のまま）。</li>
 <li><b>2026-11-21</b>　西球記の虹特（真・〇〇）17種類に対応しました（管理人の実測）。
 <ul>
@@ -1741,7 +1741,7 @@ function refreshCfwarn() {
 }
 ["fAnda", "fArch"].forEach((id) => $(id).addEventListener("change", refreshFwarn));
 ["cfAnda", "cfArch"].forEach((id) => $(id).addEventListener("change", refreshCfwarn));
-function banList(pre, on) { return !on ? [] : [["Hen", "変幻自在"], ["Tet", "鉄仮面"]].filter(([id]) => $(pre + id).checked).map((x) => x[1]); }
+function banList(pre, on) { return !on ? [] : [["Sei", "精密機械"], ["Tet", "鉄仮面"]].filter(([id]) => $(pre + id).checked).map((x) => x[1]); }
 function forceList(pre, on) { return !on ? [] : [["Anda", "安打製造機"], ["Arch", "アーチスト"]].filter(([id]) => $(pre + id).checked).map((x) => x[1]); }
 async function runOptimize(ch, lv, mode, N, opts) {
   const oldJk = SimEngine.opts.jukuren; SimEngine.opts.jukuren = SimEngine.jukurenOf(opts.jukuren);
