@@ -190,7 +190,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
 <li>Lv＝契約書ごとの限界Lv＋図鑑の上乗せ（PSR+20 / SR+10 / PR・R+5 / PN・N+3 / なし0）＋上限突破（1つにつき+5、最大5で+25）。</li>
 <li>コーチ+N＝育成選手N人。1人ごとにメイン6枚＋サポ3枚のデッキ、金特2個・青特3個を伝授。特訓値＝全デッキの上限アップの合計（各能力+50まで、球速は190まで）。</li>
 <li>デッキの同名キャラは1デッキに1枚まで（二つ名違いも不可）。別の育成選手のデッキには同じ名前を入れてよい。</li>
-<li>金特・威圧感を取るキャラはメインデッキ。金特は「入力シートの金特パターン」の中から（1キャラ1パターン）か、シナリオで取れるもの。至高の〇〇・球界の頭脳はメインポジションと同じときだけ。</li>
+<li>金特・威圧感を取るキャラはメインデッキ。金特は「入力シートの金特パターン」の中から（1キャラ1パターン）か、シナリオで取れるもの（ロマン開花学園・アンドロメダ学園・古書館高校。共通のシナリオがない金特どうしは同じ育成選手では取れません）。至高の〇〇・球界の頭脳はメインポジションと同じときだけ。</li>
 <li>金特を取るとその下位の青特は伝授できない。元から持っている青特・金特は上乗せに数えない（下位込みで重複しない）。</li>
 <li>優先度：伝授する特殊能力の査定を最大にしてから、特訓値の査定が最大になるデッキを選びます。</li>
 <li>金特・威圧感を取る育成選手のメインデッキは、前イベ・後イベのどちらかが6枚にならないようにし、5枚になるのもできるだけ避けます（5枚は減点50）。</li>
@@ -219,6 +219,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
 <ul>
 <li><b>2026-12-07</b>　「1人を調べる」「契約書を比べる」の投手の育成方針を「特訓マス有りで査定最大化」「特訓マス無しで査定最大化」の2つにしました。特訓マス有り：パワクエ途中で特訓マスを踏み、球速190・コントロール+50・スタミナ+50・変化球は覚えている球種全て7にする前提で計算します（特訓値は野手能力に回し、余裕があれば投手能力に回します）。 特訓マス無し：パワクエ途中で特訓マスを踏まない事を想定し、コーチの特訓値は投手能力を優先します。（「変化球をすべて7にする」のチェックはなくしました）</li>
 <li><b>2026-12-07</b>　「1人を調べる」「契約書を比べる」の西球記先発に「精密機械を取らない」「鉄仮面を取らない」のチェックを付けました。チェックした金特は伝授しないで計算します。</li>
+<li><b>2026-12-07</b>　シナリオで取れる金特に、古書館高校の野手金特（スイープ・ローリング打法・看破・情熱エール・ストライク送球）と投手金特（ハイスピンジャイロ・ジャストフィット・精密機械）を足しました。ローリング打法・ストライク送球はアンドロメダ学園でも古書館高校でも取れるので、どちらのシナリオの金特とも一緒に取れます。シナリオで取れる金特も、提供できるキャラがメインデッキにいればそちらから取れるようにしました（別のシナリオの金特と同じ育成選手で取れるように）。理論値ランキングは計算し直していません（コーチ+4ではもともと理想の金特と特訓値オール+50がそろっていて、査定は変わらないため）。「1人を調べる」「契約書を比べる」のコーチ+2・+3などでは、結果が変わることがあります。</li>
 <li><b>2026-12-07</b>　五条悟は、実際のゲームでは査定表の計算より投手力が高く出るため（入れ替えで先発+48・中継ぎ+24を確認、原因は不明）、「ゲーム補正」として先発+48・中継ぎ抑え+24を足すようにしました。基礎能力の表に「ゲーム補正（投手力）」の行が出ます。理論値ランキングは、先発 9,439→9,487・西球記先発 12,979→13,027・中継ぎ抑え 5,354→5,378 です（順位はどれも1位のまま）。</li>
 <li><b>2026-11-21</b>　西球記の虹特（真・〇〇）17種類に対応しました（管理人の実測）。
 <ul>
@@ -330,10 +331,17 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
   const PIT_STATS = ["球速", "コントロール", "スタミナ"];
   const CAP_STATS = ["球速", "コントロール", "スタミナ", "ミート", "パワー", "走力", "肩力", "守備力", "捕球"];
   // シナリオで取れる金特（コーチの伝授なしで取れる）と、そのシナリオ。同じ育成選手は1つのシナリオの金特しか取れない
-  const SCENARIO_OF = {};
-  ["電光石火", "ローリング打法", "高速ベースラン", "左キラー", "ストライク送球", "帰巣本能", "トリックスター", "本塁打厳禁", "超尻上がり"].forEach((g) => (SCENARIO_OF[g] = "アンドロメダ学園"));
-  ["怪童", "鉄腕", "強心臓", "内無双", "みなぎる活力"].forEach((g) => (SCENARIO_OF[g] = "ロマン開花学園")); // 鉄腕・強心臓・内無双・みなぎる活力は 2026-11-21 管理人
-  const SCENARIO_GOLD = Object.keys(SCENARIO_OF);
+  // シナリオで取れる金特。1つの金特が複数のシナリオで取れることがある（ローリング打法・ストライク送球＝アンドロメダ学園・古書館高校）
+  const SCENARIOS_OF = {};
+  const addScen = (sc, gs) => gs.forEach((g) => (SCENARIOS_OF[g] = (SCENARIOS_OF[g] || []).concat(sc)));
+  addScen("アンドロメダ学園", ["電光石火", "ローリング打法", "高速ベースラン", "左キラー", "ストライク送球", "帰巣本能", "トリックスター", "本塁打厳禁", "超尻上がり"]);
+  addScen("ロマン開花学園", ["怪童", "鉄腕", "強心臓", "内無双", "みなぎる活力"]); // 鉄腕・強心臓・内無双・みなぎる活力は 2026-11-21 管理人
+  addScen("古書館高校", ["スイープ", "ローリング打法", "看破", "情熱エール", "ストライク送球", "ハイスピンジャイロ", "ジャストフィット", "精密機械"]); // 2026-12-07 管理人
+  const SCENARIO_OF = {}; // 表示用（「・」区切り）
+  for (const [g, a] of Object.entries(SCENARIOS_OF)) SCENARIO_OF[g] = a.join("・");
+  // 同じ育成選手で一緒に取れるか（共通のシナリオがあるか）
+  const scenCommon = (gs) => gs.reduce((acc, g) => (acc ? acc.filter((x) => (SCENARIOS_OF[g] || []).includes(x)) : (SCENARIOS_OF[g] || []).slice()), null) || [];
+  const SCENARIO_GOLD = Object.keys(SCENARIOS_OF);
   const PITCHER_BAT_BONUS = { 40: 1, 50: 2, 60: 2, 70: 5, 80: 10, 90: 10, 101: 20 };
 
   // ---------- 特殊能力の査定 ----------
@@ -512,7 +520,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     return train;
   }
 
-  root.SimEngine = { opts: { pitch7: true, allStats50: false, subF: 1, jukuren: {}, saikyu: null, ban: [], masu: false }, JUKUREN, jukurenOf, POS_MAP, BAT_STATS, PIT_STATS, CAP_STATS, SCENARIO_GOLD, SCENARIO_OF, makeSkillBook, posMatch, lookup, closure, charSkills, skillValue, skillElemVal, levelStat, baseValue, trainFromDecks, GAME_ADJ };
+  root.SimEngine = { opts: { pitch7: true, allStats50: false, subF: 1, jukuren: {}, saikyu: null, ban: [], masu: false }, JUKUREN, jukurenOf, POS_MAP, BAT_STATS, PIT_STATS, CAP_STATS, SCENARIO_GOLD, SCENARIO_OF, SCENARIOS_OF, scenCommon, makeSkillBook, posMatch, lookup, closure, charSkills, skillValue, skillElemVal, levelStat, baseValue, trainFromDecks, GAME_ADJ };
   if (typeof module !== "undefined") module.exports = root.SimEngine;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
@@ -1017,9 +1025,10 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
       });
       return { items, golds: items.filter((x) => !x.isou).length };
     });
-    if (bestAll.scenPer) plan.forEach((pl, p) => bestAll.scenPer[p].forEach((g) => { pl.items.push({ name: g, from: null, scenario: SCENARIO_OF[g] }); pl.golds++; }));
-    // 1人の育成選手が取れるシナリオ金特は、同じシナリオのものだけ
-    else plan.forEach((pl) => { let sc = null; for (let k = 0; k < scen.length && pl.golds < 2;) { const g = scen[k]; if (sc && SCENARIO_OF[g] !== sc) { k++; continue; } sc = SCENARIO_OF[g]; scen.splice(k, 1); pl.items.push({ name: g, from: null, scenario: sc }); pl.golds++; } });
+    // 表示するシナリオ名は、その育成選手のシナリオ金特に共通のシナリオ（2つ以上あれば「・」区切り）
+    if (bestAll.scenPer) plan.forEach((pl, p) => { const cm = E.scenCommon(bestAll.scenPer[p]).join("・"); bestAll.scenPer[p].forEach((g) => { pl.items.push({ name: g, from: null, scenario: cm }); pl.golds++; }); });
+    // 1人の育成選手が取れるシナリオ金特は、共通のシナリオがあるものだけ
+    else plan.forEach((pl) => { const mine = []; for (let k = 0; k < scen.length && pl.golds < 2;) { const g = scen[k]; if (!E.scenCommon(mine.concat(g)).length) { k++; continue; } mine.push(g); scen.splice(k, 1); pl.golds++; } const cm = E.scenCommon(mine).join("・"); mine.forEach((g) => pl.items.push({ name: g, from: null, scenario: cm })); });
     // 並べ方：査定の高い金特・威圧感を持つ育成選手から順に1人目・2人目…とし、青特は査定の高いものから1人目に入れる（1人3個まで。威圧感は青特の枠を1つ使う）
     const S0 = setup(data, ch), ownV0 = valueOf(S0, mode, S0.own);
     const gainOf = (n) => { const s = new Set(S0.own); clos(S0.book, S0.key, n, S0.pos, s); return valueOf(S0, mode, s) - ownV0; };
@@ -1112,7 +1121,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     const valOf = (el) => { const [k, n] = el.split("|"); const e = E.lookup(S.book, k, n, S.pos); return e ? E.skillElemVal(e, mk) : 0; };
     const clo = (name) => { const s = new Set(); O.clos(S.book, key, name, S.pos, s); return [...s]; };
     const items = []; // {type, name, cover, scen, provs:[[ci,pi]]}
-    goldAllowed.forEach((g) => items.push({ type: "gold", name: g, cover: clo(g), scen: scenario.has(g), provs: scenario.has(g) ? [] : (prov[g] || []).filter((x) => pool.includes(x[0])) }));
+    goldAllowed.forEach((g) => items.push({ type: "gold", name: g, cover: clo(g), scen: scenario.has(g), provs: (prov[g] || []).filter((x) => pool.includes(x[0])) })); // シナリオ金特も、提供キャラがいればそちらからも取れる（2026-12-07）
     cand.blues.forEach((b) => items.push({ type: "blue", name: b, cover: clo(b) }));
     const hasIsou = !S.own.has(key + "|" + ISOU) && !!E.lookup(S.book, key, ISOU, S.pos);
     if (hasIsou) items.push({ type: "isou", name: ISOU, cover: clo(ISOU), provs: (prov[ISOU] || []).filter((x) => pool.includes(x[0])) });
@@ -1157,6 +1166,8 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     const mv = (d, c) => { const v = `m_${d}_${c}`; bin.add(v); return v; };
     const sv = (d, c) => { const v = `s_${d}_${c}`; bin.add(v); return v; };
     const av = (d, i) => { const v = `a_${d}_${i}`; bin.add(v); return v; };
+    const scw = (d, i) => { const v = `w_${d}_${i}`; bin.add(v); return v; };
+    const scv = (d, i) => (itemsU[i].provs && itemsU[i].provs.length ? scw(d, i) : av(d, i)); // シナリオで取るか
     const uv = (d, c, p) => { const v = `u_${d}_${c}_${p}`; bin.add(v); return v; };
     const names = {};
     pool.forEach((ci, k) => { (names[nameKey(data.chars[ci])] = names[nameKey(data.chars[ci])] || []).push(k); });
@@ -1173,13 +1184,16 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
       // 1人あたり 金特2・青特3（威圧感は青特枠）
       add(itemsU.map((it, i) => (it.type === "gold" ? [1, av(d, i)] : null)).filter(Boolean), "<=", 2);
       add(itemsU.map((it, i) => (it.type !== "gold" ? [1, av(d, i)] : null)).filter(Boolean), "<=", 3);
-      // シナリオ金特：1人の育成選手が別々のシナリオの金特は取れない（ロマン開花学園／アンドロメダ学園。E.SCENARIO_OF）
-      itemsU.forEach((a, i) => { if (a.scen) itemsU.forEach((b, j) => { if (j > i && b.scen && E.SCENARIO_OF[a.name] !== E.SCENARIO_OF[b.name]) add([[1, av(d, i)], [1, av(d, j)]], "<=", 1); }); });
+      // シナリオ金特：1人の育成選手が、共通のシナリオがない金特どうしをシナリオで取ることはできない（E.SCENARIOS_OF）
+      // 提供キャラもいるシナリオ金特は w_d_i＝「シナリオで取る」。w=0 なら提供キャラから取る
+      itemsU.forEach((it, i) => { if (it.scen && it.provs.length) add([[1, scw(d, i)], [-1, av(d, i)]], "<=", 0); });
+      itemsU.forEach((a, i) => { if (a.scen) itemsU.forEach((b, j) => { if (j > i && b.scen && !E.scenCommon([a.name, b.name]).length) add([[1, scv(d, i)], [1, scv(d, j)]], "<=", 1); }); });
       // 提供者：メインにいて、同じキャラの1つのパターンだけ使える
       const usedPat = {};
       itemsU.forEach((it, i) => {
         if (!it.provs || !it.provs.length) return;
         const terms = [[1, av(d, i)]];
+        if (it.scen) terms.push([-1, scw(d, i)]);
         for (const [ci, pi] of it.provs) {
           const c = poolIdx.get(ci); const v = uv(d, c, pi); usedPat[c + "_" + pi] = [c, pi]; terms.push([-1, v]);
         }
@@ -1191,7 +1205,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
       // 前後イベ：金特・威圧感をとるデッキは、メイン6枚が片側に偏らない
       if (useEv) {
         const q = `q_${d}`; bin.add(q);
-        itemsU.forEach((it, i) => { if (it.provs && it.provs.length) add([[1, av(d, i)], [-1, q]], "<=", 0); });
+        itemsU.forEach((it, i) => { if (it.provs && it.provs.length) add([[1, av(d, i)], ...(it.scen ? [[-1, scw(d, i)]] : []), [-1, q]], "<=", 0); });
         const F = pool.map((_, c) => (front[c] ? [1, mv(d, c)] : null)).filter(Boolean);
         const B = pool.map((_, c) => (back[c] ? [1, mv(d, c)] : null)).filter(Boolean);
         const pn = `pen_${d}`; bin.add(pn);
@@ -1306,7 +1320,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
       const req = [], sc = [];
       itemsU.forEach((it, i) => {
         if (!val(`a_${d}_${i}`)) return;
-        if (it.type === "gold") { chosenG.add(it.name); if (!it.scen) req.push(it.name); else sc.push(it.name); }
+        if (it.type === "gold") { chosenG.add(it.name); if (it.scen && (!it.provs.length || val(`w_${d}_${i}`))) sc.push(it.name); else req.push(it.name); }
         else if (it.type === "blue") chosenB.add(it.name);
         else { isou = true; req.push(ISOU); }
       });
