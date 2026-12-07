@@ -848,3 +848,7 @@ details.se-d>.se-t{margin-top:8px}
 .prose .sz-hidden li{margin-bottom:14px}
 .sz-hidden .sz-hid-img{max-width:min(100%,420px)}
 .cl-chip[data-v="前"].on{background:#f6c623;border-color:#e0ad00;color:#3a2c00}   /* 前イベ＝黄色、後イベ＝青（2026-12-06 管理人） */
+/* 古書館トップ「金特取得条件」の表（2026-12-07） */
+.cp-tbl.kc-get{width:100%;font-size:14px}
+.cp-tbl.kc-get th,.cp-tbl.kc-get td{max-width:none}
+.kc-get-note{font-size:13px;margin:4px 0 12px}
