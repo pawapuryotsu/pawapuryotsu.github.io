@@ -99,6 +99,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
   <div class="fld" id="jkrow" hidden><label>熟練スキル</label><select id="jk" style="width:100%;max-width:100%;box-sizing:border-box"></select><div class="note">コーチなしで付く特訓値です。コーチ分と合わせて+50（球速は190）が上限なので、理論値は変わりません。</div></div>
   <div class="fld"><label>起用</label><span id="modeSel" class="tabs"></span></div>
   <p class="note" id="sknote" hidden></p>
+  <div class="fld" id="banrow" hidden><label>西球記先発：取らない金特</label><label><input type="checkbox" id="bHen"> 変幻自在を取らない</label> <label><input type="checkbox" id="bTet"> 鉄仮面を取らない</label><div class="note">チェックした金特は伝授しないで計算します（元から持っている金特はそのままです）。</div></div>
   <div class="fld" id="forcerow" hidden><label>西球記：虹特化させる金特</label><label><input type="checkbox" id="fAnda"> 安打製造機を取る</label> <label><input type="checkbox" id="fArch"> アーチストを取る</label><div class="note">チェックした金特を必ず取ったうえで、査定が最大になるように計算します（西球記の神前試合で虹特化させる場合に）。</div><div class="note" id="fwarn" style="color:#c62828;font-weight:bold"></div></div>
   <div class="row" id="posrow" hidden><label>守備位置</label><span id="posSel" class="tabs"></span></div>
   <div class="row note" id="posnote" hidden></div>
@@ -129,6 +130,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
   <div class="grid" id="cmpWrap"></div>
   <div class="row"><button id="cadd">＋ 比べる人を追加</button><span class="note">（最大6人）</span></div>
   <div class="row"><label>比べるポジション</label><select id="cpos"></select></div>
+  <div class="fld" id="cbanrow" hidden><label>西球記先発：取らない金特</label><label><input type="checkbox" id="cbHen"> 変幻自在を取らない</label> <label><input type="checkbox" id="cbTet"> 鉄仮面を取らない</label><div class="note">チェックした金特は伝授しないで計算します（元から持っている金特はそのままです）。</div></div>
   <div class="fld" id="cforcerow" hidden><label>西球記：虹特化させる金特</label><label><input type="checkbox" id="cfAnda"> 安打製造機を取る</label> <label><input type="checkbox" id="cfArch"> アーチストを取る</label><div class="note">チェックした金特を必ず取ったうえで、査定が最大になるように計算します（スタメンのみ）。</div><div class="note" id="cfwarn" style="color:#c62828;font-weight:bold"></div></div>
   <div class="row" id="cpolrow" hidden><label>投手の育成方針</label><span id="cpol" class="tabs"></span></div>
   <div class="row"><label><input type="checkbox" id="cp7" checked> 投手：覚えている変化球をすべて7にする</label></div>
@@ -224,6 +226,7 @@ th:first-child,td:first-child{text-align:left}th{color:var(--sub);font-weight:70
 <div class="card">
 <h2>アップデート情報</h2>
 <ul>
+<li><b>2026-12-07</b>　「1人を調べる」「契約書を比べる」の西球記先発に「変幻自在を取らない」「鉄仮面を取らない」のチェックを付けました。チェックした金特は伝授しないで計算します。</li>
 <li><b>2026-12-07</b>　五条悟は、実際のゲームでは査定表の計算より投手力が高く出るため（入れ替えで先発+48・中継ぎ+24を確認、原因は不明）、「ゲーム補正」として先発+48・中継ぎ抑え+24を足すようにしました。基礎能力の表に「ゲーム補正（投手力）」の行が出ます。理論値ランキングは、先発 9,439→9,487・西球記先発 12,979→13,027・中継ぎ抑え 5,354→5,378 です（順位はどれも1位のまま）。</li>
 <li><b>2026-11-21</b>　西球記の虹特（真・〇〇）17種類に対応しました（管理人の実測）。
 <ul>
@@ -515,7 +518,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     return train;
   }
 
-  root.SimEngine = { opts: { pitch7: true, allStats50: false, subF: 1, jukuren: {}, saikyu: null }, JUKUREN, jukurenOf, POS_MAP, BAT_STATS, PIT_STATS, CAP_STATS, SCENARIO_GOLD, SCENARIO_OF, makeSkillBook, posMatch, lookup, closure, charSkills, skillValue, skillElemVal, levelStat, baseValue, trainFromDecks, GAME_ADJ };
+  root.SimEngine = { opts: { pitch7: true, allStats50: false, subF: 1, jukuren: {}, saikyu: null, ban: [] }, JUKUREN, jukurenOf, POS_MAP, BAT_STATS, PIT_STATS, CAP_STATS, SCENARIO_GOLD, SCENARIO_OF, makeSkillBook, posMatch, lookup, closure, charSkills, skillValue, skillElemVal, levelStat, baseValue, trainFromDecks, GAME_ADJ };
   if (typeof module !== "undefined") module.exports = root.SimEngine;
 })(typeof window !== "undefined" ? window : globalThis);
 </script>
@@ -558,7 +561,7 @@ const DATA = {"chars":[{"name":"[エアギター]志藤玲美","苗字":"志藤"
     for (const [base, list] of Object.entries(tab)) {
       const e = E.lookup(book, key, base, pos);
       if (!e) continue;
-      if (e.v.種類 === "金特") { if (!(E.opts.saikyu === "sub" && nijiOf(book, key, base, pos))) golds.push(base); }
+      if (e.v.種類 === "金特") { if (!(E.opts.saikyu === "sub" && nijiOf(book, key, base, pos)) && !(E.opts.ban || []).includes(base)) golds.push(base); } // ban：取らない金特（西球記先発の「変幻自在を取らない」等、管理人 2026-12-07）
       else if (e.v.種類 === "青特" && base !== ISOU) {
         let ok = true;
         for (const [k, p] of Object.entries(POS_BLUE)) if (base.startsWith(k) && pos !== p) ok = false;
@@ -1419,7 +1422,7 @@ function refreshMode() {
   refreshPos();
   if (typeof refreshFwarn === "function") refreshFwarn();
 }
-function setRk() { state.mode = state.rk.endsWith("main") ? "main" : "sub"; const isPk = state.cIdx !== null && CH[state.cIdx].ポジション === "投"; state.sk = isPk && (state.rk === "smain" || state.rk === "ssub") ? state.mode : null; $("forcerow").hidden = !(state.cIdx !== null && !isPk && state.mode === "main"); $("sknote").hidden = !state.sk; $("sknote").textContent = !state.sk ? "" : state.sk === "main" ? "西球記：虹特になる金特は、神前試合で虹特に進化させる前提で、虹特の査定も足して数えます（伝授できるものは優先して入ります）。" : "西球記：虹特になる金特は伝授しません（神前試合で先発の虹特の邪魔にならないように）。"; }
+function setRk() { state.mode = state.rk.endsWith("main") ? "main" : "sub"; const isPk = state.cIdx !== null && CH[state.cIdx].ポジション === "投"; state.sk = isPk && (state.rk === "smain" || state.rk === "ssub") ? state.mode : null; $("forcerow").hidden = !(state.cIdx !== null && !isPk && state.mode === "main"); $("banrow").hidden = state.sk !== "main"; $("sknote").hidden = !state.sk; $("sknote").textContent = !state.sk ? "" : state.sk === "main" ? "西球記：虹特になる金特は、神前試合で虹特に進化させる前提で、虹特の査定も足して数えます（伝授できるものは優先して入ります）。" : "西球記：虹特になる金特は伝授しません（神前試合で先発の虹特の邪魔にならないように）。"; }
 // サブポジ：野手のスタメンのときだけ、サブポジを守備位置に選べる。◎はメインと同じ査定、〇・△・×は守備力の査定が 0.9・0.8・0.7 倍
 const SUBF = { "〇": 0.9, "△": 0.8, "×": 0.7 };
 function refreshPos() {
@@ -1644,6 +1647,7 @@ function refreshCfwarn() {
 }
 ["fAnda", "fArch"].forEach((id) => $(id).addEventListener("change", refreshFwarn));
 ["cfAnda", "cfArch"].forEach((id) => $(id).addEventListener("change", refreshCfwarn));
+function banList(pre, on) { return !on ? [] : [["Hen", "変幻自在"], ["Tet", "鉄仮面"]].filter(([id]) => $(pre + id).checked).map((x) => x[1]); }
 function forceList(pre, on) { return !on ? [] : [["Anda", "安打製造機"], ["Arch", "アーチスト"]].filter(([id]) => $(pre + id).checked).map((x) => x[1]); }
 async function runOptimize(ch, lv, mode, N, opts) {
   const oldJk = SimEngine.opts.jukuren; SimEngine.opts.jukuren = SimEngine.jukurenOf(opts.jukuren);
@@ -1673,13 +1677,13 @@ $("run").onclick = () => {
   const t = performance.now();
   const tick = setInterval(() => { $("status").textContent = `厳密に計算中… ${Math.round((performance.now() - t) / 1000)}秒`; }, 500);
   const spM = state.mode === "main" && state.sp ? ch.サブ[state.sp] : null;
-  SimEngine.opts.subF = SUBF[spM] || 1; SimEngine.opts.saikyu = state.sk;
+  SimEngine.opts.subF = SUBF[spM] || 1; SimEngine.opts.saikyu = state.sk; SimEngine.opts.ban = banList("b", state.sk === "main");
   runOptimize(ch, lv, state.mode, state.N, { needExp: $("needExp").checked, pitchPolicy: state.pol, exclude: [...exclude], jukuren: $("jk").value, force: forceList("f", CH[state.cIdx].ポジション !== "投" && state.mode === "main") }).then((r) => {
     $("out").innerHTML = renderResult(ch, lv, state.mode, state.N, r);
     const ex = r.exact;
     $("status").textContent = r.fallback ? `簡易探索で計算しました（${r.fallback}）` : (ex && /^Optimal\/Optimal\/Optimal$/.test(ex.status) ? `完了：最大であることを確認済み（${Math.round((performance.now() - t) / 1000)}秒）` : `完了（時間切れのため最良の解：${ex ? ex.status : ""}）`);
   }).catch((err) => { $("status").textContent = "計算に失敗しました：" + err.message; })
-    .finally(() => { clearInterval(tick); $("run").disabled = false; SimEngine.opts.subF = 1; SimEngine.opts.saikyu = null; });
+    .finally(() => { clearInterval(tick); $("run").disabled = false; SimEngine.opts.subF = 1; SimEngine.opts.saikyu = null; SimEngine.opts.ban = []; });
 };
 // ランキング
 btnGroup($("zukan2"), ZK, "rzukan", null, state);
@@ -1789,10 +1793,11 @@ function refreshCpos() {
   if (o.some((x) => x[0] === old)) $("cpos").value = old;
   $("cpolrow").hidden = !isP;
   $("cforcerow").hidden = isP !== false || $("cpos").value === "bench";
+  $("cbanrow").hidden = $("cpos").value !== "S:P先";
   refreshCfwarn();
 }
 refreshCpos();
-$("cpos").addEventListener("change", () => { $("cforcerow").hidden = cIsP() !== false || $("cpos").value === "bench"; });
+$("cpos").addEventListener("change", () => { $("cforcerow").hidden = cIsP() !== false || $("cpos").value === "bench"; $("cbanrow").hidden = $("cpos").value !== "S:P先"; });
 $("crun").onclick = async () => {
   const v0 = $("cpos").value, jobs = [], skMode = v0.startsWith("S:"), v = skMode ? v0.slice(2) : v0;
   if (slots.some((s) => s.cIdx === null)) { $("cstatus").textContent = "選んでいない欄があります（使わない欄は「削除」してください）"; return; }
@@ -1820,13 +1825,13 @@ $("crun").onclick = async () => {
     for (let i = 0; i < jobs.length; i++) {
       const j = jobs[i];
       $("cstatus").textContent = `厳密に計算中 ${i + 1}/${jobs.length}（${Math.round((performance.now() - t0) / 1000)}秒）`;
-      SimEngine.opts.subF = j.f; SimEngine.opts.saikyu = skMode && pT[0] ? j.mode : null;
+      SimEngine.opts.subF = j.f; SimEngine.opts.saikyu = skMode && pT[0] ? j.mode : null; SimEngine.opts.ban = banList("cb", skMode && pT[0] && j.mode === "main");
       const r = await runOptimize(j.ch, j.lv, j.mode, j.s.N, { needExp: $("cneedExp").checked, pitchPolicy: cs.pol, exclude: [...exclude], jukuren: j.s.jk, force: forceList("cf", !pT[0] && j.mode === "main") });
       if (r.error) { $("cstatus").textContent = `${j.s.P}：${r.error}`; return; }
       res.push({ ...j, r, html: renderResult(j.ch, j.lv, j.mode, j.s.N, r) });
     }
   } catch (err) { $("cstatus").textContent = "計算に失敗しました：" + err.message; return; }
-  finally { SimEngine.opts.subF = 1; SimEngine.opts.saikyu = null; SimEngine.opts.pitch7 = old7; $("crun").disabled = false; }
+  finally { SimEngine.opts.subF = 1; SimEngine.opts.saikyu = null; SimEngine.opts.ban = []; SimEngine.opts.pitch7 = old7; $("crun").disabled = false; }
   res.sort((x, y) => y.r.total - x.r.total);
   const top = res[0].r.total;
   const nm = (x) => `${x.s.P}：${x.ch.name}`;
