@@ -1146,6 +1146,8 @@ def stub_body(full, st, c=None, kinds=None):
             ("役割", role_tag(st.get("役割")) if st.get("役割") else "準備中"),
             ("野手金特", pats(st.get("金特野手"))),
             ("投手金特", pats(st.get("金特投手")))]
+    if st.get("得意練習") and all(x in _PITCH_PRACTICE for x in st["得意練習"]):
+        rows[-2:] = rows[-1:-3:-1]   # 投手キャラは投手金特を先に（野手キャラは野手、投手キャラは投手を上にするルール）
     basic = '<table class="cp-basic"><tbody>' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</tbody></table>"
     if st.get("金特野手") or st.get("金特投手"):
         basic += '<p class="cp-note">※ 金特のパターンは判明分のみ。他にもある可能性があります。</p>'
