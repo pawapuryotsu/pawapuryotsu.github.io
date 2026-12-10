@@ -6,7 +6,7 @@
     タッグ150未満は150、練習効果10未満は10として数える。デッキ全体の分＝6人の合計−64.17（開花試合は−73.28）、0未満は0。
   ・デッキに入れるだけで付く分（1人分）＝キャラポイント−64.17÷6（開花試合は−73.28÷6）。6人分を足すとデッキ全体の分（古書館の表と同じ考え方）。
   ・練習に来た時の分＝0.0095×(タッグ−112)＋0.034×(練習効果−10)＋0.0008×(タッグ−150)×(練習効果−10)（同じく150・10に引き上げ、最後は両方超えた時だけ）。
-- 12/10アップデート前に測った式（アップデートで変わったと公式が書いているのは花・一致しない種類・完全開花・Bランク開花試合・やる気で、タッグ・練習効果の式は未確認）。
+- 12/10アップデート後もデッキの式は変わらないと確認済み（2026-12-10、赤枠の注意書きは外した）。
 - Lv・キャラの選び方・表の形は tools/success_exp_ranking.py（古書館）と同じ。表に出すのはロマンランキングに載っているキャラだけ。"""
 import hashlib, html, json, sys
 from pathlib import Path
@@ -150,7 +150,6 @@ html_out = f"""<!-- 中身は tools/success_roman_gimmick.py が作る（手で�
 .xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-sc.xr-neg{{color:#d22}}.xr-kk{{display:block;font-size:11px;color:#1e5bd8}}.xr-kk.xr-neg{{color:#d22}}.xr-tbl thead small{{font-size:10px;font-weight:400}}.xr-up{{display:block;font-size:11px;color:#555;white-space:nowrap}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-wrap:wrap;gap:3px;margin-top:2px}}.xr-kk{{white-space:nowrap}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}@media (max-width:340px){{.xr-tbl{{font-size:12.5px}}.xr-tbl td,.xr-tbl th{{padding-left:2px;padding-right:2px}}.xr-nm{{gap:3px}}.xr-nm img,.xr-noicon{{width:28px;height:28px}}.xr-lv{{font-size:10px;padding:1px 2px}}}}.xr-warn{{border:2px solid #d32f2f;border-radius:8px;padding:10px 12px;margin:0 0 14px;background:#fff5f5;color:#d32f2f;font-weight:700}}</style>
 <section class="cp-sec" id="gimmick"><h2>ギミック貢献度</h2>
 <div class="prose">
-<div class="xr-warn">12/10アップデート前の計算です。アップデート後の調整で変更されている可能性があります。</div>
 <p>才能の種で増える練習の経験点と、開花試合の経験点に、それぞれのキャラがどれだけ貢献するかの表です。計算式は<a href="../../success/roman/gimmick_detail/">ギミック経験点解説</a>で検証したものです。</p>
 {section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人のキャラポイントの合計で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。デッキキャラがいない練習にも付きます。",
          "<b>計算式</b><br>" + nw("キャラポイント") + nw("−10.70") + "<br>" + nw("キャラポイント＝") + nw("0.1655×練習効果") + nw("＋0.0475×タッグ") + nw("＋0.00414×（タッグ−150）") + nw("×（練習効果−10）") + "<br><small>（開花試合は 0.1892×練習効果＋0.0547×タッグ＋0.00484×（タッグ−150）×（練習効果−10）−12.21）</small>",
