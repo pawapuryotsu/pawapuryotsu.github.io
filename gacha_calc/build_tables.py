@@ -13,6 +13,7 @@
 # 予備が /mnt/project-files/gacha-calc/ にあればそれを使う。どちらにも無ければ自動で計算し直す。
 import json, subprocess, pathlib, shutil
 import numpy as np
+from stepsel import step_at, share_of, period
 
 here = pathlib.Path(__file__).parent
 root = here.parent
@@ -91,7 +92,7 @@ def slot_probs(g, slot):
     out = {}
     for r, p in slot["rarity"].items():
         t = slot["target"]
-        out[r] = p / 100 * (1 if t == "pick" else (1 if t == "only" else g["share"][r] / 100) / nch)
+        out[r] = p / 100 * (1 if t == "pick" else (1 if t == "only" else share_of(g, slot, r) / 100) / nch)
     return out
 
 
@@ -159,9 +160,9 @@ def main():
         P[min(start[0], 6), min(start[1], S), min(start[2], C), min(start[3], D)] = 1
         got_sr, got_psr, sr45, lv40, psr50 = [], [], [], [], []
         fails = {k: [] for k in ('gotSR', 'gotPSR', 'LV40', 'SR45', 'PSR50')}   # 失敗する可能性のある手持ちの確率（0なら本当に100%）
-        L = len(g["steps"])
+        L = period(g)
         for st in range(max(90, 40 * L)):   # 最大40周（または90ステップ）。十分な確率になったら周の終わりで止める
-            step = g["steps"][st % len(g["steps"])] if g.get("loop") else g["steps"][min(st, len(g["steps"]) - 1)]
+            step = step_at(g, st)
             for slot in step["slots"]:
                 pr = slot_probs(g, slot)
                 for _ in range(slot["n"]):

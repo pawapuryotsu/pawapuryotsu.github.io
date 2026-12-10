@@ -161,6 +161,15 @@
     }
     return null;
   }
+  // st 番目（0始まり）に引くステップ（gacha_calc/stepsel.py の step_at と同じ決まり。job.kai＝購入回数で中身が変わるガチャ）
+  function stepAt(job, st) {
+    const S = job.steps, L = S.length;
+    if (!job.kai) return S[job.loop ? st % L : Math.min(st, L - 1)];
+    const n = st + 1, fix = S.filter((s) => s.from === undefined);
+    if (n <= fix.length) return fix[n - 1];
+    const rep = S.filter((s) => s.from !== undefined && n >= s.from);
+    return rep.find((s) => s.every && n % s.every === 0) || rep.find((s) => !s.every);
+  }
   // job.sim＝true のときは、手持ち→完成確率の表（Ws・Wp）だけ返す（周回ごとの確率は作らない）
   // job：{ steps, loop, share, nch, extra, old:[{r,l,n}], dj:{PSR,SR,PR,R}, KL }。get(path)＝assets/ 以下のファイルを ArrayBuffer で返す
   async function run(job, get, progress) {
@@ -211,14 +220,14 @@
     for (const x of job.extra || []) start[AX[x.rarity]] += x.n;
     new Float64Array(ex.memory.buffer, pP, NP).fill(0);
     new Float64Array(ex.memory.buffer, pP, NP)[((Math.min(start[0], 6) * (S + 1) + Math.min(start[1], S)) * (C + 1) + Math.min(start[2], C)) * (D + 1) + Math.min(start[3], D)] = 1;
-    const L = job.steps.length, out = { LV40: [], SR45: [], PSR50: [] };
+    const L = job.kai ? 10 : job.steps.length, out = { LV40: [], SR45: [], PSR50: [] };
     // base＝旧カードなしを同じ表（1/255きざみに丸めた値）で計算したもの。ページ側で「正確な旧カードなしの値＋（out − base）」にして、丸めの誤差を打ち消す
     const base = { LV40: [], SR45: [], PSR50: [] };
     for (let st = 0; st < Math.max(90, 40 * L); st++) {
-      const step = job.steps[job.loop ? st % L : Math.min(st, L - 1)];
+      const step = stepAt(job, st);
       for (const slot of step.slots) {
         const pr = [0, 0, 0, 0];
-        for (const r in slot.rarity) pr[AX[r]] = slot.rarity[r] / 100 * (slot.target === "pick" ? 1 : (slot.target === "only" ? 1 : job.share[r] / 100) / job.nch);
+        for (const r in slot.rarity) pr[AX[r]] = slot.rarity[r] / 100 * (slot.target === "pick" ? 1 : (slot.target === "only" ? 1 : (slot.even ? 100 / slot.even : job.share[r]) / 100) / job.nch);
         new Float64Array(ex.memory.buffer, pPr, 4).set(pr);
         for (let i = 0; i < slot.n; i++) ex.pull(pP, pPr);
       }

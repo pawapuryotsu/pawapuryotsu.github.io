@@ -5,6 +5,7 @@
 #     （券は取っておける前提。管理人 2026-11-12）
 #   - 2人それぞれの手持ちは、1人のときと同じ表（一番成功率が高い合成順）で完成確率を出し、2人の確率を掛ける（合成の成否は2人で別々）
 import numpy as np
+from stepsel import step_at, share_of
 
 RS = ["PSR", "SR", "PR", "R"]
 
@@ -43,7 +44,7 @@ def both_tables(g, vs, vp, S, C, D, N=200000, seed=20261112):
     out = {k: [] for k in F}
     L = len(g["steps"])
     for st in range(40 * L):
-        step = g["steps"][st % L] if g.get("loop") else g["steps"][min(st, L - 1)]
+        step = step_at(g, st)
         for sl in step["slots"]:
             if sl["target"] == "pick":
                 for r, p in sl["rarity"].items():
@@ -52,7 +53,7 @@ def both_tables(g, vs, vp, S, C, D, N=200000, seed=20261112):
                 continue
             ps = []
             for r in RS:
-                p = sl["rarity"].get(r, 0) / 100 * (1 if sl["target"] == "only" else g["share"][r] / 100) / 2
+                p = sl["rarity"].get(r, 0) / 100 * (1 if sl["target"] == "only" else share_of(g, sl, r) / 100) / 2
                 ps += [p, p]
             ps.append(max(0.0, 1 - sum(ps)))
             m = rng.multinomial(sl["n"], ps, size=N)

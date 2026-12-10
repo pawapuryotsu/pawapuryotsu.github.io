@@ -9,6 +9,7 @@
 # 博士像の全組み合わせ（PSR像・SR像・PR像・R像）を計算するので、1つのガチャで数十分かかる。結果は gacha_calc/cache/ に保存して使い回す。
 import ctypes, hashlib, json, pathlib, re, subprocess, tempfile, itertools, os
 import numpy as np
+from stepsel import step_at, share_of
 from multiprocessing import Pool
 
 here = pathlib.Path(__file__).parent
@@ -46,9 +47,9 @@ def slot_probs(g, slot):
     new, old = {}, {}
     for r, p in slot["rarity"].items():
         t = slot["target"]
-        new[r] = p / 100 * (1 if t in ("pick", "only") else g["share"][r] / 100)
+        new[r] = p / 100 * (1 if t in ("pick", "only") else share_of(g, slot, r) / 100)
         if t == "share":
-            old[r] = p / 100 * (100 - g["share"][r]) / 100 / g["mix"]["n"]
+            old[r] = p / 100 * (100 - share_of(g, slot, r)) / 100 / g["mix"]["n"]
     return new, old
 
 
@@ -62,7 +63,7 @@ def distribution(g, T, S, C, D):
     out = []
     L = len(g["steps"])
     for st in range(T):
-        step = g["steps"][st % L] if g.get("loop") else g["steps"][min(st, L - 1)]
+        step = step_at(g, st)
         for slot in step["slots"]:
             new, old = slot_probs(g, slot)
             for _ in range(slot["n"]):
