@@ -358,7 +358,7 @@ def _kind_of(name):
 
 
 # 長くて途中で折り返せない能力名の、折り返してよい位置（375px前後で表がはみ出すのを防ぐ。[超攻型]大西で発生）
-_ITEM_BREAK = {"ハイスピンジャイロ": "ハイスピン<wbr>ジャイロ", "トリックスター": "トリック<wbr>スター", "カモフラー": "カモ<wbr>フラー"}  # トリックスター・カモフラージュは[超銀河☆ブルーム]上下沙優で発生
+_ITEM_BREAK = {"ハイスピンジャイロ": "ハイスピン<wbr>ジャイロ", "トリックスター": "トリック<wbr>スター", "カモフラー": "カモ<wbr>フラー", "火事場の馬鹿力": "火事場の<wbr>馬鹿力"}  # トリックスター・カモフラージュは[超銀河☆ブルーム]上下沙優で発生
 
 
 def _item(i):
@@ -379,21 +379,21 @@ def _item(i):
 def _choice_name(t):
     """選択肢の名前。（イベント継続）（成功）（彼女になる）は青、（イベント終了）（失敗）は赤で、改行して出す。
     成功・失敗の表記は「（成功）」「（失敗）」に統一（「成功時」「失敗時」と書いても同じ表示）"""
-    m = re.match(r"^(.*?)\s*[（(](イベント継続|イベント終了|彼女になる|彼女にならない|金特2個ルート|金特1個ルート|成功時|失敗時|成功|失敗)[）)]$", t, re.S)
+    m = re.match(r"^(.*?)\s*[（(](イベント継続|イベント終了|彼女になる|彼女にならない|金特2個ルート|金特1個ルート|成功時|失敗時|成功|失敗[0-9０-９]*)[）)]$", t, re.S)
     if not m and t.strip() in ("成功時", "失敗時", "成功", "失敗"):
         m = re.match(r"^()(.+)$", t.strip())
     if not m:
         return e(t).replace("\n", "<br>")
     lab = m.group(2).rstrip("時")
-    cls = "cp-cont" if lab in ("イベント継続", "成功", "彼女になる", "金特2個ルート") else "cp-end"   # 金特2個ルート＝青・金特1個ルート＝赤（どちらも継続、[サンタ]神良美砂、2026-12-04 管理人）。 告白の（彼女になる）は青・（彼女にならない）は赤（2026-11-26 管理人）
+    cls = "cp-cont" if lab in ("イベント継続", "成功", "彼女になる", "金特2個ルート") else "cp-end"   # 「失敗1」「失敗2」のように失敗が複数ある時も赤（枢木スザク、2026-12-05）   # 金特2個ルート＝青・金特1個ルート＝赤（どちらも継続、[サンタ]神良美砂、2026-12-04 管理人）。 告白の（彼女になる）は青・（彼女にならない）は赤（2026-11-26 管理人）
     return (f'{e(m.group(1))}<br>' if m.group(1) else "") + f'<span class="{cls}">（{lab}）</span>'
 
 
 _CELL_ORDER = ("三塁手", "その他野手", "投手", "野手")
 # 【野手】【投手】の並び順はキャラの種別で固定（野手用＝野手が上、投手用＝投手が上。兼用は管理人に確認）
 _CELL_ORDER_BY_TYPE = {
-    "野手用": ("三塁手", "その他野手", "捕手", "捕手以外の野手", "野手", "投手"),
-    "投手用": ("投手", "三塁手", "その他野手", "捕手", "捕手以外の野手", "野手"),
+    "野手用": ("三塁手", "捕手", "その他野手", "捕手以外の野手", "野手", "投手"),
+    "投手用": ("投手", "三塁手", "捕手", "その他野手", "捕手以外の野手", "野手"),
 }
 _CTYPE = [None]
 _CELL_SKIP = ("選択肢", "効果", "正解", "その他")
@@ -403,10 +403,13 @@ def _cell(x):
     """1行ぶんの「その他」欄。【投手】【野手】【三塁手】など見出しごとの項目と、見出し無しのその他を縦に並べる"""
     out = "".join(_item(i) for i in x.get("その他", []))  # 見出し無し（ランダムコツ等）は一番上。下だと最後の【野手】等だけの物に見えるため（管理人指示）
     order = _CELL_ORDER_BY_TYPE.get(_CTYPE[0], _CELL_ORDER)
-    labs = [k for k in order if k in x] + [k for k in x if k not in order and k not in _CELL_SKIP]
+    known = [k for k in order if k in x]
+    extra = [k for k in x if k not in order and k not in _CELL_SKIP]   # 【遊撃手】【遊撃手以外の野手】など一覧に無い守備位置は【野手】のすぐ上に書いた順で出す（ピンク、2026-12-05）
+    i = known.index("野手") if "野手" in known else (len(known) - 1 if known[-1:] == ["投手"] and order[0] != "投手" else len(known))
+    labs = known[:i] + extra + known[i:]
     for lab in labs:
         if x.get(lab):
-            out += f'<div class="cp-t-lab">【{lab}】</div>' + "".join(_item(i) for i in x[lab])
+            out += f'<div class="cp-t-lab">【{e(lab).replace("以外の", "以外の<wbr>")}】</div>' + "".join(_item(i) for i in x[lab])   # 【捕手以外の野手】は狭い幅で「以外の」の後で折り返す（ルーカス・ジョンソン 375px、2026-12-06）
     return out
 
 
@@ -1143,6 +1146,8 @@ def stub_body(full, st, c=None, kinds=None):
             ("役割", role_tag(st.get("役割")) if st.get("役割") else "準備中"),
             ("野手金特", pats(st.get("金特野手"))),
             ("投手金特", pats(st.get("金特投手")))]
+    if st.get("得意練習") and all(x in _PITCH_PRACTICE for x in st["得意練習"]):
+        rows[-2:] = rows[-1:-3:-1]   # 投手キャラは投手金特を先に（野手キャラは野手、投手キャラは投手を上にするルール）
     basic = '<table class="cp-basic"><tbody>' + "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows) + "</tbody></table>"
     if st.get("金特野手") or st.get("金特投手"):
         basic += '<p class="cp-note">※ 金特のパターンは判明分のみ。他にもある可能性があります。</p>'
@@ -1230,14 +1235,27 @@ def index_page(items, config, noindex):
         yomi = c.get("二つ名読み") or ""
         yomi = " ".join(yomi) if isinstance(yomi, list) else yomi
         key = " ".join(x for x in (full, c.get("読み"), yomi, c.get("苗字"), c.get("名前")) if x)
-        lis.append(f'<li class="cl-item" data-k="{e(key)}" data-t="{e(kind)}"><a href="{pid}/">'
+        bunrui = c.get("分類") or ""
+        g = "相棒" if bunrui == "相棒" else "彼女" if "彼女" in bunrui else ""
+        mae = (c.get("プロフィール") or {}).get("前後イベ") or ""
+        lis.append(f'<li class="cl-item" data-k="{e(key)}" data-t="{e(kind)}" data-p="{e("|".join(c.get("得意練習") or []))}" data-g="{g}" data-e="{e(mae)}"><a href="{pid}/">'
                    + (f'<img class="cl-icon" src="../img/chars/{pid}.png" alt="" width="52" height="52" loading="lazy">' if c.get("_icon") else '<span class="cl-icon"></span>')
                    + f'<span class="cl-name"><span class="cl-nick">{e(c["二つ名"] or "")}</span><b>{e(c["苗字"])}{e(c["名前"] or "")}</b></span>'
                    '</a></li>')   # 野手用・投手用・兼用は絞り込み用のデータ（data-t）だけで、カードには出さない（2026-11-26 管理人）
     kinds_ = sorted({char_type(c, config["種別の判定"]) for _, c, _ in items if not c.get("_準備中") or (c.get("_公開") and c.get("得意練習"))}) if items else []
     # 「兼用」の絞り込みボタンは出さず、兼用のキャラは投手用・野手用のどちらで絞っても出す（2026-11-26 管理人）
     kinds_ = [k for k in kinds_ if k != "兼用"]
-    chips = "".join(f'<button type="button" class="cl-chip" data-t="{e(k)}">{e(k)}</button>' for k in kinds_)
+    def chip(grp, val, label=None):
+        return f'<button type="button" class="cl-chip" data-f="{grp}" data-v="{e(val)}" aria-pressed="false">{e(label or val)}</button>'
+    # 絞り込み（2026-12-06 管理人）：得意練習（投手・野手の各6つ）・彼女/相棒・前イベ/後イベ。グループ同士は組み合わせて絞れる。
+    # 得意練習は複数押すと「全部持っているキャラ」、彼女/相棒・前後・投手用/野手用は1つだけ選ぶ（もう一度押すと解除）。押している間は色が変わる
+    def row(label, inner, cls="", box=""):
+        return f'<div class="cl-row{box}"><span class="cl-lab">{label}</span><div class="cl-btns{cls}">{inner}</div></div>'
+    # 投手練習は薄い赤ピンク枠・野手練習は薄い緑枠、選んだボタンは濃い色。投手用/野手用のボタンは無し。彼女・相棒は同時に選べない（2026-12-06 管理人）
+    chips = (row("投手<br>練習", "".join(chip("p", v, v.replace("(投手)", "")) for v in ("球速", "コントロール", "スタミナ", "変化球", "守備(投手)", "メンタル(投手)")), " cl-g6", " cl-pit")
+             + row("野手<br>練習", "".join(chip("p", v, v.replace("(野手)", "")) for v in ("打撃", "筋力", "走塁", "肩力", "守備(野手)", "メンタル(野手)")), " cl-g6", " cl-bat")
+             + row("彼女<span class=\"cl-dot\">・</span><br>相棒", chip("g", "彼女") + chip("g", "相棒"))
+             + row("前後", chip("e", "前", "前イベ") + chip("e", "後", "後イベ")))
     global TOP_NEW_ICONS
     TOP_NEW_ICONS = top_new_icons(items)
     new_html = new_chars_html(items)
@@ -1249,18 +1267,25 @@ def index_page(items, config, noindex):
 <div class="cl">
 <input type="search" id="cl-q" class="cl-q" placeholder="名前・読み・二つ名で検索" aria-label="イベキャラを検索">
 <div class="cl-chips">{chips}</div>
-<p class="muted" id="cl-n">{len(items)}人</p>
+<p class="muted cl-count"><span id="cl-n">{len(items)}人</span><button type="button" class="cl-clear" id="cl-clear" hidden>絞り込みを解除</button></p>
 <ul class="cl-list">{"".join(lis)}</ul>
 </div>
 <script>
 (function(){{
-var q=document.getElementById("cl-q"),items=[].slice.call(document.querySelectorAll(".cl-item")),n=document.getElementById("cl-n"),t="";
+var q=document.getElementById("cl-q"),items=[].slice.call(document.querySelectorAll(".cl-item")),n=document.getElementById("cl-n"),clr=document.getElementById("cl-clear"),chips=[].slice.call(document.querySelectorAll(".cl-chip"));
 function hira(s){{return s.replace(/[ァ-ヶ]/g,function(c){{return String.fromCharCode(c.charCodeAt(0)-96)}}).toLowerCase()}}
-function run(){{var w=hira(q.value).split(/\\s+/).filter(Boolean),c=0;
-items.forEach(function(li){{var k=hira(li.dataset.k),ok=(!t||li.dataset.t===t||li.dataset.t==="兼用")&&w.every(function(x){{return k.indexOf(x)>=0}});li.hidden=!ok;if(ok)c++}});
-n.textContent=c+"人"}}
+function on(f){{return chips.filter(function(b){{return b.dataset.f===f&&b.classList.contains("on")}}).map(function(b){{return b.dataset.v}})}}
+function run(){{var w=hira(q.value).split(/\s+/).filter(Boolean),c=0,t=on("t")[0],p=on("p"),g=on("g")[0],ev=on("e")[0];
+items.forEach(function(li){{var k=hira(li.dataset.k),lp=(li.dataset.p||"").split("|");
+var ok=(!t||li.dataset.t===t||li.dataset.t==="兼用")&&p.every(function(x){{return lp.indexOf(x)>=0}})&&(!g||li.dataset.g===g)&&(!ev||li.dataset.e===ev)&&w.every(function(x){{return k.indexOf(x)>=0}});
+li.hidden=!ok;if(ok)c++}});
+n.textContent=c+"人";clr.hidden=!chips.some(function(b){{return b.classList.contains("on")}})}}
+function set(b,v){{b.classList.toggle("on",v);b.setAttribute("aria-pressed",v?"true":"false")}}
 q.addEventListener("input",run);
-[].forEach.call(document.querySelectorAll(".cl-chip"),function(b){{b.addEventListener("click",function(){{var on=b.classList.contains("on");[].forEach.call(document.querySelectorAll(".cl-chip"),function(x){{x.classList.remove("on")}});t=on?"":b.dataset.t;if(!on)b.classList.add("on");run()}})}});
+chips.forEach(function(b){{b.addEventListener("click",function(){{var v=!b.classList.contains("on");
+if(b.dataset.f!=="p")chips.forEach(function(x){{if(x.dataset.f===b.dataset.f)set(x,false)}});
+set(b,v);run()}})}});
+clr.addEventListener("click",function(){{chips.forEach(function(x){{set(x,false)}});run()}});
 }})();
 </script>''')
     return f"<!--\n{meta}-->\n{body}"

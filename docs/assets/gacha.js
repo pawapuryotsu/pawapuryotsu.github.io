@@ -11,13 +11,24 @@
   const NCH = G.charas.length;   // 出現率アップキャラの人数（only・share の枠は人数で等分。pick＝選択券は必ず目当てキャラ）
   let CH = G.charas[0];          // 表示中のキャラ（複数キャラのガチャはボタンで切り替え）
   let T = G.tables.SR45.length;
-  const L = G.steps.length, KS1 = G.tables.KS + 1, KL1 = G.tables.KL + 1, K3 = KS1 * KL1 * KL1;   // 博士像の枚数の上限（PSR・SR像と PR・R像）
+  // KAI＝購入回数で中身が変わるガチャ（json の "kai"。例 2026_1210_kiril）。周の代わりに「購入○回」で数え、表は購入10回ごと（＋ステップアップの終わり）
+  const KAI = !!G.kai, FIX = G.steps.filter((s) => s.from === undefined);
+  const L = KAI ? 10 : G.steps.length, KS1 = G.tables.KS + 1, KL1 = G.tables.KL + 1, K3 = KS1 * KL1 * KL1;   // 博士像の枚数の上限（PSR・SR像と PR・R像）
   const SB = 24, CB = 34, DB = 60;   // 手持ち→達成確率の表の大きさ（build_tables.py の S, C, D と同じ値。超えた枚数は上限と同じ扱い）
   const DJ = { PSR: 0, SR: 0, PR: 0, R: 0 };   // 使う博士像の枚数
   const bin = (path, type, done) => fetch(root + "assets/" + path).then((r) => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then((b) => done(new type(b)));
-  const stepOf = (i) => G.steps[G.loop ? i % L : Math.min(i, L - 1)];
+  const stepOf = (i) => {   // i 番目（0始まり）に引くステップ（gacha_calc/stepsel.py の step_at と同じ決まり）
+    if (!KAI) return G.steps[G.loop ? i % L : Math.min(i, L - 1)];
+    const n = i + 1;
+    if (n <= FIX.length) return FIX[n - 1];
+    const rep = G.steps.filter((s) => s.from !== undefined && n >= s.from);
+    return rep.find((s) => s.every && n % s.every === 0) || rep.find((s) => !s.every);
+  };
+  const stepName = (i) => KAI ? `購入${i + 1}回目` : stepOf(i).name;
+  const shareOf = (slot, r) => slot.even ? 100 / slot.even : G.share[r];   // 枠に even があれば出現率アップなし（n人で均一）
   function used(st) { let p = 0, s = 0; for (let i = 0; i < st; i++) { p += stepOf(i).pulls; s += stepOf(i).cost; } return [p, s]; }
   function label(st) {
+    if (KAI) return '<span class="cp-nw">購入' + st + "回</span>";
     if (!G.loop) return st + "ステップ";
     const l = Math.floor(st / L), r = st % L;
     return (l ? '<span class="cp-nw">' + l + "周</span>" : "") + (r ? (l ? "＋" : "") + '<span class="cp-nw">' + r + "ステップ</span>" : "");
@@ -55,7 +66,7 @@
         OLD.worker.onerror = () => { OLD.worker = null; if (SIMX.key) { SIMX.res = false; draw(); } if (oldOn()) oldStatus("計算できませんでした。もう一度「計算する」を押してください。", true); };
       }
       if (job) { OLD.worker.postMessage(job); return; }
-      OLD.worker.postMessage({ id, base: new URL(root + "assets/", location.href).href, steps: G.steps, loop: !!G.loop, share: G.share, nch: NCH,
+      OLD.worker.postMessage({ id, base: new URL(root + "assets/", location.href).href, steps: G.steps, loop: !!G.loop, kai: KAI, share: G.share, nch: NCH,
         extra: CH.extra || [], old: OLD.pool, dj: Object.assign({}, DJ), KL: G.tables.KL });
     } catch (e) { if (job) { SIMX.res = false; } else oldStatus("このブラウザでは旧バージョンの計算ができません。", true); }
   }
@@ -77,7 +88,7 @@
     const key = JSON.stringify([pool, DJ]);
     if (SIMX.key !== key) {
       SIMX.key = key; SIMX.res = null;
-      runOld({ id: "s" + (++SIMX.n), sim: true, base: new URL(root + "assets/", location.href).href, steps: G.steps, loop: !!G.loop, share: G.share, nch: NCH,
+      runOld({ id: "s" + (++SIMX.n), sim: true, base: new URL(root + "assets/", location.href).href, steps: G.steps, loop: !!G.loop, kai: KAI, share: G.share, nch: NCH,
         extra: [], old: pool, dj: Object.assign({}, DJ), KL: G.tables.KL });
     }
     if (SIMX.res === false) return oldOn() ? OLD.res : undefined;   // 計算できないとき（カードが多すぎる等）は、シミュレータで出た別バージョンを使わない確率
@@ -133,11 +144,16 @@
     const ts = ["LV40", "SR45", "PSR50"].map(table);
     let h = "";
     const TT = Math.min(T, ...ts.map((t) => t ? t.length : T));
-    for (let n = 1; n * L <= TT; n++) {
-      if (n > 3 && ts.every((t) => t && t[(n - 1) * L - 1] >= 99.9)) break;
-      const [p, s] = used(n * L);
-      h += `<tr><td>${n}周<br><small><span class="cp-nw">${p}連</span>・<span class="cp-nw">石${s}個</span></small></td>${ts.map((t) => cell(t, n * L - 1)).join("")}</tr>`;
-      if (ts[2] && ts[2][n * L - 1] >= 80) break;   // PSR Lv50が80%を超えた周まで（管理人 2026-12-04）
+    // 行の区切り（ステップ数）。KAI は購入回数で、ステップアップの終わり（FIX.length 回目）と10回ごと
+    const ends = [];
+    if (KAI && FIX.length % L) ends.push(FIX.length);
+    for (let n = 1; n * L <= TT; n++) ends.push(n * L);
+    for (let j = 0; j < ends.length; j++) {
+      const e = ends[j];
+      if (j > 3 && ts.every((t) => t && t[ends[j - 1] - 1] >= 99.9)) break;
+      const [p, s] = used(e);
+      h += `<tr><td>${KAI ? `購入${e}回` : `${e / L}周`}<br><small><span class="cp-nw">${p}連</span>・<span class="cp-nw">石${s}個</span></small></td>${ts.map((t) => cell(t, e - 1)).join("")}</tr>`;
+      if (ts[2] && ts[2][e - 1] >= 80) break;   // PSR Lv50が80%を超えた周まで（管理人 2026-12-04）
     }
     $("g-tbl").innerHTML = h;
     const gs = [G.tables.gotSR, G.tables.gotPSR];
@@ -148,7 +164,7 @@
     if (last < 0) last = gp.findIndex((v) => v >= 90);
     if (last < 0) last = T - 1;
     for (let i = 0; i <= last; i++) {
-      const name = G.loop ? `<span class="cp-nw">${Math.floor(i / L) + 1}周目</span> <span class="cp-nw">${stepOf(i).name}</span>` : stepOf(i).name;
+      const name = G.loop ? `<span class="cp-nw">${Math.floor(i / L) + 1}周目</span> <span class="cp-nw">${stepOf(i).name}</span>` : stepName(i);
       h += `<tr${G.loop && i > 0 && i % L === 0 ? ' class="g-lp"' : ""}><td class="g-l">${name}</td><td>${used(i + 1)[1]}個</td>${gs.map((t) => `<td>${pct0(t[i])}</td>`).join("")}</tr>`;
     }
     $("g-tbl2").innerHTML = h;
@@ -172,7 +188,7 @@
       c += slot.rarity[r];
       if (u < c) {
         if (slot.target === "pick") return r;
-        if (slot.target === "only" || Math.random() * 100 < G.share[r]) return Math.random() * NCH < 1 ? r : null;
+        if (slot.target === "only" || Math.random() * 100 < shareOf(slot, r)) return Math.random() * NCH < 1 ? r : null;
         return MIX && Math.random() * MIX.n < 1 ? "o" + r : null;   // 出現率アップではない MIX.n 人の中の1人が別バージョン
       }
     }
@@ -233,7 +249,7 @@
     const [p, s] = used(st);
     $("g-pulls").textContent = p + "連";
     $("g-stones").textContent = s + "個";
-    $("g-next").textContent = G.loop ? `${Math.floor(st / L) + 1}周目 ${stepOf(st).name}` : stepOf(st).name;
+    $("g-next").textContent = G.loop ? `${Math.floor(st / L) + 1}周目 ${stepOf(st).name}` : stepName(st);
     for (const r of RS) $("g-c" + r).textContent = H[r];
     bar("g-vlv", pLV40(H));
     bar("g-vsr", pSR45(H));
@@ -248,7 +264,7 @@
     for (let i = 0; i < +b.dataset.pull; i++) {
       const r = pullStep(st);
       r.forEach((k) => (k[0] === "o" ? HO[k.slice(1)]++ : H[k]++));
-      log.push(`${G.loop ? Math.floor(st / L) + 1 + "周目 " : ""}${stepOf(st).name}：` + (r.length ? r.map((k) => k[0] === "o" ? `<span class="g-${k.slice(1)}">${MIX.short}${k.slice(1)}</span>` : `<span class="g-${k}">${k}</span>`).join(" ") : `${CH.chara}なし`));
+      log.push(`${G.loop ? Math.floor(st / L) + 1 + "周目 " : ""}${stepName(st)}：` + (r.length ? r.map((k) => k[0] === "o" ? `<span class="g-${k.slice(1)}">${MIX.short}${k.slice(1)}</span>` : `<span class="g-${k}">${k}</span>`).join(" ") : `${CH.chara}なし`));
       st++;
     }
     draw();

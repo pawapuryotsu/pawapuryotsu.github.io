@@ -1,0 +1,316 @@
+{
+ "id": "2026_1210_kiril",
+ "title": "祝賀会　12周年記念　[闘争本能]キリル・フォスター　デビューガチャ",
+ "chara": "[闘争本能]キリル・フォスター",
+ "char_page": "chars/0056/",
+ "icon": "img/chars/0056.png",
+ "period": "2026年12月10日(木)メンテナンス終了後〜12月31日(木)23:59",
+ "checked": "2026-12-10",
+ "loop": false,
+ "sources": [
+  {
+   "label": "ガチャのお知らせ",
+   "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1210_Gacha_D-q96Nq4K.php?set_user_id=0"
+  },
+  {
+   "label": "提供割合",
+   "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/gacha_probs/event_6639_DSX20Kn8.php?set_user_id=0"
+  },
+  {
+   "label": "出現キャラ一覧",
+   "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/gacha_list.php?gacha_id=6639&set_user_id=0"
+  }
+ ],
+ "kai": true,
+ "old_ver": true,
+ "old_name": "キリル・フォスター（[闘争本能]以外）",
+ "share": {
+  "PSR": 23.27,
+  "SR": 23.27,
+  "PR": 16.04,
+  "R": 18.16
+ },
+ "steps": [
+  {
+   "name": "購入1回目",
+   "pulls": 6,
+   "cost": 25,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "share",
+     "even": 124
+    },
+    {
+     "n": 5,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入2回目",
+   "pulls": 10,
+   "cost": 40,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「PR」以上の「[闘争本能]キリル・フォスター」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 96.5
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入3回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 2,
+     "label": "「SR」以上2枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "share",
+     "even": 124
+    },
+    {
+     "n": 8,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入4回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 10,
+     "label": "「SR」以上10枚確定枠",
+     "rarity": {
+      "PSR": 1,
+      "SR": 99
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入5回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「[闘争本能]キリル・フォスター」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入6回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「[闘争本能]キリル・フォスター」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入7回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「[闘争本能]キリル・フォスター」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入8回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「[闘争本能]キリル・フォスター」1枚確定枠",
+     "rarity": {
+      "PSR": 30,
+      "SR": 70
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 124
+    }
+   ]
+  },
+  {
+   "name": "購入9回目以降（20回ごとを除く）",
+   "from": 9,
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 3,
+     "label": "「R」以上の「[闘争本能]キリル・フォスター」3枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "only"
+    },
+    {
+     "n": 7,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share"
+    }
+   ]
+  },
+  {
+   "name": "購入20回ごと（20回目・40回目など）",
+   "from": 9,
+   "every": 20,
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「PSR」の「[闘争本能]キリル・フォスター」1枚確定枠",
+     "rarity": {
+      "PSR": 100
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share"
+    }
+   ]
+  }
+ ],
+ "comment": [
+  "{太:結論:PSR50を目指せるのであれば引いた方がいいでしょう。}ロマン開花學園だけでなく、次期環境でも使える可能性が高いです。",
+  "{青太:PSR50のボーナスは圧倒的で、今まで最高値だった山本由伸と比較してタッグボーナス・練習効果の両方ともひと回り高くなっています。ロマン開花學園で圧倒的な経験点アップが期待できます。}",
+  "{赤太:PSR50未満だと練習効果が10％落ちるだけでなく、PSR覚醒が無いと更に練習効果が10%落ちてしまうので、PSR50とSR45ではとんでもなく性能に差が出てしまいます。}",
+  "無課金の人はフレンド枠で借りたり、レアリティ変換券の30%に賭けるのもアリだと考えています。"
+ ],
+ "comment_date": "2026/12/10"
+}

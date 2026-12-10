@@ -24,7 +24,7 @@ def _steps_table(g):
     for i, s in enumerate(g["steps"]):
         fixed = "<br>".join(e(x["label"]) for x in s["slots"] if x["label"] != "上記以外") or "なし"
         rows.append(f'<tr class="g-s{i % 4 + 1}"><td>{e(s["name"])}</td><td>{s["pulls"]}連</td><td>{s["cost"]}個</td><td class="g-l">{fixed}</td></tr>')
-    return ('<div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">ステップ</th><th scope="col">連数</th>'
+    return (f'<div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">{"購入回数" if g.get("kai") else "ステップ"}</th><th scope="col">連数</th>'
             '<th scope="col">石</th><th scope="col">確定枠・おまけ</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
 
 
@@ -38,10 +38,14 @@ def _rate_table(g):
                    else '<wbr><span class="cp-nw">（目当てのキャラを選ぶ）</span>' if x["target"] == "pick" else "")
             rows.append(f'<tr class="g-s{i % 4 + 1}"><td class="g-l">{e(s["name"])}<br><small><span class="cp-nw">{kind}{x["n"]}枚</span>{who}</small></td>{cells}</tr>')
     share = "・".join(f'<span class="cp-nw">{r} {_pct(g["share"][r])}</span>' for r in RS if r in g["share"])
+    ev = sorted({x["even"] for s in g["steps"] for x in s["slots"] if x.get("even")})
+    ev_steps = [s["name"] for s in g["steps"] if any(x.get("even") for x in s["slots"])]
+    ev_note = (f'<p>{e("・".join(ev_steps[:1] + ev_steps[-1:]) if len(ev_steps) < 3 else e(ev_steps[0]) + "〜" + e(ev_steps[-1]))}の{e(g["chara"])}のみの枠以外は出現率アップがなく、'
+               f'そのレアリティの{ev[0]}人（{e(g["chara"])}を含む）で均一として計算しています（1人あたり約{100 / ev[0]:.2f}%）。下の割合は、それ以外の回の枠です。</p>') if len(ev) == 1 else ""
     return ('<div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">枠</th>' + "".join(f'<th scope="col">{r}</th>' for r in RS)
             + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
             + (f'<p>{e(g["chara"])}のみの枠以外で、そのレアリティが出たときに{e(g["chara"])}の{"どちらか" if len(g["charas"]) == 2 else "いずれか"}になる割合（{len(g["charas"])}人合計。1人あたりはこの{len(g["charas"])}分の1）：{share}</p>'
-               if g.get("charas") else f'<p>{e(g["chara"])}のみの枠以外で、そのレアリティが出たときに{e(g["chara"])}になる割合：{share}</p>'))
+               if g.get("charas") else ev_note + f'<p>{e(g["chara"])}のみの枠以外で、そのレアリティが出たときに{e(g["chara"])}になる割合：{share}</p>'))
 
 
 def gw(g):
@@ -56,15 +60,12 @@ def _eval_html(g, src_dir):
     if isinstance(com, str):
         com = [com] if com else []
     chs = _chars(g)
-    def rows(name):   # 評価日の新しい順。過去の評価（キャラページで「過去の評価はコチラ」に入れるもの）はガチャ記事では出さない（管理人 2026-12-02）
-        def box(r, t):
-            return (f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{t}">{t}</span>'
-                    f'<a href="{{{{root}}}}{r["path"]}">{e(r["短い名前"])}</a>{charpages.date_label(r)}</div></div>')
-        now, _past = charpages.split_rankings(name)
-        return "".join(box(r, t) for r, t, _ in now)
+    def rows(name):   # ガチャ実装時の評価で固定（2026-12-05 管理人）。評価日の新しい順
+        return "".join(f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{x["ランク"]}">{x["ランク"]}</span>'
+                       f'{_rk_name(x)}{charpages.date_label(x)}</div></div>' for x in fixed_evals(g, name))
     chara_eval = "".join(rows(ch["chara"]) for ch in chs)
     if len(chs) > 1:   # キャラごとに分けて出す
-        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if charpages.split_rankings(ch["chara"])[0])
+        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if fixed_evals(g, ch["chara"]))
     if not com and not chara_eval:
         return ""
     out = '<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
@@ -76,11 +77,68 @@ def _eval_html(g, src_dir):
     return out
 
 
+# ガチャ記事の「イベキャラとしての評価」は固定する（2026-12-05・12-06 管理人。過去のガチャの表には評価を出さない）。
+# src/gacha_eval_fixed.json に {ガチャid: {キャラ名: [{"ランキング": キー, "ランク": "S", "短い名前": …, "評価日": …}]}} で保存。
+# まだ無いキャラは、ガチャ開始日時を過ぎてから build した時に、その時の評価（ガチャ記事と同じ「今の評価」）を読み取って書き込む。
+# 一度書き込んだら、ランキングを直しても変わらない（直したい時は、このファイルを手で書き換える）。
+# 評価がまだ無いキャラ（新キャラなど）は空のままにしておき、初めてランキングに載った後の build で書き込む。
+FIXED_FILE = "gacha_eval_fixed.json"
+_FIXED = {"data": {}, "path": None, "changed": False}
+
+
+def _load_fixed(src):
+    f = src / FIXED_FILE
+    _FIXED.update(path=f, changed=False, data=json.loads(f.read_text(encoding="utf-8")) if f.exists() else {})
+    _FIXED["data"].pop("_説明", None)
+
+
+def _save_fixed(src):
+    if _FIXED["changed"]:
+        d = {"_説明": "ガチャ記事に出す「イベキャラとしての評価」。ガチャ開始時の評価＋ガチャ期間中に新しく出た評価で固定（予想のランキングは載せない。2026-12-05・12-06 管理人）。build が自動で書き込み、一度入った評価は変えない。"}
+        d.update(sorted(_FIXED["data"].items()))
+        _FIXED["path"].write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def fixed_evals(g, name):
+    """このガチャでのキャラの評価（固定）。［{"ランキング", "ランク", "短い名前", "評価日"}］評価日の新しい順
+    ・ガチャ開始時にある評価＋ガチャ期間中に新しく出た評価（新しいランキング記事・新キャラがランキングに載った時）を載せる（2026-12-06 管理人）
+    ・一度入れた評価は、その後ランキングを直しても変えない。期間が終わったら増えない
+    ・予想のランキング（ranking.json に "予想": true）は載せない（2026-12-06 管理人）"""
+    from datetime import datetime, timedelta, timezone
+    got = list(_FIXED["data"].get(g["id"], {}).get(name) or [])
+    keys = {id(r): k for k, r in charpages._RANKING.get("ranking", {}).items()}
+    now = [{"ランキング": keys.get(id(r), ""), "ランク": t, "短い名前": r.get("短い名前", ""), "評価日": r.get("評価日", "")}
+           for r, t, _ in charpages.split_rankings(name)[0] if not r.get("予想")]
+    p = _period_dt(g)
+    t = datetime.now(timezone(timedelta(hours=9)))
+    if p and t < p[0]:   # 開始前は今の評価をそのまま出す（固定しない）
+        return now
+    if not _ended(g):   # 期間中：まだ入っていない評価だけ足す
+        have = {x["ランキング"] for x in got}
+        add = [x for x in now if x["ランキング"] not in have]
+        if add:
+            got = sorted(got + add, key=lambda x: charpages._ymd(x.get("評価日", "")), reverse=True)
+            _FIXED["data"].setdefault(g["id"], {})[name] = got
+            _FIXED["changed"] = True
+    return got
+
+
+def _rk_label(x):
+    """ランキング名は今の名前（名前だけ直した時に合わせる）。ランキングが無くなっていたら保存した名前"""
+    r = charpages._RANKING.get("ranking", {}).get(x.get("ランキング"))
+    return r.get("短い名前", x["短い名前"]) if r else x["短い名前"]
+
+
+def _rk_name(x):
+    r = charpages._RANKING.get("ranking", {}).get(x.get("ランキング"))
+    return f'<a href="{{{{root}}}}{r["path"]}">{e(_rk_label(x))}</a>' if r and r.get("path") else e(_rk_label(x))
+
+
 def _chars(g):
     """目当てキャラの一覧。出現率アップキャラが複数のガチャ（json の "charas"）は、キャラごとに表を作ってページで切り替える"""
     if g.get("charas"):
         return g["charas"]
-    return [{"key": "", "chara": g["chara"], "char_page": g["char_page"], "icon": g["icon"], "extra": g.get("extra", []), "tables": g["tables"]}]
+    return [{"key": "", "chara": g["chara"], "char_page": g["char_page"], "icon": g.get("icon"), "extra": g.get("extra", []), "tables": g["tables"]}]
 
 
 def _body(g, root_icon, src_dir):
@@ -104,6 +162,8 @@ def _body(g, root_icon, src_dir):
 
     c = per(lambda ch: e(ch["chara"]))
     data = {k: g[k] for k in ("id", "chara", "loop", "share", "steps")}
+    kai = bool(g.get("kai"))   # 購入回数で中身が変わるガチャ（例 2026_1210_kiril）。「周」の代わりに「購入○回」で数える
+    data["kai"] = kai
     data["charas"] = [{"key": ch["key"], "chara": ch["chara"], "extra": ch.get("extra", []), "tables": ch["tables"], "both": ch.get("both", False)} for ch in views]
     data["extra"] = chs[0].get("extra", [])
     exf = lambda ch: "・".join(f'{e(x["label"])}の{e(x["rarity"])}{x["n"]}枚' for x in ch.get("extra", []))   # 例：イベント報酬のPR1枚
@@ -182,36 +242,38 @@ def _body(g, root_icon, src_dir):
         ("「2人とも」の確率は、1人ずつのときと計算のしかたが違います：" + "".join(both_notes)) if both else ""] + g.get("notes", []) if x)   # notes：そのガチャだけの注意（json に書く）
     loop_note = (f'1周＝{"〜".join([g["steps"][0]["name"], g["steps"][-1]["name"]])}'
                  f'（{sum(s["pulls"] for s in g["steps"])}連・<span class="cp-nw">パワストーン{sum(s["cost"] for s in g["steps"])}個</span>）。<br>') if g.get("loop") else ""
+    if kai:   # どの回にどのステップを引くか（gacha_calc/stepsel.py）
+        loop_note = ""
     comment = _eval_html(g, src_dir)
     kmax = {"PSR": g["tables"]["KS"], "SR": g["tables"]["KS"], "PR": g["tables"]["KL"], "R": g["tables"]["KL"]}
     dj = "".join(f'<label><span class="g-{r}">{r}像</span><select data-dj="{r}" autocomplete="off" aria-label="{r}ダイジョーブ博士像の枚数">'
                  + "".join(f'<option value="{i}">{i}枚</option>' for i in range(kmax[r] + 1)) + "</select></label>" for r in RS)
     # g["sources"]（公式ページのURL）は記録用。ゲーム内のページなので記事にはリンクを載せない（2026-11-12 管理人）
-    return f'''<section class="phead"><p class="eyebrow">ガチャ</p><h1><span class="mk">{h1}</span></h1><p>{e(g["title"])}で、{e(g["chara"])}のSR Lv45・PSR Lv50を作るのに何周必要かを<span class="cp-nw">計算しました。</span>引くべきか迷っている人は、下の確率と<span class="cp-nw">石の数を目安にしてください。</span></p></section>
+    return f'''<section class="phead"><p class="eyebrow">ガチャ</p><h1><span class="mk">{h1}</span></h1><p>{e(g["title"])}で、{e(g["chara"])}のSR Lv45・PSR Lv50を作るのに{"何回引く" if kai else "何周"}必要かを<span class="cp-nw">計算しました。</span>引くべきか迷っている人は、下の確率と<span class="cp-nw">石の数を目安にしてください。</span></p></section>
 <div class="prose">
   <div class="g-info">{metas}</div>
   {comment}
 
-  <h2 id="result">何周で完成する？</h2>
+  <h2 id="result">{"何回で" if kai else "何周で"}完成する？</h2>
   {ch_btns}
   <div class="g-dj" data-nb><p class="g-h">ダイジョーブ博士像を使う場合（枚数を選ぶ）</p><div class="g-djs">{dj}</div>
   <p class="muted">選んだ枚数で下の確率とシミュレータが変わります（PSR像はPSR Lv50だけに使います）。</p></div>
   {old_box}
   <div class="g-goal" role="group" aria-label="目標"><button type="button" data-goal="LV40">Lv40</button><button type="button" data-goal="SR45">SR Lv45</button><button type="button" data-goal="PSR50">PSR Lv50</button></div>
   <div class="g-stat"><div>50%で達成<b id="g-p50"></b><small id="g-p50s"></small></div><div>80%で達成<b id="g-p80"></b><small id="g-p80s"></small></div><div>90%で達成<b id="g-p90"></b><small id="g-p90s"></small></div></div>
-  <h3 class="g-line">周回ごとの確率</h3>
-  <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">周回</th><th scope="col">Lv40</th><th scope="col">SR<br>Lv45</th><th scope="col">PSR<br>Lv50</th></tr></thead><tbody id="g-tbl"></tbody></table></div>
+  <h3 class="g-line">{"購入回数" if kai else "周回"}ごとの確率</h3>
+  <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">{"購入回数" if kai else "周回"}</th><th scope="col">Lv40</th><th scope="col">SR<br>Lv45</th><th scope="col">PSR<br>Lv50</th></tr></thead><tbody id="g-tbl"></tbody></table></div>
   <p class="g-tnote">引き終わってから<span class="cp-nw">合成した場合の確率です。</span><br>Lv40＝<span class="cp-nw">PSRが1枚以上</span>か<span class="cp-nw">SRを+3まで上限開放。</span><br><b>SR Lv45は、出たPSRも<span class="cp-nw">SRに合成する前提です。</span></b><br><span class="cp-nw">（くわしくは下の</span><span class="cp-nw">「計算のしかた」）</span></p>
   {both_box}
   <h3>SR・PSRが引ける確率</h3>
-  <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">ステップ</th><th scope="col">石</th><th scope="col">SRが<span class="cp-nw">1枚以上</span></th><th scope="col">PSRが<span class="cp-nw">1枚以上</span></th></tr></thead><tbody id="g-tbl2"></tbody></table></div>
-  <p>そのステップまで引いたときに、{per(lambda ch: "2人ともSR・PSRが1枚以上ある確率です（選択ガチャ券は足りない方に使う前提）" if ch.get("both") else f"SR・PSRの{e(ch['chara'])}が1枚以上出ている確率です")}。石は1周目ステップ1からの合計です。</p>
+  <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">{"購入回数" if kai else "ステップ"}</th><th scope="col">石</th><th scope="col">SRが<span class="cp-nw">1枚以上</span></th><th scope="col">PSRが<span class="cp-nw">1枚以上</span></th></tr></thead><tbody id="g-tbl2"></tbody></table></div>
+  <p>{"その回" if kai else "そのステップ"}まで引いたときに、{per(lambda ch: "2人ともSR・PSRが1枚以上ある確率です（選択ガチャ券は足りない方に使う前提）" if ch.get("both") else f"SR・PSRの{e(ch['chara'])}が1枚以上出ている確率です")}。石は{"購入1回目" if kai else "1周目ステップ1"}からの合計です。</p>
   <h2 id="sim">引いてみる（シミュレータ）</h2>
   {only_both('<p class="g-note">シミュレータは1人ずつです。上のボタンで' + "・".join(e(ch["chara"]) for ch in chs) + 'を選ぶと使えます。</p>')}
   <div data-nb>
   <p>ボタンを押すと、公式の提供割合どおりの確率で{c}が出ます。{mix_sim}{sim_ex}「達成できる確率」は、今の手持ち（と上で選んだ博士像）を一番成功率が高い順番で合成した場合のおおよその確率です。</p>
   <div class="g-sim">
-    <div class="g-btns"><button type="button" data-pull="1">1ステップ</button><button type="button" data-pull="{len(g["steps"])}">1周</button></div>
+    <div class="g-btns">{'<button type="button" data-pull="1">1回</button><button type="button" data-pull="10">10回</button>' if kai else f'<button type="button" data-pull="1">1ステップ</button><button type="button" data-pull="{len(g["steps"])}">1周</button>'}</div>
     <p class="g-next">次は <b id="g-next"></b> <button type="button" id="g-reset">リセット</button></p>
     <div class="g-stat g-stat2"><div>引いた回数<b id="g-pulls">0連</b></div><div>使った石<b id="g-stones">0個</b></div></div>
     <p class="g-h">手持ちの{c}</p>
@@ -242,7 +304,7 @@ def _body(g, root_icon, src_dir):
     <li>Lv40・SR Lv45・PSR Lv50の確率は、それぞれ「手持ちを全部その目標に使った場合」の確率です。3つを同時に達成できる確率ではありません。</li>
     <li>ダイジョーブ博士像は、同じレアリティのカードの上限開放を必ず+1するアイテムとして計算しています（PSR像はPSRだけ、SR像はSRだけ、PR像はPRだけ、R像はRだけに使えます）。どのカードに、どのタイミングで使うかも、確率が一番高くなるように選んでいます。SR Lv45とLv40の計算では、PSR像は使いません。</li>
     <li>1ランク下の+5を素材にしたときの「45%で+2」は推測値です（ゲーム内で確認できないため、運営者の過去の調査によるおおよその値）。</li>{old_notes}
-    <li>結果は確率なので、表の周回数を引いても完成しないことがあります。</li>
+    <li>結果は確率なので、表の{"回数" if kai else "周回数"}を引いても完成しないことがあります。</li>
   </ul>
 </div>
 <script type="application/json" id="gdata">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>'''
@@ -250,6 +312,7 @@ def _body(g, root_icon, src_dir):
 
 def generate(src):
     pages, cards, past_rows = [], [], []
+    _load_fixed(src)
     for f in sorted((src / "gacha").glob("*.json")):
         if f.name.endswith(".tables.json"):
             continue
@@ -268,8 +331,8 @@ def generate(src):
         else:
             g["tables"] = load(f.stem)
         path = f'gacha/{g["id"]}/'
-        meta = (f'title: {g["chara"]}の{gw(g)}は引くべき？何周で完成するか計算（SR Lv45・PSR Lv50）｜パワプロアプリ攻略ベース\n'
-                f'description: {g["chara"]}の{gw(g)}は引くべき？{g["title"]}で{g["chara"]}のSR Lv45・PSR Lv50を作るのに何周必要かを計算。SR・PSRが引ける確率、Lv40に届く確率、ダイジョーブ博士像を使う場合の確率と、実際に引いて試せるシミュレータつき。\n'
+        meta = (f'title: {g["chara"]}の{gw(g)}は引くべき？{"何回" if g.get("kai") else "何周"}で完成するか計算（SR Lv45・PSR Lv50）｜パワプロアプリ攻略ベース\n'
+                f'description: {g["chara"]}の{gw(g)}は引くべき？{g["title"]}で{g["chara"]}のSR Lv45・PSR Lv50を作るのに{"何回引く" if g.get("kai") else "何周"}必要かを計算。SR・PSRが引ける確率、Lv40に届く確率、ダイジョーブ博士像を使う場合の確率と、実際に引いて試せるシミュレータつき。\n'
                 f"path: {path}\nnav: home\nscripts: gacha\ncrumb: {g['chara']}のガチャ\n"
                 f"og_title: {g['chara']}の{gw(g)}は引くべき？\nrecent_title: {g['chara']}の{gw(g)}は引くべき？\nog_icon: {(g.get('charas') or [g])[0].get('icon', '')}\n")
         pages.append(f"<!--\n{meta}-->\n" + _body(g, "", src))
@@ -294,6 +357,7 @@ def generate(src):
     cards.sort(key=lambda x: x[0], reverse=True)   # 新しいガチャを上に
     past_rows.sort(key=lambda x: (x[0] is not None, x[0] or 0, x[1]["id"]), reverse=True)   # 過去のガチャは終了日時が新しい順（2026-11-25 管理人）
     pages.append(_past_page(past_rows))
+    _save_fixed(src)   # 新しく固定した評価を src/gacha_eval_fixed.json に書き込む
     now = [c for _, ended, c in cards if not ended] + ([] if PAST_NOINDEX else [PAST_CARD])   # 検索に出さない間は「過去のガチャ」へのカードを出さない（2026-11-29）
     if any(c[1] is False and "data-gend" in c[2] for c in cards):
         now.append(GEND_SCRIPT)
@@ -370,8 +434,8 @@ def _name_html(name):
 
 def _past_page(rows):
     """rows＝［(終了日時, ガチャjson, 記事のパス)］終了日時が新しい順。
-    表は「イベキャラのアイコン | イベキャラ名 | ガチャ開始日～終了日 | 評価」（2026-11-25 管理人）。
-    評価はガチャ記事の「イベキャラとしての評価」と同じ、ランキングでのランク（build した時点のもの）"""
+    表は「イベキャラのアイコン | イベキャラ名 | ガチャ開始日～終了日」（2026-11-25 管理人）。
+    評価の列は管理が大変なので出さない（2026-12-06 管理人）。ガチャ記事の評価は fixed_evals で固定"""
     meta = (f"title: 過去のガチャ（期間終了したガチャの記事まとめ）｜パワプロアプリ攻略ベース\n"
             f"description: パワプロアプリで2026年11月以降に追加されたガチャのうち、ガチャ期間が終了したものの「引くべき？」記事をまとめています。\n"
             f"path: {PAST_PATH}\nnav: home\ncrumb: 過去のガチャ\n" + ("noindex: yes\n" if PAST_NOINDEX else ""))
@@ -386,13 +450,6 @@ def _past_page(rows):
         chs = g.get("charas") or [g]
         icons = "".join(f'<img src="{{{{root}}}}{e(ch["icon"])}" alt="" width="44" height="44" loading="lazy">' for ch in chs if ch.get("icon"))
         names = "".join(f'<span class="gp-nm">{_name_html(ch["chara"])}</span>' for ch in chs)
-        evals = ""
-        for ch in chs:
-            rk = "".join(f'<span class="gp-rk"><span class="tier tier-{t}">{t}</span><span class="gp-rn">{e(r["短い名前"])}</span></span>'
-                         for r, t, _ in charpages.rankings_of(ch["chara"]))
-            if len(chs) > 1 and rk:
-                rk = f'<span class="gp-who">{e(ch["chara"])}</span>' + rk
-            evals += rk
         # まだ期間中のガチャは hidden で入れておき、終了日時にページ内スクリプトで表示する（2026-12-04 管理人）
         attr = f' hidden data-gshow="{_end_dt(g).isoformat()}"' if wait else ""
         has_wait = has_wait or wait
@@ -402,11 +459,10 @@ def _past_page(rows):
             ic, nm = f'<span class="gp-icw">{icons}</span>', names
         trs.append(f'<tr{attr}><td class="gp-ic">{ic}</td>'
                    f'<td class="gp-name">{nm}</td>'
-                   f'<td class="gp-pd">{_period_label(g)}</td>'
-                   f'<td class="gp-ev">{evals or "－"}</td></tr>')
-    body += ('<div class="prose"><div class="tablewrap"><table class="gpast"><thead><tr><th class="gp-ic" aria-label="アイコン"></th><th>イベキャラ</th><th>ガチャ期間</th><th>評価</th></tr></thead>\n<tbody>\n'
+                   f'<td class="gp-pd">{_period_label(g)}</td></tr>')
+    body += ('<div class="prose"><div class="tablewrap"><table class="gpast"><thead><tr><th class="gp-ic" aria-label="アイコン"></th><th>イベキャラ</th><th>ガチャ期間</th></tr></thead>\n<tbody>\n'
              + "\n".join(trs) + '\n</tbody></table></div>\n'
-             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。評価はランキングでのランクです。</p></div>\n'
+             '<p class="muted">記事のあるガチャは、イベキャラ名を押すとそのガチャの「引くべき？」記事を開きます。</p></div>\n'
              + ("<script>(function(){var n=Date.now();document.querySelectorAll('tr[data-gshow]').forEach(function(e){"
                 "if(n>=Date.parse(e.getAttribute('data-gshow')))e.removeAttribute('hidden')})})();</script>\n" if has_wait else ""))
     return f"<!--\n{meta}-->\n" + body

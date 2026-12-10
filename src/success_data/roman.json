@@ -44,18 +44,34 @@
   "子ページ": [
     {
       "キー": "gimmick",
-      "名前": "ギミック解説",
+      "名前": "ギミック基本解説",
       "説明": "",
-      "画像": "",
-      "準備OK": false,
-      "表示名": "ギミック<span class=\"cp-nw\">解説</span>"
+      "画像": "img/success/roman_gimmick/thumb.jpg",
+      "準備OK": true,
+      "表示名": "ギミック<span class=\"cp-nw\">基本解説</span>"
+    },
+    {
+      "キー": "gimmick_detail",
+      "名前": "ギミック経験点解説",
+      "説明": "",
+      "画像": "img/success/roman_exp/thumb_bonus.jpg",
+      "準備OK": true,
+      "表示名": "ギミック<span class=\"cp-nw\">経験点解説</span>"
+    },
+    {
+      "キー": "update_1210",
+      "名前": "12/10アップデートの変更点",
+      "説明": "",
+      "画像": "img/success/roman_update/thumb_update1210b.jpg",
+      "準備OK": true,
+      "表示名": "<span class=\"cp-nw\" style=\"letter-spacing:-.04em\">12/10アップデート</span><span class=\"cp-nw\">の変更点</span>"
     },
     {
       "キー": "tachimawari",
       "名前": "立ち回り解説",
       "説明": "",
       "画像": "",
-      "準備OK": false,
+      "準備OK": true,
       "表示名": "立ち回り<span class=\"cp-nw\">解説</span>"
     },
     {
@@ -63,7 +79,7 @@
       "名前": "おすすめデッキ",
       "表示名": "おすすめ<span class=\"cp-nw\">デッキ</span>",
       "説明": "",
-      "画像": "",
+      "画像": "img/decks/roman_thumb.jpg",
       "準備OK": true
     },
     {
