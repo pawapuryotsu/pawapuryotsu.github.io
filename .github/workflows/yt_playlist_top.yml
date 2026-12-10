@@ -30,5 +30,5 @@ jobs:
           if git diff --quiet; then echo "変更なし"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
-          git commit -am "再生リストの一番上の動画に自動で差し替え（古書館トップ）"
+          git commit -am "再生リストの一番上の動画に自動で差し替え（シナリオトップ）"
           git push
