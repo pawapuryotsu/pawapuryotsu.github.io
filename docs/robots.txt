@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://pawapuryotsu.com/sitemap.xml
