@@ -5,6 +5,7 @@
 - 子ページの「準備OK」が false のカードは出さない（中身が入ったら true に。そのページの noindex: yes も消す）。
 - おすすめデッキ（decks/<キー>/）とイベキャラランキング（ranking/<キー>/）は、ロマン開花・アンドロメダと同じ仕組みのページにリンクする。
 - ページの先頭に sk_updated: YYYY-MM-DD を書くと、カードに緑太字「※○/○更新!」が出て7日後14時に消える（西球記と同じ）。
+- ランキングのカードは ranking.json の各ランキングに "sk_updated": "YYYY-MM-DD" を書くと同じ緑太字が出る。
 - カードの文字の途中で折り返したくない時は「表示名」に HTML（cp-nw の span）で書く。
 - json の「概要」（実装日・空きイベント数・金特・所持経験点上限・所属キャラ）から、トップの <!-- SCABOUT:START/END --> に概要の表を作る。空欄は「調査中」。
 - ページの <!-- SCTOP:START/END -->（トップ）と <!-- SKNAV:START/END -->（子ページ）の間を書き換える。"""
@@ -27,6 +28,10 @@ for _f in (here / "src/pages").glob("*.html"):
     _u = re.search(r"^sk_updated: *(\d{4}-\d{2}-\d{2})", _h, re.M)
     if _p and _u:
         UPD[_p.group(1)] = _u.group(1)
+# ランキング（ranking.json から作るページ）は各ランキングの "sk_updated": "YYYY-MM-DD" で同じ緑太字を出す（2026-12-10 管理人「12/10更新を入れて」）
+for _r in json.loads((here / "src/ranking/ranking.json").read_text(encoding="utf-8"))["ranking"].values():
+    if _r.get("sk_updated") and _r.get("path"):
+        UPD[_r["path"]] = _r["sk_updated"]
 
 
 def upd_tag(href):
