@@ -240,6 +240,7 @@ table.slots th:not(:first-child):not(:last-child),table.slots td:not(.name):not(
 .prose h2[id]{scroll-margin-top:12px}
 .wip{color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:10px 12px}
 .em-blue{color:#1a5fd0;font-weight:700}
+.em-green{color:#2e7d32;font-weight:700}
 .em-red{color:#d6303a;font-weight:700}.tx-red{color:#d6303a}
 .pq-steps{padding-left:1.5em}.pq-steps>li{margin:0 0 14px}
 .pq-shot{margin:8px 0 0;max-width:420px;color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:18px 12px;text-align:center;font-size:13px}

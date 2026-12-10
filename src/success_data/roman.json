@@ -35,7 +35,8 @@
     ]
   },
   "リンク欄を付けるページ": [
-    "roman.html"
+    "roman.html",
+    "deckbuild-roman.html"
   ],
   "リンク欄を付けるランキング": [
     "roman"
@@ -48,6 +49,14 @@
       "画像": "img/success/roman_gimmick/thumb.jpg",
       "準備OK": true,
       "表示名": "ギミック<span class=\"cp-nw\">基本解説</span>"
+    },
+    {
+      "キー": "gimmick_detail",
+      "名前": "ギミック経験点解説",
+      "説明": "",
+      "画像": "img/success/roman_exp/thumb_kaika.jpg",
+      "準備OK": true,
+      "表示名": "ギミック<span class=\"cp-nw\">経験点解説</span>"
     },
     {
       "キー": "tachimawari",
@@ -80,7 +89,7 @@
       "表示名": "デッキの<span class=\"cp-nw\">組み方</span>",
       "説明": "",
       "画像": "",
-      "準備OK": false
+      "準備OK": true
     },
     {
       "キー": "costchecker",
