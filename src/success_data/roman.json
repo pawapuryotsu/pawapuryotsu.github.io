@@ -35,7 +35,8 @@
     ]
   },
   "リンク欄を付けるページ": [
-    "roman.html"
+    "roman.html",
+    "deckbuild-roman.html"
   ],
   "リンク欄を付けるランキング": [
     "roman"
@@ -88,7 +89,7 @@
       "表示名": "デッキの<span class=\"cp-nw\">組み方</span>",
       "説明": "",
       "画像": "",
-      "準備OK": false
+      "準備OK": true
     },
     {
       "キー": "costchecker",
