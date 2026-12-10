@@ -8,21 +8,17 @@ crumb: ギミック経験点解説
 -->
 <section class="phead"><p class="eyebrow">サクセス ロマン開花學園</p><h1><span class="mk"><i>ロマン開花學園の</i><i>ギミック経験点解説</i></span></h1><p>タッグボーナスと練習効果アップで<span class="cp-nw">経験点がどう増えるのかを</span><span class="cp-nw">検証したページです。</span></p></section>
 <div class="prose">
-  <div style="border:2px solid #2e7d32;border-radius:8px;padding:10px 12px;margin:0 0 14px;background:#f3fbf4;color:#2e7d32;font-weight:700">12/10アップデートで変更された所を、緑の太字で書き直しました。変更点のまとめは<a href="{{root}}success/roman/update_1210/">12/10アップデートの変更点</a>にあります。完全開花タッグ（7章）も、アップデート後の画面で確かめた値に直しています。</div>
+  <div style="border:2px solid #2e7d32;border-radius:8px;padding:10px 12px;margin:0 0 14px;background:#f3fbf4;color:#2e7d32;font-weight:700">12/10アップデートで変わった所は緑の太字です。まとめは<a href="{{root}}success/roman/update_1210/">12/10アップデートの変更点</a>へ。</div>
   <style>.gx-toc ol{columns:2;column-gap:16px}.gx-toc li{break-inside:avoid}@media (max-width:600px){.gx-toc ol{columns:1}}.prose .gx-shot{margin:8px auto 4px;max-width:375px}.prose .gx-shot img{display:block;width:100%;height:auto;border-radius:6px}.prose .gx-cap{max-width:375px;margin:0 auto 14px;font-size:14px;color:#3c4a5c}.prose .gx-two{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}.prose .gx-two figure{flex:1 1 0;max-width:280px;margin:0}.prose .gx-two img{display:block;width:100%;height:auto;border-radius:6px}.prose .gx-two figcaption{font-size:13px;text-align:center;font-weight:700;margin-top:2px}.prose .gx-box{border:2px solid #1a5fd0;border-radius:8px;padding:10px 12px;margin:8px 0 14px;background:#f5f9ff;font-weight:700;line-height:1.7}.prose .gx-box p{margin:0}.prose .gx-note{font-size:14px;color:#5b6676}.gx-tbl th{white-space:nowrap}.gx-tbl th.gx-wrap{white-space:normal}.gx-tbl td{text-align:center}.gx-o{color:#c2570c;font-weight:700}.prose h3.sm-h{background:#1d5e43;color:#fff;border-left:none;font-size:18px;padding:9px 14px;margin:30px 0 12px;border-radius:6px;box-shadow:0 2px 0 #12402d}.prose h4{font-size:15.5px;font-weight:900;color:#1d5e43;margin:20px 0 8px;padding:0 0 4px 22px;border-bottom:2px solid #1d5e43;position:relative}.prose h4::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:12px;background:#1d5e43;border-radius:2px}.gx-b{color:#1a5fd0;font-weight:700}.gx-y{color:#a87900;font-weight:700}.prose .gx-add{border:2px dashed #1f8a4c;border-radius:8px;padding:8px 12px 2px;margin:10px 0 14px;background:#f3fbf6}.prose .gx-add-h{margin:0 0 4px;font-weight:900;color:#1f8a4c}.prose .gx-add ul{margin-top:4px}</style>
-  <p>ロマン開花學園では、才能の種で増える練習の経験点と、開花試合の経験点が、メインデッキの<b>スペシャルタッグボーナス</b>と<b>練習効果アップ</b>で増えます。どんな条件でどれだけ増えるのかを、管理人が実際の画面（220枚以上）から検証しました。</p>
-  <p class="gx-note">※投手育成での結果です。<br>※数値は画面の数字から計算した値なので「約」が付きます。</p>
+  <p><b>タッグボーナス</b>と<b>練習効果アップ</b>で、練習と開花試合の経験点がどれだけ増えるかを、画面220枚以上から検証しました。</p>
+  <p class="gx-note">※投手育成での結果です。</p>
   <div class="gx-box"><p>ポイントまとめ</p>
   <ul style="margin:4px 0 0;font-weight:700">
-    <li>キャラごとに、タッグボーナスと練習効果アップの値から<b class="em-blue">「キャラポイント」</b>を計算します（計算式は<a href="#shiki">3章</a>）。<b class="em-blue">メインデッキ6人のキャラポイントの合計が約64を超えた分</b>が、そのまま練習の％アップになります。</li>
-    <li><b class="em-blue">練習効果アップは、タッグボーナスの約3.5倍</b>効きます。</li>
-    <li><b class="em-blue">タッグボーナス150超え・練習効果アップ10超えの両方を満たすキャラ</b>は、さらに大きな上乗せがあります。</li>
-    <li>タッグボーナス150未満は150、練習効果アップ10未満は10として数えるので、<b class="em-blue">ボーナスが無いキャラ（彼女キャラなど）を入れても、特別に下がることはありません</b>。</li>
-    <li>デッキキャラが練習に来ると、1人ずつさらに上乗せされます。</li>
-    <li>花を持ったキャラがいる練習でスペシャルタッグが起きる<b class="em-blue">完全開花タッグ</b>では、練習の種類で決まった能力と花の能力に「追加」が付き（球速・変化球の追加は<b class="tx-g tx-bold">12/10アップデートで増えました</b>）、投手の得意練習が1つだけのキャラ（単練・二刀流）がその練習で完全開花タッグに加わると1.5倍になります（<a href="#kanzen">7章</a>）。</li>
-    <li>開花試合の経験点も同じ仕組みで増え、同じデッキなら練習より増え方が少し大きいです。高校のランク（<b class="tx-g tx-bold">B 1.4倍</b>・A 2.7倍・S 5倍・SS 11.5倍）で大きく変わり、花を持つ能力に経験点が集まります（計算式は<a href="#kaika">8章</a>）。</li>
-    <li>練習の種の分は、Lv上限開放ボーナス・練習の人数とは関係なく、やる気も普通・好調・絶好調で同じでした（<b class="em-blue">開花試合はやる気で変わります</b>：<b class="tx-g tx-bold">絶好調1.10倍で、やる気が1段下がるごとに0.02倍ずつ下がります</b>）。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></li>
-    <li><b class="tx-g tx-bold">花を持っているキャラとの練習では花1個が種2個分、練習で本来もらえない種類の経験点は一致する種類の7割</b>になります。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></li>
+    <li>メインデッキ6人の<b class="em-blue">キャラポイントの合計が約64を超えた分</b>が、練習の％アップになります（<a href="#shiki">3章</a>）。</li>
+    <li><b class="em-blue">練習効果アップはタッグボーナスの約3.5倍</b>効きます。ボーナスが無いキャラを入れても下がりません。</li>
+    <li>完全開花タッグは、練習で決まる能力と花の能力が増えます（<a href="#kanzen">7章</a>）。</li>
+    <li>開花試合はランクとやる気で変わり、花の能力に集まります（<a href="#kaika">8章</a>）。</li>
+    <li><b class="tx-g tx-bold">花1個は種2個分、一致しない種類は7割になりました。</b><span class="tx-g tx-bold">※12/10アップデートで変更されました</span></li>
   </ul></div>
 
   <nav class="toc gx-toc" aria-label="このページの目次">
@@ -43,46 +39,39 @@ crumb: ギミック経験点解説
 
   <h3 class="sm-h" id="miru">1.練習画面の見方</h3>
   <div class="gx-shot"><img src="{{root}}img/success/roman_exp/screen.jpg" width="750" height="1080" alt="変化球練習の画面。技術+368+13276、精神+1171+8851" loading="lazy"></div>
-  <p class="gx-cap">変化球練習（朝顔・泡瀬・大谷が練習に来ている）</p>
-  <p>経験点の右に、数字が2つ並んでいます。</p>
   <ul>
-    <li><span class="gx-y">1つ目（黄色い数字）</span>…素点。才能の種とは関係なく、練習でもらえる経験点です。</li>
-    <li><span class="gx-o">2つ目（茶色の数字）</span>…種の分。才能の種で増える経験点です。<b class="em-blue">このページで調べたのはこちらです。</b></li>
+    <li><span class="gx-y">黄色い数字</span>…素点（種と関係ない分）</li>
+    <li><span class="gx-o">茶色の数字</span>…種の分。<b class="em-blue">このページで調べたのはこちらです。</b></li>
   </ul>
 
   <h3 class="sm-h" id="tane">2.種の分の基本（デッキ無し）</h3>
-  <p>メインデッキが無い時、種の分は種の個数と種類で決まります。練習下に出ている種も、練習に来たキャラが持っている種も、同じ1個として数えます。</p>
+  <p>練習下の種も、キャラが持つ種も同じ1個です。</p>
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>種の種類</th><th class="gx-wrap">種1個<br>あたり</th><th class="gx-wrap">種2個<br>なら</th></tr></thead><tbody>
     <tr><th class="gx-wrap">練習の経験点と<b class="em-blue">一致</b></th><td>約3163</td><td>約6327</td></tr>
     <tr><th><b class="em-red">一致しない</b></th><td><b class="tx-g tx-bold">約2214</b></td><td><b class="tx-g tx-bold">約4428</b></td></tr>
     <tr><th class="gx-wrap"><b class="tx-g tx-bold">花を持っているキャラの花</b></th><td colspan="2"><b class="tx-g tx-bold">花1個で約6327（種2個分）</b></td></tr>
   </tbody></table></div>
+  <p class="gx-note"><span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
   <div class="gx-two">
     <figure><img src="{{root}}img/success/roman_exp/nodeck_icchi.jpg" width="750" height="1080" alt="メインデッキ無しの球速練習。筋力の種2個・技術の種2個で、筋力+920+6327、技術+314+6327" loading="lazy"><figcaption>球速（一致）：6327</figcaption></figure>
-    <figure><img src="{{root}}img/success/roman_update/hana_fuicchi.jpg" width="750" height="1080" alt="メインデッキ無しのコントロール練習。筋力の種2個で筋力+4428、森下の技術の花で技術+986+6327" loading="lazy"><figcaption>コントロール（一致しない）：4428</figcaption></figure>
+    <figure><img src="{{root}}img/success/roman_update/hana_fuicchi.jpg" width="750" height="1080" alt="メインデッキ無しのコントロール練習。筋力の種2個で筋力+4428、森下の技術の花で技術+986+6327" loading="lazy"><figcaption>コントロール：筋力4428・技術の花6327</figcaption></figure>
   </div>
-  <p class="gx-cap">メインデッキ無し・種2個の練習。球速は筋力・技術の種が練習の経験点と一致して6327、コントロールは筋力の種が一致せず<b class="tx-g tx-bold">7割の4428</b>、森下が持っている技術の花1個で<b class="tx-g tx-bold">技術+6327（種2個分）</b>です。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
   <ul>
-    <li><b class="em-red">スタミナ練習は0.9倍、メンタル練習は0.5倍</b>になります。一致しない種類の7割とは<b class="tx-g tx-bold">掛け算</b>です（スタミナ0.63倍・メンタル0.35倍）。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></li>
-    <li>練習Lvが1つ上がるごとに約3%ずつ増えます（Lv2は約1.03倍、Lv3は約1.06倍、Lv4は約1.09倍、Lv5は約1.12倍）。</li>
-    <li>練習改革で増えた経験点の種類は「一致」として数えます。</li>
+    <li><b class="em-red">スタミナ練習は0.9倍、メンタル練習は0.5倍</b>。一致しない種類だと<b class="tx-g tx-bold">0.63倍・0.35倍</b>です。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></li>
+    <li>練習Lv1つで約3%増（Lv5で約1.12倍）。練習改革で増えた種類は「一致」です。</li>
   </ul>
-  <p>ここから先の「％」は、すべてこのデッキ無しの値から何％増えたかを表します。</p>
 
   <h3 class="sm-h" id="shiki">3.計算式（結論）</h3>
-  <div class="gx-box"><p>練習の種の分 ＝ デッキ無しの値 ×（1 ＋（全体の分 ＋ 来たキャラの分）÷100）</p></div>
-  <div class="gx-box"><p>全体の分（％）＝ メインデッキ6人のキャラポイント合計 − 64.17<br><span class="gx-note">（マイナスになる時は0）</span></p></div>
-  <div class="gx-box"><p>キャラポイント（1人分） ＝ 0.1655×練習効果アップ ＋ 0.0475×タッグボーナス ＋ 0.00414×（タッグボーナス−150）×（練習効果アップ−10）<br><span class="gx-note">（最後の掛け算は、タッグボーナス150超え・練習効果アップ10超えの両方を満たすキャラだけ。タッグボーナス150未満は150、練習効果アップ10未満は10として計算します→<a href="#kazoe">4章</a>）</span></p></div>
+  <div class="gx-box"><p>種の分 ＝ デッキ無しの値 ×（1 ＋（全体の分 ＋ 来たキャラの分）÷100）</p></div>
+  <div class="gx-box"><p>全体の分（％）＝ 6人のキャラポイント合計 − 64.17（0未満は0）</p></div>
+  <div class="gx-box"><p>キャラポイント ＝ 0.1655×練習効果アップ ＋ 0.0475×タッグボーナス ＋ 0.00414×（タッグボーナス−150）×（練習効果アップ−10）<br><span class="gx-note">（最後の項は両方超えたキャラだけ→<a href="#ryouhou">5章</a>）</span></p></div>
   <ul>
-    <li><b>全体の分</b>…メインデッキで決まる分です。デッキキャラがいない練習にも、すべて付きます。</li>
-    <li><b>来たキャラの分</b>…その練習にデッキキャラが来た時の上乗せです（<a href="#kita">6章</a>）。</li>
-    <li>全体の分と来たキャラの分は、<b>足し算</b>です。</li>
+    <li><b>全体の分</b>…どの練習にも付きます。<b>来たキャラの分</b>…来た練習だけ（<a href="#kita">6章</a>）。</li>
   </ul>
-  <p>16通りのデッキ・約200枚の練習画面で、この式で計算した値と実際の値の差は、ほとんど0.03%以内でした。</p>
+  <p class="gx-note">※約200枚の画面で、差はほぼ0.03%以内でした。</p>
 
   <h3 class="sm-h" id="kazoe">4.ボーナスが低いキャラの計算</h3>
-  <p><b class="em-blue">タッグボーナス150未満のキャラは150、練習効果アップ10未満のキャラは10として数えます。</b></p>
-  <p>練習効果アップ30・タッグボーナス150未満のキャラ5人はそのままにして、6人目だけを入れ替えて比べました。</p>
+  <p><b class="em-blue">タッグボーナス150未満は150、練習効果アップ10未満は10として数えます。</b>（6人目だけ入れ替えて比較）</p>
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>6人目</th><th class="gx-wrap">タッグ<br>ボーナス</th><th class="gx-wrap">練習効果<br>アップ</th><th class="gx-wrap">全体の分<br>（練習）</th></tr></thead><tbody>
     <tr><th>百屋</th><td>なし</td><td>なし</td><td>+5.05%</td></tr>
     <tr><th>往田</th><td>90</td><td>0</td><td>+5.05%</td></tr>
@@ -91,10 +80,9 @@ crumb: ギミック経験点解説
     <tr><th class="gx-wrap">[ライダー]<br>梶増人</th><td>160</td><td>0</td><td><b class="em-blue">+5.55%</b></td></tr>
     <tr><th>降谷</th><td>90</td><td>15</td><td><b class="em-blue">+5.91%</b></td></tr>
   </tbody></table></div>
-  <p>タッグボーナス・練習効果アップが無いキャラ（彼女キャラなど）を入れても、特別に下がることはありませんでした。</p>
 
   <h3 class="sm-h" id="ryouhou">5.両方超えたキャラの上乗せ</h3>
-  <p><b class="em-blue">タッグボーナス150超え・練習効果アップ10超えの両方を満たすキャラは、キャラポイントの通常の分（練習効果アップ・タッグボーナスに係数を掛けた分）に加えて、超えた分どうしの掛け算に比例する上乗せがあります（3章の式の最後の項）。</b></p>
+  <p><b class="em-blue">タッグボーナス150超え・練習効果アップ10超えの両方を満たすと、超えた分の掛け算に比例して上乗せされます。</b></p>
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>キャラ</th><th class="gx-wrap">超えた分の<br>掛け算</th><th class="gx-wrap">上乗せ<br>（練習）</th><th class="gx-wrap">上乗せ<br>（開花試合）</th></tr></thead><tbody>
     <tr><th>山本由伸</th><td>35×40<br>＝1400</td><td>+5.79%</td><td>+6.77%</td></tr>
     <tr><th class="gx-wrap">[水着]<br>泡瀬満里南</th><td>70×20<br>＝1400</td><td>+5.80%</td><td>+6.78%</td></tr>
@@ -102,12 +90,11 @@ crumb: ギミック経験点解説
     <tr><th class="gx-wrap">[満開ステップ]<br>ゼルヴィー</th><td>40×25<br>＝1000</td><td>+4.14%</td><td>+4.84%</td></tr>
     <tr><th>潮来美霊</th><td>10×50<br>＝500</td><td>+2.07%</td><td>+2.42%</td></tr>
   </tbody></table></div>
-  <p class="gx-note">※表の値は「超えた分の掛け算×0.00414（開花試合は×0.00484）」で計算した値です。山本は単独で実測と一致（+5.79%／+6.77%）、潮来の実測は+2.10%／+2.44%、泡瀬・大西・ゼルヴィーは3人の合計が実測と一致しました。</p>
-  <p><b class="em-blue">タッグボーナスと練習効果アップの両方が高いキャラは、それだけで全体の経験点を大きく押し上げます。</b></p>
+  <p class="gx-note">※掛け算×0.00414（開花試合×0.00484）の値。実測とほぼ一致（潮来の実測は+2.10%／+2.44%）。</p>
 
   <h3 class="sm-h" id="kita">6.練習に来たキャラの分</h3>
-  <p>デッキキャラがその練習に来ると、1人ずつ上乗せされます。2人・3人来た時は、そのまま足し算です。</p>
-  <div class="gx-box"><p>来たキャラ1人の分（％）＝ 0.0095×（タッグボーナス−112）＋ 0.034×（練習効果アップ−10）＋ 0.0008×（タッグボーナス−150）×（練習効果アップ−10）</p></div>
+  <p>来たキャラ1人ずつの足し算です。</p>
+  <div class="gx-box"><p>1人の分（％）＝ 0.0095×（タッグボーナス−112）＋ 0.034×（練習効果アップ−10）＋ 0.0008×（タッグボーナス−150）×（練習効果アップ−10）</p></div>
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th class="gx-wrap">来たキャラ<br>（タッグボーナス／練習効果アップ）</th><th>来た分</th></tr></thead><tbody>
     <tr><th>山本由伸（185/50）</th><td><b class="em-blue">+3.18%</b></td></tr>
     <tr><th>潮来美霊（160/60）</th><td>+2.52%</td></tr>
@@ -118,39 +105,27 @@ crumb: ギミック経験点解説
     <tr><th class="gx-wrap">タッグボーナス160<br>練習効果アップなし</th><td>+0.46%</td></tr>
     <tr><th class="gx-wrap">タッグボーナス150以下<br>練習効果アップ10以下</th><td>+0.36%</td></tr>
   </tbody></table></div>
-  <p class="gx-note">※ここでも、タッグボーナス150未満は150、練習効果アップ10未満は10として数えます。最後の掛け算は両方を超えたキャラだけです。<br>※山本・潮来・海野・練習効果アップ30／15は実測、ほかは式で計算した値です。</p>
-  <p><b class="em-red">来た分は、デッキに入れているだけで効く全体の分に比べるとかなり小さめです。</b></p>
+  <p class="gx-note">※下限は4章と同じ。下の3行は式の値です。<b class="em-red">全体の分よりかなり小さめです。</b></p>
 
   <h3 class="sm-h" id="kanzen">7.完全開花タッグ</h3>
-  <p>完全開花タッグが起きると、いつもの種・花の分に加えて、<b class="em-blue">2つの能力の経験点が増えます。</b></p>
-  <div class="gx-box"><p>例：球速練習で、技術の花を持ったキャラと完全開花タッグ<br>→ ①<b class="em-blue">筋力</b>（球速練習で決まる能力）と、②<b class="em-blue">技術</b>（花の能力）が増える</p></div>
-  <p>増える量は「種何個分か」で決まっています（メインデッキ無し・練習Lv1なら種1個分は約3163）。</p>
+  <p>種・花の分に加えて、<b class="em-blue">①練習で決まる能力と②花の能力</b>が「種○個分」増えます。</p>
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>増える能力</th><th>増える量</th></tr></thead><tbody>
     <tr><th class="gx-wrap">①練習で決まる能力</th><td class="gx-wrap">球速→筋力 <b class="tx-g tx-bold">2.875</b><br>変化球→変化球 <b class="tx-g tx-bold">2.875</b><br>コントロール→技術 2.5<br><small>（練習改革がある時は変化球+0.75）</small><br>スタミナ→精神 1.75<br><small>（練習改革がある時は変化球+0.75）</small><br>メンタル→精神 0.25</td></tr>
     <tr><th class="gx-wrap">②花の能力<br><small>（技術の花なら技術）</small></th><td class="gx-wrap">練習にある花が<br>1個なら 0.975<br>2個なら 1個につき0.6<br>3個なら 1個につき0.45</td></tr>
   </tbody></table></div>
-  <p class="gx-note"><span class="tx-g tx-bold">※12/10アップデートで球速・変化球が2.5→2.875に変更されました</span><br>※①は種が0個でも付きます。②は花がある練習でしか起きないので必ず付きます。</p>
+  <p class="gx-note"><span class="tx-g tx-bold">※12/10アップデートで球速・変化球が2.5→2.875に変更されました</span></p>
   <ul>
-    <li><b class="em-blue">単練・二刀流のキャラが自分の得意練習で入ると、①②が1.5倍</b>になります（二種練だけの時や、得意練習以外の時は1倍）。</li>
-    <li>スタミナ練習の0.9倍・メンタル練習の0.5倍は①②には掛かりません。練習Lvの倍率は掛かります。</li>
+    <li><b class="em-blue">単練・二刀流のキャラが自分の得意練習で入ると、①②が1.5倍</b>です。</li>
+    <li>①は種0個でも付きます。①②にスタミナ0.9倍・メンタル0.5倍は掛かりません（練習Lvは掛かります）。</li>
   </ul>
-  <p class="gx-note">※1.5倍を確かめたのは球速・コントロール（練習改革あり）です。花3個は2回調べ、1回は少しずれました。花4個以上・守備練習・練習改革の無いコントロール練習と、練習でもらえない能力の花は（アップデート後は）調べていません。</p>
+  <p class="gx-note">※花4個以上・守備・練習改革の無いコントロール・練習でもらえない能力の花は未検証です。</p>
   <div class="gx-shot"><img src="{{root}}img/success/roman_update/kanzen_tanren.jpg" width="750" height="1080" alt="球速練習で完全開花タッグ。筋力+5289+33235、技術+1322+34026、変化球22113" loading="lazy"></div>
-  <p class="gx-cap">球速・潮来（球速の単練）とタッグ・宮原が技術の花を1個<br>種1個分＝約5265（変化球の種6個は一致しないので4.2個分、22113÷4.2）<br>筋力：種2＋①2.875×1.5 → <b>33235</b><br>技術：種3＋花（種2個分）＋②0.975×1.5 → <b>34026</b>（計算 約34025）</p>
+  <p class="gx-cap">球速・潮来（単練）・宮原が技術の花1個<br>種1個分＝22113÷4.2（変化球の種6個×0.7）＝約5265<br>筋力：種2＋①2.875×1.5 → <b>33235</b><br>技術：種3＋花（種2個分）＋②0.975×1.5 → <b>34026</b></p>
 
   <h3 class="sm-h" id="kaika">8.開花試合の経験点</h3>
-  <div class="gx-shot"><img src="{{root}}img/success/roman_exp/kaika.jpg" width="750" height="430" alt="開花試合の画面。パワフル高校で筋力・技術・変化球・精神がすべて+10757" loading="lazy"></div>
-  <p class="gx-cap">パワフル高校（Bランク）・<a href="#rei">9章</a>のデッキで +10757（12/10アップデート前の画面）</p>
-  <p>開花試合でもらえる経験点も、同じ仕組みで増えます。デッキ無し・やる気 普通の時、パワフル高校（Bランク、勝利コストが各2）は<b class="tx-g tx-bold">4種類とも11343</b>です。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
-  <div class="gx-box"><p>開花試合の％（練習の「全体の分」にあたる分）＝ メインデッキ6人のキャラポイント（開花試合）合計 − 73.28<br><span class="gx-note">（マイナスになる時は0）</span></p></div>
-  <ul>
-    <li>キャラポイント（開花試合）＝ 0.1892×練習効果アップ ＋ 0.0547×タッグボーナス ＋ 0.00484×（タッグボーナス−150）×（練習効果アップ−10）です。練習と同じ形（条件は<a href="#shiki">3章</a>と同じ）で、係数が約1.14〜1.17倍になっています。</li>
-    <li>そのため、<b class="em-blue">同じデッキなら、開花試合は練習より少し大きく増えます</b>（練習+34.79%のデッキで開花試合+40.73%）。</li>
-  </ul>
-
-  <h4>高校のランク・勝利コスト・やる気</h4>
-  <div class="gx-box"><p>1つの能力の経験点 ＝ 7644 × ランクの倍率 × 割合 ×（1 ＋ 開花試合の％ ÷100）× やる気の倍率<br><span class="gx-note">（7644は開花試合の基準の値です）</span></p></div>
-  <div class="gx-two">
+  <div class="gx-box"><p>1能力 ＝ 7644 × ランク倍率 × やる気倍率 × 割合 ×（1 ＋ 開花試合の％÷100）</p></div>
+  <div class="gx-box"><p>開花試合の％ ＝ 6人のキャラポイント（開花試合）合計 − 73.28（0未満は0）<br><span class="gx-note">キャラポイント（開花試合）＝ 0.1892×練習効果アップ ＋ 0.0547×タッグボーナス ＋ 0.00484×（タッグボーナス−150）×（練習効果アップ−10）</span></p></div>
+    <div class="gx-two">
   <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>ランク</th><th>倍率</th></tr></thead><tbody>
     <tr><th>B</th><td><b class="tx-g tx-bold">1.4</b></td></tr>
     <tr><th>A</th><td>2.7</td></tr>
@@ -165,26 +140,17 @@ crumb: ギミック経験点解説
     <tr><th>絶不調</th><td><b class="tx-g tx-bold">1.02</b></td></tr>
   </tbody></table></div>
   </div>
-  <p class="gx-note">※A・S・SSの倍率は、下のアスレテス高校の例と同じデッキ・やる気 絶好調の画面から逆算した値です（SSは1回分）。A・S・SSランクは12/10アップデートで変わっていません。</p>
-  <p><b class="tx-g tx-bold">12/10アップデートでBランクの倍率と、好調以下のやる気の倍率が上がりました（A・S・SSランクと絶好調は変わっていません）。</b><span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
-  <ul>
-    <li><b>割合</b>は、花を持っていない時は「4 × その能力の勝利コスト ÷ 勝利コストの合計」を小数2桁で切り捨てた値です（例：コストが6/3/2/1なら 2・1・0.66・0.33、4種類とも同じなら全部1）。</li>
-    <li>4種類の合計は、高校のランクが同じなら、勝利コストの配分が変わってもほぼ同じです。</li>
-  </ul>
-  <p class="gx-note">※やる気の倍率は、5段階ともBランク・メインデッキ無しの画面で確かめた値です。</p>
+  <p><b class="tx-g tx-bold">Bランクと好調以下の倍率が上がりました（A・S・SSランクと絶好調は変わっていません）。</b><span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
+  <p class="gx-note">※S・SSは絶好調の画面から逆算（SSは1回分）。</p>
 
-  <h4>花を持っている時</h4>
-  <p><b class="em-blue">才能の花を持っていると、4種類の合計はほとんど変わらないまま、花の能力に経験点が大きく集まります。</b></p>
-  <div class="gx-box"><p>重み ＝ その能力の勝利コスト ＋ 勝利コストの合計 × 4 ×（その能力の花の数 ÷ 花の総数）<br>割合 ＝ 4 × その能力の重み ÷ 4種類の重みの合計（小数2桁で切り捨て）</p></div>
+  <h4>割合（花を持っていない時）</h4>
+  <p>4×勝利コスト÷コスト合計（小数2桁切り捨て、全部同じなら1）。例：パワフル高校・デッキ無し・普通で<b class="tx-g tx-bold">7644×1.4×1.06＝11343</b>。<span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
+
+  <h4>割合（花を持っている時）</h4>
+    <div class="gx-box"><p>重み ＝ 勝利コスト ＋ 勝利コストの合計 × 4 ×（その能力の花の数 ÷ 花の総数）<br>割合 ＝ 4 × 重み ÷ 重みの合計（小数2桁で切り捨て）</p></div>
   <div class="gx-shot"><img src="{{root}}img/success/roman_exp/kaika_hana.jpg" width="750" height="415" alt="開花試合の画面。アスレテス高校（Aランク、勝利コスト3/2/9/4）、技術の花1・精神の花1で、筋力+4555、技術+58883、変化球+14019、精神+62037" loading="lazy"></div>
-  <p class="gx-cap">アスレテス高校（Aランク）・やる気 絶好調・技術の花1個と精神の花1個</p>
-  <ul>
-    <li>勝利コストは 筋力3・技術2・変化球9・精神4 で、合計18です。花は2個なので、花1個あたり 18 × 4 ÷ 2 ＝ 36 が重みに足されます。</li>
-    <li>重みは 筋力3・技術38・変化球9・精神40 で、合計90。割合は 0.13・1.68・0.4・1.77 です。</li>
-    <li>このデッキの開花試合の％は、上の式で計算すると+54.37%なので、割合1あたり 7644 × 2.7 × 1.5437 × 1.10 ＝ 約35046 です。</li>
-    <li>筋力 <b class="em-blue">約4556</b>（画面 <b>4555</b>）、技術 <b class="em-blue">約58877</b>（画面 <b>58883</b>）、変化球 <b class="em-blue">約14018</b>（画面 <b>14019</b>）、精神 <b class="em-blue">約62032</b>（画面 <b>62037</b>）</li>
-  </ul>
-  <p class="gx-note">※このデッキは山本・沢村・潮来・初白・虹谷誠・早乙女乱馬です。<br>※ほかの高校の画面では、花の能力で1%近くずれることがありました（多くは0.1%前後）。</p>
+  <p class="gx-cap">アスレテス高校（A）・絶好調・技術と精神の花1個ずつ<br>コスト3/2/9/4 → 重み3/38/9/40 → 割合0.13/1.68/0.4/1.77<br>割合1あたり 7644×2.7×1.10×1.5437＝約35046<br>筋力 <b>4555</b>・技術 <b>58883</b>・変化球 <b>14019</b>・精神 <b>62037</b></p>
+  <p class="gx-note">※ほかの高校では花の能力で1%近くずれることがありました。</p>
 
   <h3 class="sm-h" id="rei">9.実際のデッキで計算</h3>
   <div class="gx-shot"><img src="{{root}}img/success/roman_exp/deck.jpg" width="750" height="480" alt="メインデッキの画面。泡瀬・朝顔・海野・大谷・ゼルヴィー・大西" loading="lazy"></div>
@@ -197,35 +163,18 @@ crumb: ギミック経験点解説
     <tr><th class="gx-wrap">[超攻型]大西 PSR50</th><td>210</td><td>30</td><td>19.91</td></tr>
     <tr><th>合計</th><td></td><td></td><td><b>98.97</b></td></tr>
   </tbody></table></div>
-  <p class="gx-note">※「→」は、下限（タッグボーナス150・練習効果アップ10）に引き上げて計算した値です（<a href="#kazoe">4章</a>）。</p>
-  <p>このデッキで、計算した値と実際の画面を比べました。</p>
+  <p class="gx-note">※「→」は下限（<a href="#kazoe">4章</a>）。</p>
   <h4>誰も来ていない練習（球速）</h4>
   <div class="gx-shot"><img src="{{root}}img/success/roman_exp/deck_kyusoku.jpg" width="750" height="1080" alt="このデッキでの球速練習。筋力+872+8528、精神+99+8528" loading="lazy"></div>
-  <ul>
-    <li>全体の分 ＝ 98.97 − 64.17 ＝ 約+34.8%</li>
-    <li>種の分 ＝ 6327 × 1.348 ＝ <b class="em-blue">約8528</b>（画面 <b>8528</b>）</li>
-  </ul>
+  <p>全体の分 98.97−64.17＝約+34.8% → 6327×1.348＝<b class="em-blue">約8528</b>（画面 <b>8528</b>）</p>
   <h4>3人が来た練習（変化球）</h4>
-  <div class="gx-shot"><img src="{{root}}img/success/roman_exp/screen.jpg" width="750" height="1080" alt="このデッキでの変化球練習。朝顔・泡瀬・大谷が来ていて、精神+1171+8851" loading="lazy"></div>
-  <ul>
-    <li>来た分（<a href="#kita">6章</a>の式）＝ 朝顔1.04 ＋ 泡瀬2.83 ＋ 大谷1.22 ＝ 約+5.08%</li>
-    <li>精神の種の分 ＝ 6327 ×（1 ＋（34.79 ＋ 5.08）÷100）＝ <b class="em-blue">約8850</b>（画面 <b>8851</b>）</li>
-  </ul>
+  <p>来た分 朝顔1.04＋泡瀬2.83＋大谷1.22＝約+5.08% → 6327×1.3987＝<b class="em-blue">約8850</b>（画面 <b>8851</b>、<a href="#miru">1章</a>の画像）</p>
   <h4>開花試合（パワフル高校）</h4>
   <div class="gx-shot"><img src="{{root}}img/success/roman_exp/kaika.jpg" width="750" height="430" alt="このデッキでの開花試合。パワフル高校で4種類とも+10757" loading="lazy"></div>
-  <ul>
-    <li>開花試合の％ ＝ キャラポイント（開花試合）の合計 約113.99 − 73.28 ＝ 約+40.7%</li>
-    <li>7644 × 1.407 ＝ <b class="em-blue">約10755</b>（画面 <b>10757</b>、12/10アップデート前）</li>
-    <li><b class="tx-g tx-bold">12/10アップデート後は、Bランク1.4倍・普通1.06倍が掛かって 7644 × 1.4 × 1.06 × 1.407 ＝ 約15961 です。</b><span class="tx-g tx-bold">※12/10アップデートで変更されました</span></li>
-  </ul>
+  <p>開花試合の％ 113.99−73.28＝約+40.7% → 画面 <b>10757</b>（12/10アップデート前）。<br><b class="tx-g tx-bold">アップデート後は 7644×1.4×1.06×1.407＝約15961 です。</b><span class="tx-g tx-bold">※12/10アップデートで変更されました</span></p>
 
   <h3 class="sm-h" id="nashi">10.経験点に影響しないもの</h3>
-  <ul>
-    <li><b>Lv上限開放ボーナス</b>（デッキ画面の「○% BONUS」）…0〜6%で変えても同じでした。</li>
-    <li><b>やる気</b>…練習の種の分は、普通・好調・絶好調で同じでした（開花試合の経験点は変わります：<a href="#kaika">8章</a>）。</li>
-    <li><b>練習の人数・Supportの表示</b>…関係ありません。</li>
-    <li><b>心の実</b>…練習経験点には影響しません。</li>
-  </ul>
+  <p>Lv上限開放ボーナス・やる気（開花試合は変わる）・練習の人数・Supportの表示・心の実は、練習の種の分に影響しません。</p>
 
   <!-- SKNAV:START -->
   <section class="sk-nav sk-nav-btm" aria-label="ロマン開花學園の関連ページ">
