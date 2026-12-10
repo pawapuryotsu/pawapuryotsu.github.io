@@ -21,6 +21,7 @@ here = Path(__file__).resolve().parent.parent
 # 再生リストを使うページ（src と docs の組）
 PAGES = [
     ("src/pages/success-koshokan.html", "docs/success/koshokan/index.html"),
+    ("src/pages/success-roman.html", "docs/success/roman/index.html"),  # 2026-12-10 管理人
 ]
 
 NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
