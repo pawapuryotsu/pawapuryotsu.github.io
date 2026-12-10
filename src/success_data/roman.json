@@ -62,9 +62,9 @@
       "キー": "update_1210",
       "名前": "12/10アップデートの変更点",
       "説明": "",
-      "画像": "img/success/roman_update/thumb_update1210.jpg",
+      "画像": "img/success/roman_update/thumb_update1210b.jpg",
       "準備OK": true,
-      "表示名": "12/10アップデート<span class=\"cp-nw\">の変更点</span>"
+      "表示名": "<span class=\"cp-nw\" style=\"letter-spacing:-.04em\">12/10アップデート</span><span class=\"cp-nw\">の変更点</span>"
     },
     {
       "キー": "tachimawari",
