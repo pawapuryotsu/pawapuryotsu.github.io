@@ -1,7 +1,7 @@
 # ガチャ記事（/gacha/<id>/）を src/gacha/<id>.json から作る。build.py から呼ばれる。
 # 新しいガチャを足すとき：src/gacha/<id>.json を作る → python3 gacha_calc/build_tables.py → python3 build.py
 # id は「開始日_キャラ」（例 2026_1111_shampoo）。URLに「-」は使わない。
-import html as _h, json
+import html as _h, json, re
 import charpages   # ランキングでの評価・文字の色指定を、キャラページと同じ形で出すため（build.py で charpages.generate() の後に呼ぶ）
 from pathlib import Path
 
@@ -223,7 +223,7 @@ def _body(g, root_icon, src_dir):
         metas = f'<p>開催期間：{_period(g["period"])}</p>' + metas
     # 見出し：キャラ名の途中で改行しないように、名前ごとに区切る
     h1 = ("".join(f'<i>{e(ch["chara"])}{"・" if i < len(chs) - 1 else "の"}</i>' for i, ch in enumerate(chs)) + f" <i>{gw(g)}は</i> <i>引くべき？</i>"
-          if multi else f'<i>{e(g["chara"])}の</i><i>{gw(g)}は</i> <i>引くべき？</i>' if len(g["chara"]) >= 8   # 長い名前はスマホで名前の途中で折り返さないよう分ける
+          if multi else "".join(f"<i>{e(x)}</i>" for x in re.findall(r"^\[[^\]]*\]|[^\[\]]+$", g["chara"] + "の")) + f'<i>{gw(g)}は</i> <i>引くべき？</i>' if len(g["chara"]) >= 8   # 長い名前はスマホで名前の途中で折り返さないよう分ける（バージョン名 [○○] と名前も分ける、2026-12-11 キリル）
           else f'<i>{e(g["chara"])}の{gw(g)}は</i> <i>引くべき？</i>')
     nm = lambda ch: e(ch.get("short", ch["chara"]))
     both_notes = [
