@@ -560,6 +560,30 @@ _AD_BAN = {"details", "summary", "table", "ul", "ol", "li", "dl", "nav", "figure
 _AD_VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "use", "path", "circle", "rect", "polygon", "line", "polyline", "ellipse"}
 
 
+# 長いページの追加の広告枠（2026-12-11 管理人「広告の位置を変更してみましょう。ページが見づらくならない程度に」）：
+# 上の固定の枠（2つ目の見出しの前・真ん中・一番下）の間が画面2枚分より空いている所だけ、見出しの直前に広告を足す。
+# 実際の画面の高さで測るので、スマホでもPCでも「広告と広告の間は画面2枚分以上」になる。最初の1.5画面には入れない。
+# 入れてよい場所は固定の枠と同じ（見出しの直前だけ。表・選択肢・開閉欄・リストの途中、関連ページより下には入れない）。1ページ最大6枠まで足す。
+# トップ（_AD_NO_MID）には足さない。
+_AD_MORE_JS = (
+    "<script>(function(){function run(){var pg=document.getElementById('page');if(!pg)return;"
+    "var vh=Math.max(window.innerHeight||0,600),GAP=vh*2,made=0;"
+    "var BAN='details,summary,table,ul,ol,li,dl,nav,figure,form,a,button,aside,blockquote,header,footer,[hidden]';"
+    "function top(e){return e.getBoundingClientRect().top+window.scrollY}"
+    "var hs=[].slice.call(pg.querySelectorAll('h2,h3')),stop=null;"
+    "for(var i=0;i<hs.length;i++){if(hs[i].tagName=='H2'&&/関連ページ\\s*$/.test(hs[i].textContent)){stop=hs[i];break}}"
+    "hs.forEach(function(h){if(made>=6||!h.offsetParent||(h.parentElement&&h.parentElement.closest(BAN)))return;"
+    "var t=top(h);if(t<vh*1.5||(stop&&t>=top(stop)))return;"
+    "var ok=true;[].forEach.call(document.querySelectorAll('#page .ad-slot'),function(a){if(Math.abs(top(a)-t)<GAP)ok=false});"
+    "if(stop&&top(stop)-t<GAP/2)ok=false;if(!ok)return;"
+    "var el=h,sc=h.parentElement;if(sc&&sc.tagName=='SECTION'&&sc.firstElementChild===h)el=sc;"
+    "var d=document.createElement('div');d.className='ad-slot ad-more';"
+    f"d.innerHTML='<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"{ADSENSE_CLIENT}\" data-ad-slot=\"{AD_SLOT}\" data-ad-format=\"auto\" data-full-width-responsive=\"true\"></ins>';"
+    "el.parentNode.insertBefore(d,el);(window.adsbygoogle=window.adsbygoogle||[]).push({});made++})}"
+    "if(document.readyState=='complete')run();else window.addEventListener('load',run)})();</script>"
+)
+
+
 def _ad_points(page):
     # page（#page の中身）で、広告を入れてよい見出しの位置（文字の位置）を返す：{"h2": [...], "h3": [...], "rel": 関連ページ見出しの位置}
     from html.parser import HTMLParser
@@ -618,7 +642,10 @@ if AD_SLOT:
         _ins.add(_rel if _rel is not None else len(_page))
         for _o in sorted(_ins, reverse=True):
             _page = _page[:_o] + ad_block() + "\n" + _page[_o:]
-        _f.write_text(_h[:_m.start(2)] + _page + _h[_m.end(2):], encoding="utf-8")
+        _h = _h[:_m.start(2)] + _page + _h[_m.end(2):]
+        if _f.relative_to(out).as_posix() not in _AD_NO_MID and "</body>" in _h:
+            _h = _h.replace("</body>", _AD_MORE_JS + "\n</body>", 1)
+        _f.write_text(_h, encoding="utf-8")
 # 公開ページから作業メモ（HTML のコメント <!-- … -->）を消す（2026-11-29 管理人「はよ消せや」）。
 # 「下書き」「管理人の原稿」などのメモがページのソースに残ると、作りかけのページに見えるため。src/ のメモはそのまま残る。
 # <script>・<style> の中は触らない。
