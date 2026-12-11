@@ -1,5 +1,5 @@
 # YouTube の再生リストの「一番上の動画」を調べて、ページ上部の動画を差し替える（2026-12-02 管理人）
-# GitHub Actions（.github/workflows/yt_playlist_top.yml）が1日2回（日本時間 9:00・21:00）自動で動かす。手で動かしてもよい：
+# GitHub Actions（.github/workflows/yt_playlist_top.yml）が1日11回（日本時間 8:16〜23:16、時刻はワークフローに書いてある）自動で動かす。手で動かしてもよい：
 #   python3 tools/yt_playlist_top.py            … 差し替える
 #   python3 tools/yt_playlist_top.py --check    … 調べて表示するだけ（ファイルは変えない）
 #
