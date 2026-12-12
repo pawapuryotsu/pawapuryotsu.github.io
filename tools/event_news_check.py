@@ -58,16 +58,16 @@ def page_text(url):
     parts = [text_of(t)]
     d = url.rsplit("/", 1)[0] + "/"
     subs = []
-    for h in re.findall(r'href="([^"#]+)"', t):
+    for h in re.findall(r"href=\s*[\"']([^\"'#]+)[\"']", t):
         u = urljoin(url, html.unescape(h))
         if u.startswith(d) and u.split("?")[0] != url.split("?")[0] and ".php" in u and u not in subs:
             subs.append(u)
-    for u in subs[:8]:
+    for u in subs[:12]:
         st, _ = get(u)
         parts.append(text_of(st))
-        for h in re.findall(r'href="([^"#]+)"', st):   # 報酬の「詳しい内容はこちら」など、もう1段下
+        for h in re.findall(r"href=\s*[\"']([^\"'#]+)[\"']", st):   # 報酬の「詳しい内容はこちら」など、もう1段下
             u2 = urljoin(u, html.unescape(h))
-            if u2.startswith(d) and u2 not in subs and ".php" in u2 and len(subs) < 8:
+            if u2.startswith(d) and u2 not in subs and ".php" in u2 and len(subs) < 12:
                 subs.append(u2)
                 parts.append(text_of(get(u2)[0]))
     return "\n\n".join(parts)

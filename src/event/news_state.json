@@ -168,8 +168,9 @@
   },
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/PawaChamp/overview.php": {
    "題": "チャンピオンシップス大会",
-   "扱い": "未確認",
-   "指紋": "f9d27e27f162684a"
+   "扱い": "載せている",
+   "指紋": "0fa49ce390f07a90",
+   "載せ先": "event/champ_2026/"
   },
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/help/gacha_detail25.php": {
    "題": "バリューパスポート",

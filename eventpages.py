@@ -192,6 +192,8 @@ def generate(src):
     camp = None
     for f in sorted(d.glob("*.json")):
         ev = json.loads(f.read_text(encoding="utf-8"))
+        if ev.get("kind") not in ("page", "campaigns"):   # news_state.json（お知らせの自動確認の記録）などはページではない
+            continue
         if ev.get("kind") == "campaigns":
             camp = ev
             continue
