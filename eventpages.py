@@ -48,9 +48,29 @@ def _txt(s):
     return s.replace("\n", "<br>")
 
 
+def _cell(c, nw=False):
+    """表のマス。スマホで「パワストー/ン×1」「ストアメダ/ル×1,500」のように言葉の途中で割れないようにする"""
+    import re
+    c = str(c)
+    if nw:
+        return f'<td class="nw">{_txt(c)}</td>'
+    m = re.fullmatch(r"(.+?)(×[\d,]+)", c) if "\n" not in c else None
+    if m:   # 「アイテム名」と「×数」の間でだけ折り返す（長い名前は名前の中でも折り返す）
+        name = _txt(m.group(1))
+        name = f'<span class="cp-nw">{name}</span>' if len(m.group(1)) <= 9 else name
+        return f'<td>{name}<wbr><span class="cp-nw">{_txt(m.group(2))}</span></td>'
+    if c == "所持上限まで交換可":
+        return '<td><span class="cp-nw">所持上限まで</span><wbr><span class="cp-nw">交換可</span></td>'
+    m = re.fullmatch(r"(ダイスコインを)(累計[\d,]+コイン分)(獲得する)", c)
+    if m:
+        return "<td>" + "<wbr>".join(f'<span class="cp-nw">{_txt(x)}</span>' for x in m.groups()) + "</td>"
+    return f"<td>{_txt(c)}</td>"
+
+
 def _table(t):
     head = "".join(f'<th scope="col">{_txt(h)}</th>' for h in t["head"])
-    rows = "".join("<tr>" + "".join(f"<td>{_txt(str(c))}</td>" for c in r) + "</tr>" for r in t["rows"])
+    nwc = set(t.get("nw_cols", []))
+    rows = "".join("<tr>" + "".join(_cell(c, i in nwc) for i, c in enumerate(r)) + "</tr>" for r in t["rows"])
     cls = "ev-t" + (" " + t["class"] if t.get("class") else "")
     return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 
