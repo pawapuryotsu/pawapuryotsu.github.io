@@ -310,6 +310,15 @@ def _body(g, root_icon, src_dir):
 <script type="application/json" id="gdata">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>'''
 
 
+def _list_eval(g):
+    """復刻キャラ一覧の記事の「管理人の評価」（comment と記入日だけ。キャラ単体のランクは出さない）"""
+    com = g.get("comment") or []
+    if not com:
+        return ""
+    return ('<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
+            + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>' if g.get("comment_date") else ""))
+
+
 def _list_body(g):
     """復刻キャラ一覧と排出率だけの記事（json の "list_only": true。上限開放の確率は計算しない。2026-12-12 管理人「何のキャラが復刻しているか、何%でSRなどが出るか、の部分だけ」）。
     キャラ名は検索に出しているキャラページがあればリンクする（作りかけのページへはリンクしない）"""
@@ -325,6 +334,8 @@ def _list_body(g):
 <div class="prose">
   <div class="g-info"><p class="g-meta"><span>開催期間：{_period(g["period"])}<br>
   パワストーン{g["cost"]}個で<span class="cp-nw">イベキャラ{g["pulls"]}枚、</span><span class="cp-nw">1人{g["limit"]}回まで</span></span></p></div>
+
+  {_list_eval(g)}
 
   <h2 id="rate">排出率（SR・PSRなどが出る割合）</h2>
   <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">枠</th>{"".join(f'<th scope="col">{r}</th>' for r in RS)}</tr></thead><tbody>{rows}</tbody></table></div>
