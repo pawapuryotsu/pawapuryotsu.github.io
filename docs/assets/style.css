@@ -854,3 +854,25 @@ details.se-d>.se-t{margin-top:8px}
 .cp-tbl.kc-get{width:100%;font-size:14px}
 .cp-tbl.kc-get th,.cp-tbl.kc-get td{max-width:none}
 .kc-get-note{font-size:13px;margin:4px 0 12px}
+/* イベントまとめ（/event/、2026-12-12） */
+table.ev-pd th{font-size:12px}
+table.ev-pd td{white-space:normal;font-size:14px}
+table.ev-t{font-size:14px}
+table.ev-t th{background:#33415c;color:#fff;white-space:nowrap;font-size:13px}
+table.ev-t td{border:1px solid var(--line);vertical-align:middle}
+table.ev-t th{border:1px solid #33415c}
+table.ev-t.ev-wrap1 td:first-child,table.ev-t.ev-wrap2 td:nth-child(2){white-space:normal;min-width:9em}
+.prose .ev-notes{list-style:none;padding:0;margin:0;font-size:13px;color:var(--muted)}
+.prose .ev-notes li::before{content:"※"}
+.prose .ev-c{display:flex;flex-direction:column;gap:8px}
+.prose .ev-c h2{margin-top:22px}
+.ev-src{font-size:12px;margin-top:12px}
+.ev-endmsg{margin:0;padding:8px 12px;border:1px solid #d33;color:#c00;font-weight:700;border-radius:4px}
+.ev-red{color:#d00}.ev-blue{color:#1a5fd0}
+table.ev-past td{white-space:normal;vertical-align:middle}
+table.ev-past td.ev-pn{font-weight:700}
+table.ev-past td.ev-pp{font-size:13px;width:1%;white-space:nowrap}
+table.ev-pd,table.ev-pd tbody,table.ev-pd tr,table.ev-pd th,table.ev-pd td{display:block;width:auto}
+table.ev-pd th{border-bottom:0;padding:6px 8px 2px;background:none;color:var(--muted)}
+table.ev-pd td{padding:0 8px 8px;font-weight:700}
+@media (max-width:359px){table.ev-pd td .cp-nw{white-space:normal}}

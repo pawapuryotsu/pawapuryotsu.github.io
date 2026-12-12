@@ -1,0 +1,202 @@
+# イベントまとめ（/event/<id>/・/event/campaign/・/event/past/）を src/event/*.json から作る。build.py から呼ばれる。（2026-12-12 管理人）
+# ・独立ページのイベント（ダイスチャレンジ・塔など）：src/event/<id>.json（"kind": "page"）→ /event/<id>/
+# ・それ以外のキャンペーン：src/event/campaign.json の items にまとめる → /event/campaign/「現在開催中のキャンペーン」
+# ・終わったもの：/event/past/「過去のイベント」に並べる（ガチャの「過去のガチャ」と同じ考え方）
+# 期限で自動で外れる（2026-11-22 管理人ルール）：end（日本時間、この時刻から終了扱い）を過ぎたら
+#   ・トップの「イベント」欄のカード、キャンペーンページの項目はページ内スクリプトで消える（ビルドし直さなくても消える）
+#   ・過去のイベントの表の行はページ内スクリプトで出てくる
+#   start を書いた項目（予告だけ出ているもの）は start の時刻まで出さない
+# 中身はゲーム内のお知らせに書いてある値だけを書く（推測で書かない）。公式ページへのリンクは載せない。
+import html as _h, json
+from datetime import datetime, timedelta, timezone
+
+e = _h.escape
+JST = timezone(timedelta(hours=9))
+PAST_PATH = "event/past/"
+CAMP_PATH = "event/campaign/"
+
+
+def _dt(s):
+    return datetime.fromisoformat(s).replace(tzinfo=JST) if s else None
+
+
+def _now():
+    import os
+    s = os.environ.get("BUILD_NOW_JST")   # build.py と同じ。BUILD_NOW_JST=2026-12-20T03:00 で時刻を指定して試せる
+    return datetime.fromisoformat(s).replace(tzinfo=JST) if s else datetime.now(JST)
+
+
+def _ended(x):
+    return bool(x.get("end")) and _now() >= _dt(x["end"])
+
+
+def _started(x):
+    return not x.get("start") or _now() >= _dt(x["start"])
+
+
+def _iso(s):
+    return _dt(s).isoformat()
+
+
+def _txt(s):
+    """文字の色指定：{赤:…} {青:…} {太:…}（ほかのページと同じ書き方）"""
+    import re
+    s = e(s)
+    s = re.sub(r"\{赤:(.*?)\}", r'<span class="ev-red">\1</span>', s)
+    s = re.sub(r"\{青:(.*?)\}", r'<span class="ev-blue">\1</span>', s)
+    s = re.sub(r"\{太:(.*?)\}", r"<b>\1</b>", s)
+    return s.replace("\n", "<br>")
+
+
+def _table(t):
+    head = "".join(f'<th scope="col">{_txt(h)}</th>' for h in t["head"])
+    rows = "".join("<tr>" + "".join(f"<td>{_txt(str(c))}</td>" for c in r) + "</tr>" for r in t["rows"])
+    cls = "ev-t" + (" " + t["class"] if t.get("class") else "")
+    return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+
+
+def _blocks(bs, h="h2"):
+    out = []
+    for b in bs:
+        if b.get("h"):
+            out.append(f'<{h}{" id=" + chr(34) + b["id"] + chr(34) if b.get("id") else ""}>{_txt(b["h"])}</{h}>')
+        if b.get("h3"):
+            out.append(f'<h3>{_txt(b["h3"])}</h3>')
+        for p in b.get("p", []):
+            out.append(f"<p>{_txt(p)}</p>")
+        if b.get("ul"):
+            out.append("<ul>" + "".join(f"<li>{_txt(x)}</li>" for x in b["ul"]) + "</ul>")
+        if b.get("table"):
+            out.append(_table(b["table"]))
+        if b.get("notes"):
+            out.append('<ul class="ev-notes">' + "".join(f"<li>{_txt(x)}</li>" for x in b["notes"]) + "</ul>")
+    return "\n".join(out)
+
+
+def _pd(v):
+    """「A ～ B」の A・B の途中で改行しない"""
+    if " ～ " not in v:
+        return _txt(v)
+    a, b = v.split(" ～ ", 1)
+    return f'<span class="cp-nw">{_txt(a)} ～</span><wbr> <span class="cp-nw">{_txt(b)}</span>'
+
+
+def _periods(ps):
+    rows = "".join(f'<tr><th scope="row">{e(k)}</th><td>{_pd(v)}</td></tr>' for k, v in ps)
+    return f'<div class="tablewrap"><table class="ev-pd"><tbody>{rows}</tbody></table></div>'
+
+
+SOURCE_NOTE = '<p class="muted ev-src">※ゲーム内のお知らせ（{d}時点）の内容をもとにまとめています。都合により内容や期間が変わることがあります。</p>'
+
+# ページ内スクリプト：data-eend を過ぎたら消す・data-estart まで隠す・data-eshow を過ぎたら出す。
+# 消した結果キャンペーンが1つも無くなったら「現在開催中のキャンペーンはありません」を出す（.ev-empty）。
+EV_SCRIPT = ("<script>(function(){var n=Date.now();"
+             "document.querySelectorAll('[data-eend]').forEach(function(x){if(n>=Date.parse(x.getAttribute('data-eend')))x.parentNode.removeChild(x)});"
+             "document.querySelectorAll('[data-estart]').forEach(function(x){if(n>=Date.parse(x.getAttribute('data-estart')))x.removeAttribute('hidden')});"
+             "document.querySelectorAll('[data-eshow]').forEach(function(x){if(n>=Date.parse(x.getAttribute('data-eshow')))x.removeAttribute('hidden')});"
+             "document.querySelectorAll('.ev-empty').forEach(function(x){var s=document.querySelectorAll(x.getAttribute('data-of'));"
+             "var v=0;s.forEach(function(y){if(!y.hidden)v++});if(!v)x.removeAttribute('hidden')})})();</script>")
+
+
+def _page(ev):
+    path = f'event/{ev["id"]}/'
+    meta = (f'title: {ev["seo_title"]}｜パワプロアプリ攻略ベース\n'
+            f'description: {ev["description"]}\n'
+            f"path: {path}\nnav: home\ncrumb: {ev['title']}\n")
+    toc = "".join(f'<li><a href="#{b["id"]}">{e(b["h"])}</a></li>' for b in ev["blocks"] if b.get("id"))
+    ended = f'<p class="ev-endmsg" hidden data-eshow="{_iso(ev["end"])}">このイベントは終了しました。</p>' if ev.get("end") else ""
+    body = (f'<section class="phead"><p class="eyebrow">イベント</p><h1><span class="mk"><i>{e(ev["title"])}</i></span></h1>'
+            f'<p>{_txt(ev["lead"])}</p></section>\n{ended}\n<div class="prose">\n'
+            f'<h2 id="period">開催期間</h2>\n{_periods(ev["periods"])}\n'
+            f'<nav class="toc" aria-label="このページの目次"><b>もくじ</b><ol><li><a href="#period">開催期間</a></li>{toc}</ol></nav>\n'
+            + _blocks(ev["blocks"]) + "\n" + SOURCE_NOTE.format(d=e(ev["as_of"])) + "\n</div>\n" + EV_SCRIPT + "\n")
+    return path, f"<!--\n{meta}-->\n" + body
+
+
+def _campaign_page(c):
+    items = [x for x in c["items"] if not _ended(x)]
+    meta = (f'title: 現在開催中のキャンペーンまとめ（概要・報酬）｜パワプロアプリ攻略ベース\n'
+            f'description: {c["description"]}\n'
+            f"path: {CAMP_PATH}\nnav: home\ncrumb: 現在開催中のキャンペーン\n")
+    toc, secs = [], []
+    for x in items:
+        attr = f' data-eend="{_iso(x["end"])}"' if x.get("end") else ""
+        if not _started(x):
+            attr += f' hidden data-estart="{_iso(x["start"])}"'
+        toc.append(f'<li{attr}><a href="#{x["id"]}">{e(x["title"])}</a></li>')
+        secs.append(f'<section class="ev-c"{attr}>\n<h2 id="{x["id"]}">{_txt(x["title"])}</h2>\n{_periods(x["periods"])}\n'
+                    + _blocks(x.get("blocks", []), "h3") + "\n</section>")
+    body = (f'<section class="phead"><p class="eyebrow">イベント</p><h1><span class="mk"><i>現在開催中のキャンペーン</i></span></h1>'
+            f'<p>{_txt(c["lead"])}</p></section>\n<div class="prose">\n'
+            f'<nav class="toc" aria-label="このページの目次"><b>もくじ</b><ol>{"".join(toc)}</ol></nav>\n'
+            + "\n".join(secs) + "\n"
+            '<p class="ev-empty" hidden data-of=".ev-c">現在開催中のキャンペーンは<span class="cp-nw">ありません。</span></p>\n'
+            + SOURCE_NOTE.format(d=e(c["as_of"])) + "\n</div>\n" + EV_SCRIPT + "\n")
+    return f"<!--\n{meta}-->\n" + body
+
+
+def _plabel(x):
+    return x.get("past_period") or ""
+
+
+def _past_page(rows):
+    """rows＝［(終了日時, 名前, 期間の文字, リンク先 or None, まだ期間中か)］終了日時が新しい順"""
+    shown = [r for r in rows if not r[4]]
+    noindex = not shown   # 終わったイベントが1つも無い間は検索に出さない（中身の無いページになるため）＝ページを作らない
+    meta = ("title: 過去のイベント（終了したイベント・キャンペーンまとめ）｜パワプロアプリ攻略ベース\n"
+            "description: パワプロアプリで2026年12月以降に開催された、終了したイベント・キャンペーンをまとめています。\n"
+            f"path: {PAST_PATH}\nnav: home\ncrumb: 過去のイベント\n" + ("noindex: yes\n" if noindex else ""))
+    trs = []
+    for end, name, pd, link, wait in rows:
+        attr = f' hidden data-eshow="{end.isoformat()}"' if wait else ""
+        nm = f'<a href="{{{{root}}}}{link}">{e(name)}</a>' if link else e(name)
+        trs.append(f'<tr class="ev-pr"{attr}><td class="ev-pn">{nm}</td><td class="ev-pp">{_txt(pd)}</td></tr>')
+    body = ('<section class="phead"><p class="eyebrow">イベント</p><h1><span class="mk"><i>過去のイベント</i></span></h1>'
+            '<p><span class="cp-nw">2026年12月以降に</span><span class="cp-nw">開催された、</span><span class="cp-nw">終了したイベント・</span><span class="cp-nw">キャンペーンを</span>'
+            '<span class="cp-nw">まとめています。</span></p></section>\n<div class="prose">\n'
+            '<div class="tablewrap"><table class="ev-past"><thead><tr><th>イベント・キャンペーン</th><th>期間</th></tr></thead><tbody>\n'
+            + "\n".join(trs) + "\n</tbody></table></div>\n"
+            '<p class="ev-empty" hidden data-of=".ev-pr">まだ終了したイベントは<span class="cp-nw">ありません。</span></p>\n'
+            '<p class="muted">独立したページのあるイベントは、名前を押すとそのページを開きます。</p>\n</div>\n' + EV_SCRIPT + "\n")
+    return not noindex, f"<!--\n{meta}-->\n" + body
+
+
+def generate(src):
+    """戻り値：(ページの一覧, トップ「イベント」欄のカードのHTML)"""
+    d = src / "event"
+    if not d.exists():
+        return [], ""
+    pages, cards, past = [], [], []
+    camp = None
+    for f in sorted(d.glob("*.json")):
+        ev = json.loads(f.read_text(encoding="utf-8"))
+        if ev.get("kind") == "campaigns":
+            camp = ev
+            continue
+        path, page = _page(ev)
+        pages.append(page)
+        end = _dt(ev.get("end"))
+        if end:
+            past.append((end, ev["title"], ev["past_period"], path, not _ended(ev)))
+        if not _ended(ev):
+            attr = f' data-eend="{end.isoformat()}"' if end else ""
+            cards.append((ev.get("order", 50), f'<a class="scard ecard"{attr} href="{{{{root}}}}{path}">'
+                                               f'<h3>{ev["card_title"]}</h3><p>{ev["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
+    if camp:
+        pages.append(_campaign_page(camp))
+        for x in camp["items"]:
+            if x.get("end"):
+                past.append((_dt(x["end"]), x["title"], x["past_period"], None, not _ended(x)))
+        cards.append((camp.get("order", 90), f'<a class="scard" href="{{{{root}}}}{CAMP_PATH}"><h3><span class="cp-nw">現在開催中の</span><span class="cp-nw">キャンペーン</span></h3>'
+                                             f'<p>{camp["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
+    past.sort(key=lambda r: (r[0], r[1]), reverse=True)
+    past_ok, past_page = _past_page(past)
+    pages.append(past_page)
+    cards.sort(key=lambda c: c[0])
+    html = [c for _, c in cards]
+    if past_ok:   # 検索に出すページから作りかけ（noindex）ページへはリンクしない（2026-11-29 管理人）
+        html.append(f'<a class="scard" href="{{{{root}}}}{PAST_PATH}"><h3>過去のイベント</h3><p>終了したイベント・キャンペーンを<span class="cp-nw">まとめています。</span></p><span class="go" aria-hidden="true">→</span></a>')
+    if any("data-eend" in c for c in html):
+        html.append("<script>(function(){var n=Date.now();document.querySelectorAll('.ecard[data-eend]').forEach(function(x){"
+                    "if(n>=Date.parse(x.getAttribute('data-eend')))x.parentNode.removeChild(x)})})();</script>")
+    return pages, "\n  ".join(html)
