@@ -431,6 +431,15 @@ for meta, body in _parsed:
         rep["deck_month_" + _k] = f"【{int(max(_dates)[5:7])}月最新】" if _dates else ""
     for _k, _r in charpages._RANKING.get("ranking", {}).items():
         rep["rk_date_" + _k] = f'<span class="cp-nw">【評価日</span><span class="cp-nw">{_r["評価日"]}】</span>' if _r.get("評価日") else ""
+    # 過去のランキングまとめ（/ranking/past/）：<div class="... rk-newest"> の中のカードを、{{rk_date_○○}} の評価日が新しい順（左・先頭が最新）に自動で並べる（2026-12-12 管理人）
+    def _rk_newest(m):
+        _rk = charpages._RANKING.get("ranking", {})
+        def _d(line):
+            k = re.search(r"\{\{rk_date_(\w+)\}\}", line)
+            return (_rk.get(k.group(1), {}).get("評価日") or "") if k else ""
+        lines = [l for l in m.group(2).split("\n") if l.strip()]
+        return m.group(1) + "\n".join(sorted(lines, key=_d, reverse=True)) + "\n" + m.group(3)
+    body = re.sub(r'(<div class="[^"]*\brk-newest\b[^"]*">\n)(.*?)\n?(</div>)', _rk_newest, body, flags=re.S)
     if meta.get("school") in DECKS:
         body = body.replace('<p class="muted">読み込み中…</p>', static_decks(meta["school"]))
         # deck.js がキャラ名をキャラページへのリンクにするための表（キャラ名→ページ）
