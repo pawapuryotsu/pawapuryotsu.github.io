@@ -86,6 +86,8 @@ def _blocks(bs, h="h2"):
             out.append(f"<p>{_txt(p)}</p>")
         if b.get("ul"):
             out.append("<ul>" + "".join(f"<li>{_txt(x)}</li>" for x in b["ul"]) + "</ul>")
+        for p in b.get("p2", []):   # 箇条書きの後に続ける文
+            out.append(f"<p>{_txt(p)}</p>")
         if b.get("table"):
             out.append(_table(b["table"]))
         if b.get("notes"):
