@@ -68,8 +68,8 @@ def _cell(c, nw=False):
 
 
 def _table(t):
-    head = "".join(f'<th scope="col">{_txt(h)}</th>' for h in t["head"])
     nwc = set(t.get("nw_cols", []))
+    head = "".join(f'<th scope="col"{' class="nw"' if i in nwc else ""}>{_txt(h)}</th>' for i, h in enumerate(t["head"]))
     rows = "".join("<tr>" + "".join(_cell(c, i in nwc) for i, c in enumerate(r)) + "</tr>" for r in t["rows"])
     cls = "ev-t" + (" " + t["class"] if t.get("class") else "")
     return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
@@ -78,6 +78,11 @@ def _table(t):
 def _blocks(bs, h="h2"):
     out = []
     for b in bs:
+        if b.get("details"):   # 開閉ボタン（中に blocks を入れる。長い表を格納する時用）
+            d = b["details"]
+            out.append(f'<details class="rs-old ev-det"><summary>{_txt(d["summary"])}</summary><div class="rs-old-in">'
+                       + _blocks(d["blocks"], h) + "</div></details>")
+            continue
         if b.get("h"):
             out.append(f'<{h}{" id=" + chr(34) + b["id"] + chr(34) if b.get("id") else ""}>{_txt(b["h"])}</{h}>')
         if b.get("h3"):

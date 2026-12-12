@@ -862,7 +862,8 @@ table.ev-t th{background:#33415c;color:#fff;font-size:13px}
 table.ev-t td{border:1px solid var(--line);vertical-align:middle}
 table.ev-t th{border:1px solid #33415c}
 table.ev-t td,table.ev-t th{white-space:normal}
-table.ev-t td.nw{white-space:nowrap}
+table.ev-t td.nw,table.ev-t th.nw{white-space:nowrap}
+.prose details.ev-det{margin:8px 0}
 @media (max-width:400px){table.ev-t{font-size:13px}table.ev-t td{padding:5px 4px}}
 table.ev-t td{padding:6px}
 .prose .ev-notes{list-style:none;padding:0;margin:0;font-size:13px;color:var(--muted)}
