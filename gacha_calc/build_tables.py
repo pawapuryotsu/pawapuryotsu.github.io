@@ -144,7 +144,8 @@ def main():
     vpx = (vpf < 1).astype(np.float32)
     tdir = root / "src" / "assets" / "gacha_t"
     tdir.mkdir(exist_ok=True)
-    files = sorted(p for p in (root / "src" / "gacha").glob("*.json") if not p.name.endswith(".tables.json"))
+    files = sorted(p for p in (root / "src" / "gacha").glob("*.json") if not p.name.endswith(".tables.json")
+                   and not json.loads(p.read_text(encoding="utf-8")).get("list_only"))   # 復刻キャラ一覧と排出率だけの記事（"list_only"）は計算しない
     for f in files:   # 出現率アップキャラが2人のガチャは「2人とも」の表も作る（gacha_calc/both.py）
         g = json.loads(f.read_text(encoding="utf-8"))
         if len(g.get("charas") or []) == 2:

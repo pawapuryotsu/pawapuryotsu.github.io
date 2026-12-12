@@ -504,6 +504,7 @@ details.g-old>summary.g-h{display:block;padding:0;margin:0;font-weight:700}detai
 .g-note{background:var(--clay-soft);border-radius:6px;padding:10px 14px;margin:12px 0;font-size:14px}.g-note ul{margin:4px 0 0;padding-left:1.2em}.g-note li{margin:2px 0}
 .g-info{background:var(--accent-soft);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin:0 0 20px}.g-info>p{margin:6px 0}
 .g-meta{display:flex;gap:10px;align-items:center;font-size:14px}.g-meta img{flex:none;border-radius:6px}
+.g-rv{list-style:none;padding:0;margin:8px 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}.g-rv li{margin:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;line-height:1.4;background:#fff}@media(min-width:760px){.g-rv{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .g-goal{display:flex;gap:8px;margin:8px 0}.g-goal button{flex:1;padding:9px 4px;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--accent);border-radius:6px;background:#fff;color:var(--accent);cursor:pointer}
 .g-goal button[aria-pressed=true]{background:var(--accent);color:#fff}
 .g-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.g-stat div{background:var(--accent-soft);border-radius:6px;padding:8px 4px;text-align:center;font-size:13px}

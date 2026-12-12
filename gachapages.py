@@ -310,6 +310,34 @@ def _body(g, root_icon, src_dir):
 <script type="application/json" id="gdata">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>'''
 
 
+def _list_body(g):
+    """復刻キャラ一覧と排出率だけの記事（json の "list_only": true。上限開放の確率は計算しない。2026-12-12 管理人「何のキャラが復刻しているか、何%でSRなどが出るか、の部分だけ」）。
+    キャラ名は検索に出しているキャラページがあればリンクする（作りかけのページへはリンクしない）"""
+    rows = "".join(f'<tr><td class="g-l">{e(x["label"])}<br><small><span class="cp-nw">{x["n"]}枚</span></small></td>'
+                   + "".join(f'<td>{_pct(x["rarity"][r]) if r in x["rarity"] else "—"}</td>' for r in RS) + "</tr>" for x in g["slots"])
+    n = len(g["revival_chars"])
+    def li(nm):
+        p = charpages.CHAR_PATHS.get(nm)
+        return f'<li><a href="{{{{root}}}}{p}">{_name_html(nm)}</a></li>' if p else f"<li>{_name_html(nm)}</li>"
+    lis = "".join(li(nm) for nm in g["revival_chars"])
+    h1 = "".join(f"<i>{e(x)}</i>" for x in g["chara"].split(" ")) + " <i>は引くべき？</i>"
+    return f'''<section class="phead"><p class="eyebrow">ガチャ</p><h1><span class="mk">{h1}</span></h1><p>{e(g["chara"])}で<span class="cp-nw">復刻している{n}人の一覧と、</span><span class="cp-nw">SR・PSRなどが出る割合（排出率）を</span><span class="cp-nw">まとめました。</span></p></section>
+<div class="prose">
+  <div class="g-info"><p class="g-meta"><span>開催期間：{_period(g["period"])}<br>
+  パワストーン{g["cost"]}個で<span class="cp-nw">イベキャラ{g["pulls"]}枚、</span><span class="cp-nw">1人{g["limit"]}回まで</span></span></p></div>
+
+  <h2 id="rate">排出率（SR・PSRなどが出る割合）</h2>
+  <div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">枠</th>{"".join(f'<th scope="col">{r}</th>' for r in RS)}</tr></thead><tbody>{rows}</tbody></table></div>
+  <p>1回引くと、<b>SRが必ず9枚</b>と、残りの1枚が上の割合で出ます。どの枠も、そのレアリティの中で{n}人とも<span class="cp-nw">同じ割合で出ます。</span></p>
+
+  <h2 id="chars">復刻キャラ一覧（{n}人）</h2>
+  <p>このガチャから出るのは、次の{n}人だけです（レアリティは{e(g["rarities"])}）。</p>
+  <ul class="g-rv">{lis}</ul>
+  <p>この{n}人は、ガチャ期間中はノーマルガチャ・ミキサーガチャ・各種ガチャ券・サクセスの宝箱からも出るようになります。通常のレアガチャからは出ません。</p>
+</div>
+'''
+
+
 def generate(src):
     pages, cards, past_rows = [], [], []
     _load_fixed(src)
@@ -317,6 +345,24 @@ def generate(src):
         if f.name.endswith(".tables.json"):
             continue
         g = json.loads(f.read_text(encoding="utf-8"))
+        if g.get("list_only"):   # 復刻キャラ一覧と排出率だけの記事（2026-12-12 管理人）
+            path = f'gacha/{g["id"]}/'
+            cn = g.get("card_name", g["chara"])
+            meta = (f'title: {g["chara"]}は引くべき？復刻キャラ一覧と排出率｜パワプロアプリ攻略ベース\n'
+                    f'description: {g["chara"]}は引くべき？復刻している{len(g["revival_chars"])}人のイベキャラ一覧と、SR・PSRなどが出る割合（排出率）をまとめています。\n'
+                    f"path: {path}\nnav: home\ncrumb: {cn}\n"
+                    f"og_title: {g['chara']}は引くべき？\nrecent_title: {g['chara']}は引くべき？\n")
+            pages.append(f"<!--\n{meta}-->\n" + _list_body(g))
+            end = _end_dt(g)
+            gend = f' data-gend="{end.isoformat()}"' if end and not _ended(g) else ""
+            cards.append((g["id"], _ended(g), f'<a class="scard gcard"{gend} href="{{{{root}}}}{path}"><span class="tag p">{e(cn)}</span>'
+                          f'<h3><span class="cp-nw">{e(cn)}は</span><span class="cp-nw">引くべき？</span></h3>'
+                          f'<p>復刻キャラ一覧と<span class="cp-nw">排出率。</span></p><span class="go" aria-hidden="true">→</span></a>'))
+            if _ended(g):
+                past_rows.append((end, g, path, False))
+            elif end and "past" not in g:
+                past_rows.append((end, g, path, True))
+            continue
         def load(stem):
             tf = f.parent / (stem + ".tables.json")
             if not tf.exists():
