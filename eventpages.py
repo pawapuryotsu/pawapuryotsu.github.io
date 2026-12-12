@@ -224,7 +224,8 @@ def generate(src):
         if not _ended(ev):
             attr = f' data-eend="{end.isoformat()}"' if end else ""
             cards.append((ev.get("order", 50), f'<a class="scard ecard"{attr} href="{{{{root}}}}{path}">'
-                                               f'<h3>{ev["card_title"]}</h3><p>{ev["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
+                                               + (f'<span class="th"><img src="{{{{root}}}}{ev["card_img"]}" alt="" loading="lazy"></span>' if ev.get("card_img") else "")
+                                               + f'<h3>{ev["card_title"]}</h3><p>{ev["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
     if camp:
         pages.append(_campaign_page(camp))
         for x in camp["items"]:
