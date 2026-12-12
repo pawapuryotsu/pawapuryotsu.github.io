@@ -87,6 +87,17 @@ def check_content(path, h, src):
     for pat, why in RULES:
         for m in set(re.findall(pat, h)):
             ng.append(f"表記ルール：{why}（{m if isinstance(m, str) else m[0]}）")
+    # 内容の重複：同じ期間（年月を含むマス）が、開催期間の枠（ev-pd）と別の表の両方に出ていないか
+    #（2026-12-12 管理人の指摘：チャンピオンシップス大会で「開催期間」と「日程」の表が被り、開催期間が中途半端だった）
+    pd_cells, other_cells = set(), set()
+    for attrs, tb in re.findall(r"<table([^>]*)>(.*?)</table>", h, re.S):
+        dst = pd_cells if "ev-pd" in attrs else other_cells
+        for c in re.findall(r"<td[^>]*>(.*?)</td>", tb, re.S):
+            t = norm(text_of(c))
+            if re.search(r"\d+月", t) and len(t) >= 8:
+                dst.add(t)
+    for t in sorted(pd_cells & other_cells):
+        ng.append(f"内容の重複：同じ期間が開催期間と別の表の両方にあります（{t}）。どちらか1か所にまとめる")
     # 元の資料との照合：表のマスと、本文の「×数」「日付」が資料にあるか
     if src:
         sn = norm(src)

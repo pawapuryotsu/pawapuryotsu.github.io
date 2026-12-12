@@ -7,7 +7,7 @@
 #   ・過去のイベントの表の行はページ内スクリプトで出てくる
 #   start を書いた項目（予告だけ出ているもの）は start の時刻まで出さない
 # 中身はゲーム内のお知らせに書いてある値だけを書く（推測で書かない）。公式ページへのリンクは載せない。
-import html as _h, json
+import html as _h, json, re
 from datetime import datetime, timedelta, timezone
 
 e = _h.escape
@@ -70,7 +70,20 @@ def _cell(c, nw=False):
 def _table(t):
     nwc = set(t.get("nw_cols", []))
     head = "".join(f'<th scope="col"{' class="nw"' if i in nwc else ""}>{_txt(h)}</th>' for i, h in enumerate(t["head"]))
-    rows = "".join("<tr>" + "".join(_cell(c, i in nwc) for i, c in enumerate(r)) + "</tr>" for r in t["rows"])
+    wdc = set(t.get("word_cols", []))   # 空白で区切った語の途中では改行しない列（「リアタイカップ 1stシリーズ」など）
+
+    def cell(i, c):
+        if i in wdc and " " in c:
+            def word(w):   # 「2026年12月14日（月）」は曜日の前でだけ改行してよい（狭い画面用）
+                return "<wbr>".join(f'<span class="cp-nw">{_txt(x)}</span>' for x in re.split(r"(?<=\d日)(?=（)", w) if x)
+            def words(x):
+                return "<wbr> ".join(word(w) for w in x.split(" "))
+            if " ～ " in c:   # 期間は「開始 ～」と「終了」を別の行にする
+                a, b = c.split(" ～ ", 1)
+                return f"<td>{words(a)} ～<br>{words(b)}</td>"
+            return f"<td>{words(c)}</td>"
+        return _cell(c, i in nwc)
+    rows = "".join("<tr>" + "".join(cell(i, c) for i, c in enumerate(r)) + "</tr>" for r in t["rows"])
     cls = "ev-t" + (" " + t["class"] if t.get("class") else "")
     return f'<div class="tablewrap"><table class="{cls}"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
 
@@ -134,8 +147,9 @@ def _page(ev):
     ended = f'<p class="ev-endmsg" hidden data-eshow="{_iso(ev["end"])}">このイベントは終了しました。</p>' if ev.get("end") else ""
     body = (f'<section class="phead"><p class="eyebrow">イベント</p><h1><span class="mk"><i>{e(ev["title"])}</i></span></h1>'
             f'<p>{_txt(ev["lead"])}</p></section>\n{ended}\n<div class="prose">\n'
-            f'<h2 id="period">開催期間</h2>\n{_periods(ev["periods"])}\n'
-            f'<nav class="toc" aria-label="このページの目次"><b>もくじ</b><ol><li><a href="#period">開催期間</a></li>{toc}</ol></nav>\n'
+            + (f'<h2 id="period">開催期間</h2>\n{_periods(ev["periods"])}\n' if ev.get("periods") else "")
+            + f'<nav class="toc" aria-label="このページの目次"><b>もくじ</b><ol>'
+            + ('<li><a href="#period">開催期間</a></li>' if ev.get("periods") else "") + f'{toc}</ol></nav>\n'
             + _blocks(ev["blocks"]) + "\n" + SOURCE_NOTE.format(d=e(ev["as_of"])) + "\n</div>\n" + EV_SCRIPT + "\n")
     return path, f"<!--\n{meta}-->\n" + body
 
