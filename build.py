@@ -193,10 +193,12 @@ import charpages
 _char_pages = charpages.generate(chars, src, DECKS)  # キャラページ（noindex は config「検索に出さないページ」と準備中のキャラだけ）
 import gachapages
 _gacha_pages, _gacha_cards = gachapages.generate(src)  # ガチャ記事（src/gacha/*.json）とトップの「ガチャ」欄のカード
+import eventpages
+_event_pages, _event_cards = eventpages.generate(src)  # イベントまとめ（src/event/*.json、2026-12-12 管理人）とトップの「イベント」欄のカード
 (out / "img" / "chars").mkdir(exist_ok=True)
 for _f, _dst in charpages.ICON_COPIES:                # 一覧に出すキャラのアイコン（130x130）
     shutil.copy(_f, out / _dst)
-_all_pages = [p.read_text(encoding="utf-8") for p in sorted((src / "pages").glob("*.html"))] + _char_pages + _gacha_pages
+_all_pages = [p.read_text(encoding="utf-8") for p in sorted((src / "pages").glob("*.html"))] + _char_pages + _gacha_pages + _event_pages
 _parsed = []
 for text in _all_pages:
     meta_txt, body = re.match(r"<!--(.*?)-->\n(.*)", text, re.S).groups()
@@ -421,7 +423,7 @@ for meta, body in _parsed:
     rep = {"title": meta["title"], "description": meta["description"], "canonical": f"{SITE_URL}/{path}",
            "robots": '<meta name="robots" content="noindex">' if noindex else "", "adsense_head": "" if (noindex or path in NO_AD_PAGES) else adsense_head(),
            "analytics_note": analytics_note(), "head_extra": ga_head() + '<meta name="google-site-verification" content="ZgxID967oum-2Mm1F5BCX9gvQE_vNl2ZDbXXWfyYP10" />', "nav": nav, "scripts": scripts, "operator": OPERATOR, "operator_intro": OPERATOR_INTRO,
-           "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": "", "gacha_cards": _gacha_cards, "pawaque_cards": pq_cards(with_img=True), "chars_new_icons": charpages.TOP_NEW_ICONS, "pawaque_tips_cards": pq_cards(True),
+           "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": "", "gacha_cards": _gacha_cards, "event_cards": _event_cards, "pawaque_cards": pq_cards(with_img=True), "chars_new_icons": charpages.TOP_NEW_ICONS, "pawaque_tips_cards": pq_cards(True),
            "og_image": og_image(meta, path)}
     # トップのランキングカードの評価日は、ランキングページ（src/ranking/ranking.json）の評価日を自動で使う（管理人指示 2026-11-10）。{{rk_date_roman}} など
     for _k, _d in DECKS.items():   # デッキページの title の「○選」（デッキの数。自動）
