@@ -1,0 +1,196 @@
+{
+ "_説明": "公式お知らせの自動確認（tools/event_news_check.py）の記録。キー＝お知らせのURL。扱い：載せている（中身が変わったら知らせる・載せ先にページ/キャンペーンのid）、載せない（ガチャ記事・ショップ・グッズなど。変化は見ない）、未確認（新しく出たもの。載せるか決めたら書き換える）。指紋＝本文の指紋（変わったか見る用）。",
+ "お知らせ": {
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/developletter/letter2_iwhDu-qc33.php": {
+   "題": "パワプロアプリ　開発レター～vol.2～",
+   "扱い": "載せない",
+   "指紋": "c3e5b2d787a61aa5"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1210_Gacha_D-q96Nq4K.php": {
+   "題": "祝賀会　12周年記念　[闘争本能]キリル・フォスター　デビューガチャ",
+   "扱い": "載せない",
+   "指紋": "caa272ba0e27332f"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12423": {
+   "題": "12周年の大感謝!!【期間中1回限り】PSR変換応援パック 5000円で販売！",
+   "扱い": "載せない",
+   "指紋": "b6ba2a13fc613a18"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12422": {
+   "題": "12周年記念セール!!【期間中1回限り】パワストーン78個 3600円で販売！",
+   "扱い": "載せない",
+   "指紋": "59b13c2b708b7a62"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12427": {
+   "題": "覚醒応援!!【お一人様各種5回限り】覚醒応援パック4商品を販売！",
+   "扱い": "載せない",
+   "指紋": "0780f52a97b426be"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/campaign_ppc/12th/campaign_kEtB3y4-EN.php": {
+   "題": "「12周年記念オリジナルスタジャン」発売決定！",
+   "扱い": "載せない",
+   "指紋": "7a92379015bebfbe"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1210_Gacha_Z3mcwL-J5.php": {
+   "題": "12周年記念　パワプロサンクスガチャ",
+   "扱い": "載せない",
+   "指紋": "b4ec273eb4fbc5e7"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/campaign_gachastmp/12th/campaign_yU8J393-hY.php": {
+   "題": "12周年記念ガチャスタンプ",
+   "扱い": "載せている",
+   "指紋": "5e6d3524c9b31c38",
+   "載せ先": "event/campaign/#gacha_stamp"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12447": {
+   "題": "機能改修のお知らせ（Ver12.0.5）",
+   "扱い": "載せない",
+   "指紋": "163157b12472461b"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/12th_anniversary/pawerful/campaign_T5FZRrFpap.php": {
+   "題": "【パワフル感謝祭】12周年キャンペーン 開催中！",
+   "扱い": "載せている",
+   "指紋": "d2b9fab158ac5b66",
+   "載せ先": "event/campaign/（12周年記念キャンペーンの各項目）"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/campaign_dice/campaign_dice.php": {
+   "題": "「12周年記念ダイスチャレンジ」 開催中！",
+   "扱い": "載せている",
+   "指紋": "2bd45df77542c41c",
+   "載せ先": "event/dice_12th/"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/campaign_success/23/campaign_ZS4WkMa-fF.php": {
+   "題": "サクセス応援キャンペーン開催中！",
+   "扱い": "載せている",
+   "指紋": "6bdcc480a00c4a9a",
+   "載せ先": "event/campaign/#success_login・#success_shop"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/evolve_list.php": {
+   "題": "覚醒可能イベキャラリスト",
+   "扱い": "載せない",
+   "指紋": "cde5e57747983de9"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1204_Gacha_K-mVvY86D.php": {
+   "題": "ループガチャ　クリスマス記念’26　[サンタ]神良　美砂　デビュー",
+   "扱い": "載せない",
+   "指紋": "89daae596a3f3fd3"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1126_Gacha_f9a8MpD-R.php": {
+   "題": "ループガチャ　古書館高校デビュー",
+   "扱い": "載せない",
+   "指紋": "97426db1e32ebe47"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_rtm/26win/rank_26win_overview_cpU6hSPw.php": {
+   "題": "リアルタイム対戦　段位戦「冬ノ弐」　開催！",
+   "扱い": "載せている",
+   "指紋": "9c249a88e35aafa7",
+   "載せ先": "event/campaign/#dan_fuyu2"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_hasya/overview.php": {
+   "題": "「12周年の塔」イベント開催中！",
+   "扱い": "載せている",
+   "指紋": "ccb8aec8ddc2d0af",
+   "載せ先": "event/tower_12th/"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_1126_Koshokan/overview_L9UbQ2XCxH.php": {
+   "題": "新シナリオ「古書館高校編」配信!!",
+   "扱い": "載せない",
+   "指紋": "60eeec743780e803"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/piece_list.php": {
+   "題": "現在のピース情報",
+   "扱い": "載せない",
+   "指紋": "14ad674aba7458d3"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12298": {
+   "題": "「リアタイカップ 2nd」　近日開催！",
+   "扱い": "載せている",
+   "指紋": "75e89424947f609f",
+   "載せ先": "event/campaign/#riatai_cup2"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_1126_Koshokan/comic_L9UbQ2XCxH.php": {
+   "題": "｢古書館高校｣4コマ公開中！",
+   "扱い": "載せない",
+   "指紋": "0ed8be1eab0b568b"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/campaign_highscore/05/campaign_vK6zhF-2Cu.php": {
+   "題": "ハイスコアチャレンジ①開催中！",
+   "扱い": "載せている",
+   "指紋": "028d0798cdba9b2a",
+   "載せ先": "event/campaign/#highscore1"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12432": {
+   "題": "野手育成応援キャンペーン開催中！",
+   "扱い": "載せている",
+   "指紋": "7da4bc5845d8fe07",
+   "載せ先": "event/campaign/#batter_support"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_1126_Koshokan/movie_L9UbQ2XCxH.php": {
+   "題": "パーちゃんワーちゃんの「古書館高校」解説動画 公開中！",
+   "扱い": "載せない",
+   "指紋": "ec77d7925bc400c7"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12317": {
+   "題": "パワプロアプリ　開発レター～vol.1～",
+   "扱い": "載せない",
+   "指紋": "81631c57018e0cc1"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12232": {
+   "題": "12周年記念！ファンアート選手権　選考中！",
+   "扱い": "載せない",
+   "指紋": "c34359c76509e76b"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_0917_Gacha_r7-wU4nA.php": {
+   "題": "ループガチャ　ロマン開花學園",
+   "扱い": "載せない",
+   "指紋": "653b0bac65e7eb03"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_0730_Roman/comic_M3bmpwaDkM.php": {
+   "題": "｢ロマン開花學園｣4コマ公開中！",
+   "扱い": "載せない",
+   "指紋": "9b7783437de8bf1b"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_0730_Roman/overview_M3bmpwaDkM.php": {
+   "題": "新シナリオ「ロマン開花學園編」配信!!",
+   "扱い": "載せない",
+   "指紋": "9e701f8eb283a77e"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/campaign_pitcher/01/campaign_4HjvA-7QBa.php": {
+   "題": "投手育成応援キャンペーン開催中！",
+   "扱い": "載せている",
+   "指紋": "1479677c6adf5712",
+   "載せ先": "event/campaign/#pitcher_support"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_0730_Roman/movie_M3bmpwaDkM.php": {
+   "題": "パーちゃんワーちゃんの「ロマン開花學園」解説動画 公開中！",
+   "扱い": "載せない",
+   "指紋": "5d6e4f5f8adfd834"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/PawaChamp/overview.php": {
+   "題": "チャンピオンシップス大会",
+   "扱い": "載せている",
+   "指紋": "0fa49ce390f07a90",
+   "載せ先": "event/champ_2026/"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/help/gacha_detail25.php": {
+   "題": "バリューパスポート",
+   "扱い": "載せない",
+   "指紋": "bc148a0506745c1d"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=5207": {
+   "題": "はじめて応援パック",
+   "扱い": "載せない",
+   "指紋": "2d7805e456421f15"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=8157": {
+   "題": "「パワプロ」シリーズ初のWEBアニメ化‼",
+   "扱い": "載せない",
+   "指紋": "91f408e7163ed99d"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=39": {
+   "題": "「チャレンジ」を達成してアイテムをGETしよう！！",
+   "扱い": "載せない",
+   "指紋": "5fc6de236cd019a2"
+  }
+ }
+}

@@ -845,6 +845,7 @@ details.se-d>.se-t{margin-top:8px}
 /* カードの上の画像（トップのランキング・パワクエ欄など、2026-12-04） */
 .hg .scard .th{display:block;width:100%;max-width:200px;aspect-ratio:16/9;margin:0 auto 2px}
 .hg .scard .th img{display:block;width:100%;height:100%;object-fit:contain;border-radius:4px}
+.hg .scard.ecard .th{overflow:hidden}
 /* 神前試合まとめ：隠し契約書まとめ（2026-12-05） */
 
 .prose .sz-hidden li{margin-bottom:14px}
@@ -854,3 +855,31 @@ details.se-d>.se-t{margin-top:8px}
 .cp-tbl.kc-get{width:100%;font-size:14px}
 .cp-tbl.kc-get th,.cp-tbl.kc-get td{max-width:none}
 .kc-get-note{font-size:13px;margin:4px 0 12px}
+/* イベントまとめ（/event/、2026-12-12） */
+table.ev-pd th{font-size:12px}
+table.ev-pd td{white-space:normal;font-size:14px}
+table.ev-t{font-size:14px}
+table.ev-t th{background:#33415c;color:#fff;font-size:13px}
+table.ev-t td{border:1px solid var(--line);vertical-align:middle}
+table.ev-t th{border:1px solid #33415c}
+table.ev-t td,table.ev-t th{white-space:normal}
+table.ev-t td.nw,table.ev-t th.nw{white-space:nowrap}
+.prose details.ev-det{margin:8px 0}
+table.ev-t td{padding:6px}
+@media (max-width:400px){table.ev-t{font-size:13px}table.ev-t td{padding:5px 4px}}
+.prose .ev-notes{list-style:none;padding:0;margin:0;font-size:13px;color:var(--muted)}
+.prose .ev-notes li::before{content:"※"}
+.prose .ev-c{display:flex;flex-direction:column;gap:8px}
+.prose .ev-c h2{margin-top:22px}
+.ev-src{font-size:12px;margin-top:12px}
+.ev-endmsg{margin:0;padding:8px 12px;border:1px solid #d33;color:#c00;font-weight:700;border-radius:4px}
+.ev-red{color:#d00}.ev-blue{color:#1a5fd0}
+table.ev-past td{white-space:normal;vertical-align:middle}
+table.ev-past td.ev-pn{font-weight:700}
+table.ev-past td.ev-pp{font-size:13px;width:1%;white-space:nowrap}
+table.ev-pd,table.ev-pd tbody,table.ev-pd tr,table.ev-pd th,table.ev-pd td{display:block;width:auto}
+table.ev-pd th{border-bottom:0;padding:6px 8px 2px;background:none;color:var(--muted)}
+table.ev-pd td{padding:0 8px 8px;font-weight:700}
+@media (max-width:359px){table.ev-pd td .cp-nw{white-space:normal}}
+@media (max-width:340px){table.ev-t{font-size:12px}table.ev-t th{font-size:11px}table.ev-t td{padding:4px 3px}}
+.prose .ev-c[hidden],.ev-pr[hidden],.ev-endmsg[hidden],.ev-empty[hidden]{display:none}
