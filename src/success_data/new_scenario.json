@@ -89,6 +89,14 @@
       "表示名": "立ち回り<span class=\"cp-nw\">解説</span>"
     },
     {
+      "キー": "ura_rule",
+      "名前": "指南書の裏ルール",
+      "説明": "",
+      "画像": "img/success/koshokan_book/shinchin.jpg",
+      "準備OK": false,
+      "表示名": "指南書の<span class=\"cp-nw\">裏ルール</span>"
+    },
+    {
       "キー": "decks",
       "名前": "おすすめデッキ",
       "表示名": "おすすめ<span class=\"cp-nw\">デッキ</span>",
