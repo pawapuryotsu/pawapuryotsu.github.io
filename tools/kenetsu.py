@@ -44,7 +44,8 @@ def text_of(h):
 
 
 def norm(s):
-    """照合用：空白を除き、書き方のゆれ（3時00分→3:00、半角かっこ→全角かっこ）をそろえる"""
+    """照合用：空白を除き、書き方のゆれ（3時00分→3:00、半角かっこ→全角かっこ、全角数字→半角数字）をそろえる"""
+    s = s.translate(str.maketrans("０１２３４５６７８９", "0123456789"))   # 公式の「第１話」とサイトの「第1話」（英数字は半角のルール）を同じ扱いに
     s = re.sub(r"(\d+)時(\d+)分", r"\1:\2", s).replace("(", "（").replace(")", "）")
     s = re.sub(r"(?<![\d,])0(\d)(?=[月日])", r"\1", s)   # 07月21日 → 7月21日
     return re.sub(r"\s", "", s)
@@ -52,7 +53,9 @@ def norm(s):
 
 def cells(h):
     out = []
-    for tb in re.findall(r"<table[^>]*>(.*?)</table>", h, re.S):
+    for attr, tb in re.findall(r"<table([^>]*)>(.*?)</table>", h, re.S):
+        if "ev-calc" in attr:   # 公式の値を足し算して作った表（報酬の累計など）は元資料に無い数なので照合しない。足し算は作る時に確認する
+            continue
         for c in re.findall(r"<td[^>]*>(.*?)</td>", tb, re.S):   # 見出し（th）は自分で付けた言葉なので照合しない
             out.append(text_of(c).strip())
     return out

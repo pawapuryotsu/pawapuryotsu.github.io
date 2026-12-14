@@ -83,7 +83,7 @@
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_rtm/26win/rank_26win_overview_cpU6hSPw.php": {
    "題": "リアルタイム対戦　段位戦「冬ノ弐」　開催！",
    "扱い": "載せている",
-   "指紋": "9c249a88e35aafa7",
+   "指紋": "e5d285c03feb61c7",
    "載せ先": "event/campaign/#dan_fuyu2"
   },
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_hasya/overview.php": {
@@ -101,12 +101,6 @@
    "題": "現在のピース情報",
    "扱い": "載せない",
    "指紋": "14ad674aba7458d3"
-  },
-  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12298": {
-   "題": "「リアタイカップ 2nd」　近日開催！",
-   "扱い": "載せている",
-   "指紋": "75e89424947f609f",
-   "載せ先": "event/campaign/#riatai_cup2"
   },
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/success_guide/2026_1126_Koshokan/comic_L9UbQ2XCxH.php": {
    "題": "｢古書館高校｣4コマ公開中！",
@@ -191,6 +185,18 @@
    "題": "「チャレンジ」を達成してアイテムをGETしよう！！",
    "扱い": "載せない",
    "指紋": "5fc6de236cd019a2"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_sugoroku/event_sugoroku.php": {
+   "題": "「さいころパレード 12周年編」開催中！",
+   "扱い": "載せている",
+   "指紋": "8295aa955efcf57d",
+   "載せ先": "event/sugoroku_12th/"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_rtm/realcup26_2nd/realcup26_2nd_overview_cp26RC2n.php": {
+   "題": "「リアタイカップ 2nd」　開催！",
+   "扱い": "載せている",
+   "指紋": "6ffb66165ee94f39",
+   "載せ先": "event/campaign/#riatai_cup2"
   }
  }
 }
