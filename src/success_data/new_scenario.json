@@ -93,7 +93,7 @@
       "名前": "指南書の裏ルール",
       "説明": "",
       "画像": "img/success/koshokan_book/shinchin.jpg",
-      "準備OK": false,
+      "準備OK": true,
       "表示名": "指南書の<span class=\"cp-nw\">裏ルール</span>"
     },
     {
