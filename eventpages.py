@@ -34,6 +34,24 @@ def _started(x):
     return not x.get("start") or _now() >= _dt(x["start"])
 
 
+def _start_key(x):
+    """トップ「イベント」欄の並び順に使う開始日時（2026-12-14 管理人：開始日時が新しいものほど左上）。
+    start があればそれ、無ければ periods の1行目（開催期間）の「YYYY年M月D日 … H:MM ～」、それも無ければ past_period の「YYYY/M/D～」。
+    「メンテナンス後」など時刻の書いていない日は、その日の 0:00 として扱う（同じ日に時刻つきの物があればそちらが新しい扱い）。"""
+    if x.get("start"):
+        return _dt(x["start"])
+    if x.get("periods"):
+        head = x["periods"][0][1].split("～")[0]
+        m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", head)
+        if m:
+            t = re.search(r"(\d{1,2}):(\d{2})", head[m.end():])
+            return datetime(int(m[1]), int(m[2]), int(m[3]), int(t[1]) if t else 0, int(t[2]) if t else 0, tzinfo=JST)
+    m = re.match(r"(\d{4})/(\d{1,2})/(\d{1,2})", x.get("past_period", ""))
+    if m:
+        return datetime(int(m[1]), int(m[2]), int(m[3]), tzinfo=JST)
+    return datetime(2000, 1, 1, tzinfo=JST)   # 開始日の分からない物は一番後ろ
+
+
 def _iso(s):
     return _dt(s).isoformat()
 
@@ -223,7 +241,7 @@ def generate(src):
             past.append((end, ev["title"], ev["past_period"], path, not _ended(ev)))
         if not _ended(ev):
             attr = f' data-eend="{end.isoformat()}"' if end else ""
-            cards.append((ev.get("order", 50), f'<a class="scard ecard"{attr} href="{{{{root}}}}{path}">'
+            cards.append((_start_key(ev), ev.get("order", 50), f'<a class="scard ecard"{attr} href="{{{{root}}}}{path}">'
                                                + (f'<span class="th"><img src="{{{{root}}}}{ev["card_img"]}" alt="" loading="lazy"></span>' if ev.get("card_img") else "")
                                                + f'<h3>{ev["card_title"]}</h3><p>{ev["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
     if camp:
@@ -231,13 +249,14 @@ def generate(src):
         for x in camp["items"]:
             if x.get("end"):
                 past.append((_dt(x["end"]), x["title"], x["past_period"], None, not _ended(x)))
-        cards.append((camp.get("order", 90), f'<a class="scard" href="{{{{root}}}}{CAMP_PATH}"><h3><span class="cp-nw">現在開催中の</span><span class="cp-nw">キャンペーン</span></h3>'
+        live = [_start_key(x) for x in camp["items"] if not _ended(x) and _started(x)]   # キャンペーンのカードは、開催中の項目のうち一番新しい開始日時で並べる
+        cards.append((max(live) if live else datetime(2000, 1, 1, tzinfo=JST), camp.get("order", 90), f'<a class="scard" href="{{{{root}}}}{CAMP_PATH}"><h3><span class="cp-nw">現在開催中の</span><span class="cp-nw">キャンペーン</span></h3>'
                                              f'<p>{camp["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
     past.sort(key=lambda r: (r[0], r[1]), reverse=True)
     past_ok, past_page = _past_page(past)
     pages.append(past_page)
-    cards.sort(key=lambda c: c[0])
-    html = [c for _, c in cards]
+    cards.sort(key=lambda c: (-c[0].timestamp(), c[1]))   # 開始日時が新しい順（同じ日時なら order の小さい順）。今後足すイベントも自動でこの順に入る
+    html = [c for _, _, c in cards]
     if past_ok:   # 検索に出すページから作りかけ（noindex）ページへはリンクしない（2026-11-29 管理人）
         html.append(f'<a class="scard" href="{{{{root}}}}{PAST_PATH}"><h3>過去のイベント</h3><p>終了したイベント・キャンペーンを<span class="cp-nw">まとめています。</span></p><span class="go" aria-hidden="true">→</span></a>')
     if any("data-eend" in c for c in html):
