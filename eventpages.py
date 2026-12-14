@@ -241,7 +241,7 @@ def generate(src):
             past.append((end, ev["title"], ev["past_period"], path, not _ended(ev)))
         if not _ended(ev):
             attr = f' data-eend="{end.isoformat()}"' if end else ""
-            cards.append((_start_key(ev), ev.get("order", 50), f'<a class="scard ecard"{attr} href="{{{{root}}}}{path}">'
+            cards.append((ev.get("top_last", 0), _start_key(ev), ev.get("order", 50), f'<a class="scard ecard"{attr} href="{{{{root}}}}{path}">'
                                                + (f'<span class="th"><img src="{{{{root}}}}{ev["card_img"]}" alt="" loading="lazy"></span>' if ev.get("card_img") else "")
                                                + f'<h3>{ev["card_title"]}</h3><p>{ev["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
     if camp:
@@ -249,14 +249,15 @@ def generate(src):
         for x in camp["items"]:
             if x.get("end"):
                 past.append((_dt(x["end"]), x["title"], x["past_period"], None, not _ended(x)))
-        live = [_start_key(x) for x in camp["items"] if not _ended(x) and _started(x)]   # キャンペーンのカードは、開催中の項目のうち一番新しい開始日時で並べる
-        cards.append((max(live) if live else datetime(2000, 1, 1, tzinfo=JST), camp.get("order", 90), f'<a class="scard" href="{{{{root}}}}{CAMP_PATH}"><h3><span class="cp-nw">現在開催中の</span><span class="cp-nw">キャンペーン</span></h3>'
+        cards.append((camp.get("top_last", 0), datetime(2000, 1, 1, tzinfo=JST), camp.get("order", 90), f'<a class="scard" href="{{{{root}}}}{CAMP_PATH}"><h3><span class="cp-nw">現在開催中の</span><span class="cp-nw">キャンペーン</span></h3>'
                                              f'<p>{camp["card"]}</p><span class="go" aria-hidden="true">→</span></a>'))
     past.sort(key=lambda r: (r[0], r[1]), reverse=True)
     past_ok, past_page = _past_page(past)
     pages.append(past_page)
-    cards.sort(key=lambda c: (-c[0].timestamp(), c[1]))   # 開始日時が新しい順（同じ日時なら order の小さい順）。今後足すイベントも自動でこの順に入る
-    html = [c for _, _, c in cards]
+    # 開始日時が新しい順（同じ日時なら order の小さい順）。今後足すイベントも自動でこの順に入る。
+    # top_last を書いた物は後ろに固定（数が大きいほど後ろ）：チャンピオンシップス大会＝1（後ろから2番目）、キャンペーン＝2（一番後ろ）（2026-12-14 管理人）
+    cards.sort(key=lambda c: (c[0], -c[1].timestamp(), c[2]))
+    html = [c for *_, c in cards]
     if past_ok:   # 検索に出すページから作りかけ（noindex）ページへはリンクしない（2026-11-29 管理人）
         html.append(f'<a class="scard" href="{{{{root}}}}{PAST_PATH}"><h3>過去のイベント</h3><p>終了したイベント・キャンペーンを<span class="cp-nw">まとめています。</span></p><span class="go" aria-hidden="true">→</span></a>')
     if any("data-eend" in c for c in html):
