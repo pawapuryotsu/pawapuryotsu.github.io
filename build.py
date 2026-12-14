@@ -321,11 +321,15 @@ HOME_N = int(_hu.get("出す件数", 8))
 #  ・新イベキャラのページ：公開日から2週間
 #  ・サクセス・パワクエの新シナリオのトップ：公開日から3週間（ページ先頭に recent_scenario: yes）
 #  ・ランキング・次期シナリオ予想（ranking/）：期限なし
+#  ・サクセスの子ページ（success/○○/○○/）：公開日か更新日（sk_updated）の新しい方から「サクセスの子ページを出す日数」日。並び順もその日（2026-12-14 管理人）
+#  ・ほかに出したいページ：ページ先頭に recent_days: 日数（公開日から、2026-12-14）
 #  サイトを更新しない日でも消えるように、トップのページの中で日時を見て期限切れの行を消す（下の _RECENT_JS）
 from datetime import datetime, timedelta, timezone
 HOME_UNTIL = {}   # path → この日時（日本時間）から出さない "YYYY-MM-DDTHH:MM"
 _CHAR_DAYS = int(_hu.get("イベキャラを出す日数", 14))
 _SCENARIO_DAYS = int(_hu.get("新シナリオを出す日数", 21))
+_SUCCESS_SUB_DAYS = int(_hu.get("サクセスの子ページを出す日数", 7))
+_RECENT_SORT = {}   # 並び順に使う日（サクセスの子ページは公開日か更新日の新しい方）
 _CHAR_PAGES = set()
 try:
     _cfg = json.loads((src / "chars" / "config.json").read_text(encoding="utf-8"))
@@ -388,7 +392,7 @@ def _nice_break(name):
 def recent_html():
     # 新しく公開したページだけを公開日が新しい順に出す。すでにあるページの中身を更新しただけでは順番は上がらない（2026-11-17 管理人）
     # 出す期間が決まっているページ（HOME_UNTIL）だけ。期限切れは出さない（2026-11-17 管理人）
-    items = sorted((x for x in _page_info if x[0] not in HOME_SKIP and HOME_UNTIL.get(x[0], "") > _NOW_JST), key=lambda x: (x[3] or "", x[0]), reverse=True)
+    items = sorted((x for x in _page_info if x[0] not in HOME_SKIP and HOME_UNTIL.get(x[0], "") > _NOW_JST), key=lambda x: (_RECENT_SORT.get(x[0]) or x[3] or "", x[0]), reverse=True)
     li = []
     for path, name, lm, pub, label, icon, wide in items:
         if icon and wide:
@@ -479,6 +483,13 @@ for meta, body in _parsed:
             _icon = meta.get("og_icon") or (f"img/chars/{path.split('/')[1]}.png" if re.fullmatch(r"chars/\d{4}/", path) else None)
             # 新イベキャラは公開日から2週間、新シナリオのトップ（ページ先頭 recent_scenario: yes）は公開日から3週間（2026-11-17 管理人）
             _days = _CHAR_DAYS if path in _CHAR_PAGES else (_SCENARIO_DAYS if meta.get("recent_scenario") == "yes" else None)
+            if re.fullmatch(r"success/[^/]+/[^/]+/", path):   # サクセスの子ページは公開・更新（sk_updated）から○日出す（2026-12-14 管理人）
+                _sub = max(d for d in (_pub, _SK_UPDATED.get(path)) if d) if (_pub or _SK_UPDATED.get(path)) else None
+                if _sub:
+                    HOME_UNTIL[path] = (datetime.strptime(_sub, "%Y-%m-%d") + timedelta(days=_SUCCESS_SUB_DAYS)).strftime("%Y-%m-%dT14:00")
+                    _RECENT_SORT[path] = _sub
+            if meta.get("recent_days"):   # 管理人が「最近の更新に出して」と頼んだページ：ページ先頭 recent_days: 14 で公開日から14日（2026-12-14 管理人）
+                _days = int(meta["recent_days"])
             if _days and _pub:
                 HOME_UNTIL[path] = (datetime.strptime(_pub, "%Y-%m-%d") + timedelta(days=_days)).strftime("%Y-%m-%dT14:00")   # 外すのは14時（日本時間）
             elif path.startswith(_HOME_ALWAYS):
@@ -486,7 +497,12 @@ for meta, body in _parsed:
             _wide = bool(meta.get("recent_logo"))   # 「最近の更新」だけで使う横長のロゴ（例 西球記。2026-11-17 管理人）
             if _wide:
                 _icon = meta["recent_logo"]
-            _page_info.append((path, meta.get("recent_title") or CRUMB.get(path, path), _lm, _pub, next((l for pre, l in OG_LABEL if path.startswith(pre)), ""),
+            _rname = meta.get("recent_title") or CRUMB.get(path, path)
+            if not meta.get("recent_title") and re.fullmatch(r"success/[^/]+/[^/]+/", path):   # サクセスの子ページはシナリオ名を前に付ける（例 古書館高校の立ち回り解説）
+                _sc = CRUMB.get("/".join(path.split("/")[:2]) + "/")
+                if _sc:
+                    _rname = f"{_sc}の{_rname}"
+            _page_info.append((path, _rname, _lm, _pub, next((l for pre, l in OG_LABEL if path.startswith(pre)), ""),
                                _icon if _icon and (out / _icon).exists() else None, _wide))
         if path.startswith(DATED) and _lm:
             _pub = min(_pub, _lm)
