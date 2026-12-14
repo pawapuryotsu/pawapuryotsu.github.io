@@ -53,7 +53,9 @@ def norm(s):
 
 def cells(h):
     out = []
-    for tb in re.findall(r"<table[^>]*>(.*?)</table>", h, re.S):
+    for attr, tb in re.findall(r"<table([^>]*)>(.*?)</table>", h, re.S):
+        if "ev-calc" in attr:   # 公式の値を足し算して作った表（報酬の累計など）は元資料に無い数なので照合しない。足し算は作る時に確認する
+            continue
         for c in re.findall(r"<td[^>]*>(.*?)</td>", tb, re.S):   # 見出し（th）は自分で付けた言葉なので照合しない
             out.append(text_of(c).strip())
     return out
