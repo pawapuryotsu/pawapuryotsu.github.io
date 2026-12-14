@@ -321,6 +321,7 @@ HOME_N = int(_hu.get("出す件数", 8))
 #  ・新イベキャラのページ：公開日から2週間
 #  ・サクセス・パワクエの新シナリオのトップ：公開日から3週間（ページ先頭に recent_scenario: yes）
 #  ・ランキング・次期シナリオ予想（ranking/）：期限なし
+#  ・管理人が「最近の更新に出して」と頼んだページ：ページ先頭に recent_days: 日数（公開日から、2026-12-14 管理人）
 #  サイトを更新しない日でも消えるように、トップのページの中で日時を見て期限切れの行を消す（下の _RECENT_JS）
 from datetime import datetime, timedelta, timezone
 HOME_UNTIL = {}   # path → この日時（日本時間）から出さない "YYYY-MM-DDTHH:MM"
@@ -479,6 +480,8 @@ for meta, body in _parsed:
             _icon = meta.get("og_icon") or (f"img/chars/{path.split('/')[1]}.png" if re.fullmatch(r"chars/\d{4}/", path) else None)
             # 新イベキャラは公開日から2週間、新シナリオのトップ（ページ先頭 recent_scenario: yes）は公開日から3週間（2026-11-17 管理人）
             _days = _CHAR_DAYS if path in _CHAR_PAGES else (_SCENARIO_DAYS if meta.get("recent_scenario") == "yes" else None)
+            if meta.get("recent_days"):   # 管理人が「最近の更新に出して」と頼んだページ：ページ先頭 recent_days: 14 で公開日から14日（2026-12-14 管理人）
+                _days = int(meta["recent_days"])
             if _days and _pub:
                 HOME_UNTIL[path] = (datetime.strptime(_pub, "%Y-%m-%d") + timedelta(days=_days)).strftime("%Y-%m-%dT14:00")   # 外すのは14時（日本時間）
             elif path.startswith(_HOME_ALWAYS):
