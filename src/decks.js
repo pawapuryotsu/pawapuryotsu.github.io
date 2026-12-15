@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"二",rank:57,date:"2026-12-08",exp:6462760,r:"result_koshokan_4",a:"ability_koshokan_4",d:"main_koshokan_4",s:"sub_koshokan_4",u:"base_koshokan_4",
+       main:[["立野創史","SR",45],["[わんこだよ！]パーちゃん","PSR",50],["[サンタ]神良美砂","PSR",50],["枢木スザク","SR",45],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
+       sub:[["柳瀬カリカ","PSR",42],["[にゃんこです]ワーちゃん","SR",45],["[大筒]冴木創","PSR",50]],
+       tips:["{青太:サポートに[にゃんこです]ワーちゃんを採用した捕球伸ばしデッキ。パーちゃんとのコンボで体力大回復出来るのが強力。}","枢木スザクで至高の二塁手を獲得する。"],memo:["魔物of甲子園3冊","試行回数そこそこ多め"],video:"なし"},
       {pos:"捕",rank:58,date:"2026-12-04",exp:6318636,r:"result_koshokan_3",a:"ability_koshokan_3",d:"main_koshokan_3",s:"sub_koshokan_3",u:"base_koshokan_3",
        main:[["立野創史","SR",45],["[わんこだよ！]パーちゃん","PSR",50],["[サンタ]神良美砂","PSR",50],["[キャプテン]御幸一也","PSR",50],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
        sub:[["本谷静人","PSR",40],["影山飛雄","SR",45],["梶杏嘉","PSR",50]],
