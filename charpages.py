@@ -1008,7 +1008,7 @@ def generate(chars_path, src, decks, noindex=True):
             stitle = config.get("キャラページの検索用タイトル", {}).get(name)   # <title> だけ差し替え（パンくず・SNS画像は今まで通り。2026-12-05 管理人）
             meta = ((f"title: {stitle}｜パワプロアプリ攻略ベース\ncrumb: {full}の評価とイベント・金特\nog_title: {full}の評価とイベント・金特\n" if stitle else
                      f"title: {full}{'（' + alias + '）' if alias else ''}の評価とイベント・金特｜パワプロアプリ攻略ベース\n")
-                    + f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} の評価（シナリオ別ランキング・長所と短所）、ボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
+                    + f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} の評価（シナリオ別ランキング）、ボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
         else:
             meta = (f"title: {full}のデータ・イベントまとめ｜パワプロアプリ攻略ベース\n"
                     f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} のボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
