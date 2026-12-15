@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"外",rank:57,date:"2026-12-12",exp:6601760,r:"result_koshokan_5",a:"ability_koshokan_5",d:"main_koshokan_5",s:"sub_koshokan_5",u:"base_koshokan_5",
+       main:[["立野創史","SR",45],["[わんこだよ！]パーちゃん","PSR",50],["[エアギター]志藤玲美","PSR",50],["[サンタ]神良美砂","PSR",50],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
+       sub:[["柳瀬カリカ","PSR",42],["[たゆたう水月]清江留萌","PSR",50],["[アリーナ装備]柳生鞘花","PSR",50]],
+       tips:["筋力の本を極力取らない","敏捷と技術を意識して稼ぐ"],memo:["魔物of甲子園3冊","試行回数多め"],video:"なし"},
       {pos:"二",rank:57,date:"2026-12-08",exp:6462760,r:"result_koshokan_4",a:"ability_koshokan_4",d:"main_koshokan_4",s:"sub_koshokan_4",u:"base_koshokan_4",
        main:[["立野創史","SR",45],["[わんこだよ！]パーちゃん","PSR",50],["[サンタ]神良美砂","PSR",50],["枢木スザク","SR",45],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
        sub:[["柳瀬カリカ","PSR",42],["[にゃんこです]ワーちゃん","SR",45],["[大筒]冴木創","PSR",50]],
