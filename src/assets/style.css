@@ -122,6 +122,9 @@ a.scard:hover{border-color:var(--accent)}
 .empty{text-align:center;color:var(--muted);padding:28px;border:1px dashed var(--line);border-radius:4px;background:var(--surface)}
 details.deck{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 details.deck[open]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+/* ポジション別の枠（捕手＝青・外野手＝緑・内野手＝黄） */
+details.deck.pf-c{--pf:#1565c0}details.deck.pf-of{--pf:#2e7d32}details.deck.pf-if{--pf:#e0a800}
+details.deck[class*="pf-"],details.deck[class*="pf-"][open]{border:2px solid var(--pf);box-shadow:none}
 summary{list-style:none;cursor:pointer;padding:12px;display:flex;flex-direction:column;gap:10px}
 summary::-webkit-details-marker{display:none}
 .top{display:flex;gap:10px;align-items:center;justify-content:space-between}
