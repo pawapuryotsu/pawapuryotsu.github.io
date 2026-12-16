@@ -68,9 +68,9 @@ const abbrPractice=v=>state.school==="roman"&&typeof v==="string"?PRACTICE_ABBR.
 
 const fmt=n=>n.toLocaleString("ja-JP");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-/* 文の中の {赤:…} {青:…} {太:…} {青太:…} {赤太:…} を色・太字にする（育成のポイント用） */
-const RICH={"青":"tx-b","赤":"tx-r","太":"tx-bold","青太":"tx-b tx-bold","赤太":"tx-r tx-bold"};
-const rich=s=>esc(s).replace(/[{｛](青太|赤太|青|赤|太)[:：]([^{}｛｝]*)[}｝]/g,(m,k,t)=>`<span class="${RICH[k]}">${t}</span>`);
+/* 文の中の {赤:…} {青:…} {太:…} {青太:…} {赤太:…} {緑:…} {緑太:…} を色・太字にする（育成のポイント用） */
+const RICH={"青":"tx-b","赤":"tx-r","太":"tx-bold","青太":"tx-b tx-bold","赤太":"tx-r tx-bold","緑":"tx-g","緑太":"tx-g tx-bold"};
+const rich=s=>esc(s).replace(/[{｛](青太|赤太|緑太|青|赤|緑|太)[:：]([^{}｛｝]*)[}｝]/g,(m,k,t)=>`<span class="${RICH[k]}">${t}</span>`);
 const state={school:document.body.dataset.school,sort:"rank",pos:{},q:"",f2p:false};
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s　]/g,"").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
 const terms=()=>state.q.split(/[\s　]+/).map(norm).filter(Boolean);
