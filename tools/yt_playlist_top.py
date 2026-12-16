@@ -1,5 +1,5 @@
 # YouTube の再生リストの「一番上の動画」を調べて、ページ上部の動画を差し替える（2026-12-02 管理人）
-# GitHub Actions（.github/workflows/yt_playlist_top.yml）が1日11回（日本時間 8:16〜23:16、時刻はワークフローに書いてある）自動で動かす。手で動かしてもよい：
+# GitHub Actions（.github/workflows/yt_playlist_top.yml）が1日中30分おき（毎時16分・46分）に自動で動かす（2026-12-16 管理人）。手で動かしてもよい：
 #   python3 tools/yt_playlist_top.py            … 差し替える
 #   python3 tools/yt_playlist_top.py --check    … 調べて表示するだけ（ファイルは変えない）
 #
@@ -7,10 +7,12 @@
 # 差し替えるのは動画ID（href・data-id・サムネイル）とサムネイルの alt・data-title。
 # 動画が替わった時は、上の緑字 <p class="sc-yt-note"> も「※(動画の投稿日・日本時間) 最新動画投稿しました」に書き換える（2026-12-02 管理人）。見た目と仕組みはそのまま
 # （スマホはタップでYouTubeアプリ、PCはその場で再生）。src/ と docs/ の両方を同じに書き換える（build し直さなくてよい）。
-# 再生リストが読めない・空の時は何も変えない（今の動画のまま）。
+# 再生リストが読めない時は、時間をおいて何回か読み直す（YouTube が時々 503 で断るため、2026-12-16 管理人）。
+# それでも読めない・空の時は何も変えない（今の動画のまま）。
 import html
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timedelta, timezone
 import xml.etree.ElementTree as ET
@@ -28,10 +30,24 @@ NS = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
 A_RE = re.compile(r'<a class="yt [^"]*"[^>]*data-playlist="([^"]+)"[^>]*>.*?</a>', re.S)
 
 
+RETRY_WAITS = [15, 30, 45, 60]  # 読めなかった時、読み直すまで待つ秒数（最大5回読む）
+
+
 def playlist_videos(pid):
+    for i, wait in enumerate(RETRY_WAITS + [None], 1):
+        try:
+            return playlist_videos_once(pid)
+        except Exception as e:
+            if wait is None:
+                raise
+            print(f"再生リスト {pid}：{i}回目は読めませんでした（{e}）。{wait}秒後に読み直します")
+            time.sleep(wait)
+
+
+def playlist_videos_once(pid):
     url = f"https://www.youtube.com/feeds/videos.xml?playlist_id={pid}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
+    with urllib.request.urlopen(req, timeout=20) as r:
         root = ET.fromstring(r.read())
     out = []
     for e in root.findall("a:entry", NS):
