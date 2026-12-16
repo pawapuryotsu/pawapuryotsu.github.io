@@ -97,9 +97,9 @@
   <div class="gx-box"><p>ギミック分 ＝（本なしで入る量 ＋ 指南書の+ × +1あたりの量）<br>× 人数 × やる気 × 練習Lv × <b class="em-blue">年中無キュン</b> × <b class="tx-g tx-bold">デッキの倍率</b></p></div>
   <div class="gx-box gx-box-g"><p><b class="tx-g tx-bold">デッキの倍率</b> ＝ 1 ＋ <span class="cp-nw">デッキ全体の分</span><br><span class="cp-nw">＋ 練習に来ているデッキキャラの分</span></p></div>
   <div class="gx-box gx-box-g"><p>デッキ全体の分 ＝<br><span class="cp-nw">（コツイベントボーナスの平均 − 150）</span><span class="cp-nw">× 0.81%</span><br><span class="cp-nw">＋（基礎ボーナスの平均 − 23）</span><span class="cp-nw">× 2.95%</span></p></div>
-  <div class="gx-box gx-box-g"><p>練習に来ているデッキキャラ1人の分 ＝<br><span class="cp-nw">（基礎ボーナス − 19）× 約0.51%</span><br><span class="cp-nw">＋ コツイベントボーナスの分</span><br><span class="cp-nw">＋ いるだけで付く分</span></p></div>
+  <div class="gx-box gx-box-g"><p>練習に来ているデッキキャラ1人の分 ＝<br><span class="cp-nw">（基礎ボーナス − 19）× 約0.51%</span><br><span class="cp-nw">＋（コツイベントボーナス − 125）</span><span class="cp-nw">× 約0.134%</span><br><span class="cp-nw">＋ いるだけで付く分</span></p></div>
   <ul>
-    <li><b>コツイベントボーナスの分</b>…来たキャラのコツイベントボーナスで決まる分です。120%以下は0、150%で+3.0%、200%で+9.8%、250%で+17%（全部の値は<a href="#deck_chara">7章の表</a>）。</li>
+    <li>基礎ボーナス19以下・コツイベントボーナス125%以下の分は0です。</li>
     <li><b>いるだけで付く分</b>…ボーナスに関係なく、デッキキャラが練習に来ているだけで付く分です。1人目は+0.6%、2人目からは1人ごとに+1.25%。</li>
   </ul>
   <p>メインデッキ無しの130枚以上の画面で、計算した値と実際の値の差は数点でした。それぞれの値と細かい条件（低いキャラの数え方など）は3〜7章です。</p>
@@ -199,17 +199,15 @@
   <p class="gx-cap">上のデッキ・誰もいない走塁（8冊）：筋力 2055×約1.80＝<b>3695</b>（デッキ無しなら2055）。</p>
 
   <h4 id="deck_chara">練習に来ているデッキキャラの分</h4>
-  <div class="gx-box"><p>1人の分 ＝<br><span class="cp-nw">（基礎ボーナス − 19）× 約0.51%</span><br><span class="cp-nw">＋ コツイベントボーナスの分</span><br><span class="cp-nw">＋ いるだけで付く分</span></p></div>
-  <div class="cp-tbl-wrap"><table class="cp-tbl gx-tbl"><thead><tr><th>コツイベント<br>ボーナス</th><th>上乗せ</th></tr></thead><tbody>
-    <tr><th>120%以下</th><td>0</td></tr><tr><th>140%</th><td>+1.8%</td></tr><tr><th>150%</th><td>+3.0%</td></tr><tr><th>160%</th><td>+4.3%</td></tr><tr><th>175%</th><td>+7.1%</td></tr><tr><th>200%</th><td>+9.8%</td></tr><tr><th>250%</th><td><b class="em-blue">+17%</b></td></tr>
-  </tbody></table></div>
+  <div class="gx-box"><p>1人の分 ＝<br><span class="cp-nw">（基礎ボーナス − 19）× 約0.51%</span><br><span class="cp-nw">＋（コツイベントボーナス − 125）</span><span class="cp-nw">× 約0.134%</span><br><span class="cp-nw">＋ いるだけで付く分</span></p></div>
   <ul>
-    <li>基礎ボーナス19以下の分は0です。コツイベントボーナスの分は測った値です。</li>
+    <li>基礎ボーナス19以下・コツイベントボーナス125%以下の分は0です。例：コツ150%で約+3.4%、200%で約+10%、250%で約+16.8%。</li>
+    <li>コツの式は、コツ130〜235%の5人（1人だけのデッキ）で、測った値との差が0.15%以内でした。</li>
     <li>いるだけで付く分：1人目+0.6%、2人目から1人ごとに+1.25%。</li>
     <li>2人以上そろうと、1人ずつ足した計算より少し下がります（4人で2〜3%ほど）。「Support」の表示で来ているキャラは数えません。</li>
   </ul>
   <div class="gx-shot"><img src="../../../img/success/koshokan_exp/deck_one.jpg" width="750" height="665" alt="上のデッキで曙が来ている守備練習。技術+2229+8207" loading="lazy"></div>
-  <p class="gx-cap">上のデッキ・曙（基礎30・コツ260%）が来ている守備（8冊・5人）<br>曙の分：+5.6%＋17.9%＋0.6%＝約+24%<br>デッキの倍率：約1.80＋0.24＝<b>約2.04</b></p>
+  <p class="gx-cap">上のデッキ・曙（基礎30・コツ260%）が来ている守備（8冊・5人）<br>曙の分：+5.6%＋18.1%＋0.6%＝約+24%<br>デッキの倍率：約1.80＋0.24＝<b>約2.04</b></p>
   <p class="gx-note">※デッキの倍率は、本の総数・やる気・年中無キュン・練習Lv・タッグでは変わりませんでした（8〜30冊で確認）。</p>
 
   <h3 class="sm-h" id="kaikaku">8.練習改革</h3>
