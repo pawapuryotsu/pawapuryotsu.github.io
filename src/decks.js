@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"三",rank:57,date:"2026-12-16",exp:6496796,r:"result_koshokan_7",a:"ability_koshokan_7",d:"main_koshokan_7",s:"sub_koshokan_7",u:"base_koshokan_7",
+       main:[["[わんこだよ！]パーちゃん","PSR",50],["天道あかね","PSR",40],["[サンタ]神良美砂","PSR",50],["[キャプテン]御幸一也","PSR",50],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
+       sub:[["本谷静人","SR",45],["[復活の二刀流]大谷翔平","PSR",50],["星烈明","SR",45]],
+       tips:[],memo:[],video:"なし"},
       {pos:"遊",rank:55,date:"2026-12-15",exp:6683752,r:"result_koshokan_6",a:"ability_koshokan_6",d:"main_koshokan_6",s:"sub_koshokan_6",u:"base_koshokan_6",
        main:[["本谷静人","SR",45],["[わんこだよ！]パーちゃん","PSR",50],["[サンタ]神良美砂","PSR",50],["[キャプテン]御幸一也","PSR",50],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
        sub:[["柳瀬カリカ","PSR",42],["大山春夏","SR",45],["[復活の二刀流]大谷翔平","PSR",50]],
