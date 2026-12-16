@@ -322,6 +322,7 @@ HOME_N = int(_hu.get("出す件数", 8))
 #  ・サクセス・パワクエの新シナリオのトップ：公開日から3週間（ページ先頭に recent_scenario: yes）
 #  ・ランキング・次期シナリオ予想（ranking/）：期限なし
 #  ・サクセスの子ページ（success/○○/○○/）：公開日か更新日（sk_updated）の新しい方から「サクセスの子ページを出す日数」日。並び順もその日（2026-12-14 管理人）
+#  ・デッキまとめ（decks/○○/）：デッキを追加した日（いちばん新しい育成日か sk_updated）から「サクセスの子ページを出す日数」日（2026-12-16 管理人）
 #  ・ほかに出したいページ：ページ先頭に recent_days: 日数（公開日から、2026-12-14）
 #  サイトを更新しない日でも消えるように、トップのページの中で日時を見て期限切れの行を消す（下の _RECENT_JS）
 from datetime import datetime, timedelta, timezone
@@ -400,6 +401,8 @@ def recent_html():
         else:
             img = f'<img class="news-icon" src="{{{{root}}}}{icon}" alt="" width="44" height="44" loading="lazy">' if icon else ""
         _up = sk_updated_of(path)
+        if path.startswith("decks/") and _RECENT_SORT.get(path):   # デッキまとめは追加した日を「更新」として出す
+            _up = max(_up or "", _RECENT_SORT[path])
         # 子ページが更新されたら公開日の代わりに更新日を出す（更新された時は公開日を出さない。2026-11-20 管理人）
         _when = f"{ymd(_up)} 更新" if _up and pub and _up > pub else f"{ymd(pub)} 公開"
         li.append(f'<li{"" if icon else " class=rc-noimg"} data-until="{HOME_UNTIL[path]}"><a href="{{{{root}}}}{path}">{img}<span><small class="rc-meta">{_when}{"・" + _html.escape(label) if label else ""}</small><b>{_nice_break(name)}</b></span></a></li>')
@@ -488,6 +491,11 @@ for meta, body in _parsed:
                 if _sub:
                     HOME_UNTIL[path] = (datetime.strptime(_sub, "%Y-%m-%d") + timedelta(days=_SUCCESS_SUB_DAYS)).strftime("%Y-%m-%dT14:00")
                     _RECENT_SORT[path] = _sub
+            if meta.get("school") in DECKS and path.startswith("decks/"):   # デッキまとめは、デッキを追加した日（いちばん新しい育成日か sk_updated）から○日出す（2026-12-16 管理人「デッキ追加はトップの更新情報に」）
+                _dk = [d for d in (_pub, _SK_UPDATED.get(path), deck_dates.get(meta["school"])) if d]
+                if _dk:
+                    HOME_UNTIL[path] = (datetime.strptime(max(_dk), "%Y-%m-%d") + timedelta(days=_SUCCESS_SUB_DAYS)).strftime("%Y-%m-%dT14:00")
+                    _RECENT_SORT[path] = max(_dk)
             if meta.get("recent_days"):   # 管理人が「最近の更新に出して」と頼んだページ：ページ先頭 recent_days: 14 で公開日から14日（2026-12-14 管理人）
                 _days = int(meta["recent_days"])
             if _days and _pub:
