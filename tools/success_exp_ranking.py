@@ -1,6 +1,6 @@
 """古書館高校の「練習経験点を増やすイベキャラ」ランキングの表（src/ranking/parts/koshokan_gimmick.html）を作る。ランキング /ranking/koshokan/ の下に charpages.py が差し込む。
 使い方： python3 tools/success_exp_ranking.py [../pawa-data/event-chars/chars.json] → python3 build.py
-- 計算はギミック詳細検証（/success/koshokan/gimmick_detail/ の12章）で測った値だけを使う（推測で式を足さない）。
+- 計算はギミック詳細検証（/success/koshokan/gimmick_detail/ の6章）で測った値だけを使う（推測で式を足さない）。
   ・デッキに入れるだけで付く分：デッキ6人の平均で決まる「デッキ全体の分」のうち、そのキャラ1人が平均に足す分。
     コツイベントボーナス 1%につき 0.81%÷6、基礎ボーナス 1につき 2.95%÷6（平均がコツ150%・基礎23を超えている時）。コツ125%未満・基礎19未満は125・19として数える。
   ・練習に来た時の分：基礎ボーナス 19を超えた分 1につき 約+0.51%、コツイベントボーナスは測った表（下の KOTSU）。
