@@ -20,6 +20,8 @@ const COLS={
 const POS_GOLD={捕:["球界の頭脳"],一:["至高の一塁手"],二:["至高の二塁手"],三:["至高の三塁手"],遊:["至高の遊撃手"],外:["至高の外野手"],
   先:["至高のスターター","至高のリリーバー","至高のクローザー"],中:["至高のスターター","至高のリリーバー","至高のクローザー"],
   抑:["至高のスターター","至高のリリーバー","至高のクローザー"]};
+/* デッキカードの枠の色（2026-12-16 管理人）：捕手＝青、外野手＝緑、内野手＝黄。投手デッキはそのまま */
+const POS_FRAME={"捕":"c","外":"of","中":"of","左":"of","右":"of","一":"if","二":"if","三":"if","遊":"if"};
 const posGold=(c,pos)=>c?(POS_GOLD[pos]||[]).filter(g=>[...(c.金特?.投手||[]),...(c.金特?.野手||[])].includes(g)):[];
 const REFORM={koshokan:[["筋力改革","筋力練習改革"],["走塁改革","走塁練習改革"]],andromeda:[["筋力改革","筋力練習改革"],["走塁改革","走塁練習改革"]],roman:[["コン改革","コントロール練習改革"],["スタ改革","スタミナ練習改革"]]};
 function hasReform(rows,prefix){
@@ -141,7 +143,7 @@ function renderList(){
   document.getElementById("list").innerHTML=decks.length?decks.map((d,i)=>{
     const lz=i<2?"":` loading="lazy"`;   // 上の2件以外の画像は、画面に近づいてから読み込む（表示を速くする）
     const id=d.d; const lbl=`${SCHOOL_NAME[state.school]} ${d.pos}デッキ（選手ランク${d.rank}）`; const hits=[...new Set([...d.main,...d.sub].map(x=>x[0]).filter(n=>ts.some(t=>matchesTerm(n,t))))];
-    return `<details class="deck" data-id="${id}" ${open.has(id)?"open":""}>
+    return `<details class="deck${POS_FRAME[d.pos]?" pf-"+POS_FRAME[d.pos]:""}" data-id="${id}" ${open.has(id)?"open":""}>
       <summary>
         <div class="top"><div class="lft"><img src="${IMG[d.r]}"${lz} alt="ポジション${d.pos}・選手ランク${d.rank}・総経験点${fmt(d.exp)}">${d.f2p?`<span class="f2ptag">無課金</span>`:""}</div><span class="chev" aria-hidden="true">▾</span></div>
         ${hits.length?`<div class="hit">検索に一致：${hits.map(h=>`<mark>${esc(h)}</mark>`).join(" ")}</div>`:""}
