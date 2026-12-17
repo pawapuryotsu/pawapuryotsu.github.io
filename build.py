@@ -45,8 +45,21 @@ def ad_block():
     if not (ADSENSE_CLIENT and AD_SLOT):
         return ""
     return (f'<div class="ad-slot"><ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_CLIENT}" '
-            f'data-ad-slot="{AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
-            '<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>')
+            f'data-ad-slot="{AD_SLOT}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>')
+
+
+# 広告の遅延読み込み（2026-12-17 管理人「進めて」）：手動の枠は、ページを開いた時には読み込まず、
+# その枠が画面の近く（画面1枚分手前）までスクロールされた時に初めて読み込む。
+# ページを開いた時に全部読み込むと、一番下などの見られない枠も「表示」に数えられ、視認率が20%まで下がっていたため（12/17 AdSense）。
+# 枠の場所・数は変えない。IntersectionObserver が無い古いブラウザでは、今まで通りすぐ全部読み込む。
+AD_LAZY_JS = (
+    "<script>(function(){function go(e){if(e.dataset.adOn)return;e.dataset.adOn=1;(window.adsbygoogle=window.adsbygoogle||[]).push({})}"
+    "function run(){var s=[].slice.call(document.querySelectorAll('.ad-slot ins.adsbygoogle'));if(!s.length)return;"
+    "if(!('IntersectionObserver' in window)){s.forEach(go);return}"
+    "var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){o.unobserve(x.target);go(x.target)}})},{rootMargin:'100% 0px'});"
+    "s.forEach(function(e){o.observe(e)})}"
+    "if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',run);else run()})();</script>"
+)
 
 
 def ga_head():
@@ -653,7 +666,10 @@ if AD_SLOT:
         _ins.add(_rel if _rel is not None else len(_page))
         for _o in sorted(_ins, reverse=True):
             _page = _page[:_o] + ad_block() + "\n" + _page[_o:]
-        _f.write_text(_h[:_m.start(2)] + _page + _h[_m.end(2):], encoding="utf-8")
+        _h = _h[:_m.start(2)] + _page + _h[_m.end(2):]
+        if "</body>" in _h:
+            _h = _h.replace("</body>", AD_LAZY_JS + "\n</body>", 1)
+        _f.write_text(_h, encoding="utf-8")
 # 公開ページから作業メモ（HTML のコメント <!-- … -->）を消す（2026-11-29 管理人「はよ消せや」）。
 # 「下書き」「管理人の原稿」などのメモがページのソースに残ると、作りかけのページに見えるため。src/ のメモはそのまま残る。
 # <script>・<style> の中は触らない。
