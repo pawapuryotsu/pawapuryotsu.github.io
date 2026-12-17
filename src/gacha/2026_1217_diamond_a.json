@@ -13,6 +13,7 @@
     {"label": "提供割合", "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/gacha_probs/event_6649_17xG4E2z.php?set_user_id=0"}
   ],
   "revival": true,
+  "old_ver": true,
   "loop": true,
   "share": {"PSR": 23.22, "SR": 23.22, "PR": 16.1, "R": 18.22},
   "steps": [

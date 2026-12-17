@@ -174,7 +174,8 @@ def _body(g, root_icon, src_dir):
     old_box = old_notes = ""
     mix = g.get("mix")   # 別バージョン（通常版など）も同じガチャから出る（計算は gacha_calc/mix.py。シミュレータは assets/gacha_old.js）
     mix_sim = mix_cnt = mix_note = ""
-    if g.get("old_ver") or mix:
+    own_on = bool(g.get("revival") or g.get("own"))   # 以前に引いた同じバージョンの手持ちの入力欄（復刻ガチャは全部、2026-12-17 管理人）
+    if g.get("old_ver") or mix or own_on:
         import hashlib
         data["old_v"] = hashlib.md5(b"".join((src_dir / "assets" / f).read_bytes() for f in ("gacha_old.js", "gacha_old.wasm"))).hexdigest()[:8]
     if mix:
@@ -193,23 +194,50 @@ def _body(g, root_icon, src_dir):
             f'{ms}の使い方は、旧バージョンの手持ちを入れたときと同じ方法で調べています（合成の順番を全部は調べていないので、本当に一番良い手順の確率より、わずかに低く出ることがあります）。',
             f'{ms}は、R{cap[0]}枚・PR{cap[1]}枚・SR{cap[2]}枚・PSR{cap[3]}枚までを計算に入れています（それより多く出た分は使わない計算です。確率への影響はごくわずかです）。'
             f'博士像は{ms}のカードには使わない計算です。'])
-    if g.get("old_ver"):
-        rows = "".join(f'<tr><th scope="row" class="g-{r}">{r}</th>' + "".join(
-            f'<td><input type="number" inputmode="numeric" min="0" max="9" data-old="{3 - i}_{l}" autocomplete="off" aria-label="旧バージョンの{r}+{l}の枚数"></td>' for l in range(6))
-            + "</tr>" for i, r in enumerate(RS))
-        old_box = (f'<details class="g-dj g-old" data-nb><summary class="g-h">旧バージョンの{e(g.get("old_name") or c)}を持っている場合はこちら（枚数を入れる）<span class="g-chev">▼</span></summary>'
-                   '<table class="g-oldt"><thead><tr><th></th>' + "".join(f'<th scope="col">+{l}</th>' for l in range(6)) + f'</tr></thead><tbody>{rows}</tbody></table>'
+    if g.get("old_ver") or own_on:
+        def rows_of(attr, what):
+            return "".join(f'<tr><th scope="row" class="g-{r}">{r}</th>' + "".join(
+                f'<td><input type="number" inputmode="numeric" min="0" max="9" data-{attr}="{3 - i}_{l}" autocomplete="off" aria-label="{what}の{r}+{l}の枚数"></td>' for l in range(6))
+                + "</tr>" for i, r in enumerate(RS))
+        head = '<thead><tr><th></th>' + "".join(f'<th scope="col">+{l}</th>' for l in range(6)) + '</tr></thead>'
+        def old_name_of(ch):   # 旧バージョンの見出しの名前。例「[エース]沢村栄純」→「沢村栄純（[エース]以外）」
+            if g.get("old_name") and not multi:
+                return e(g["old_name"])
+            m = re.match(r"^\[([^\]]+)\](.+)$", ch["chara"])
+            return e(f'{m.group(2)}（[{m.group(1)}]以外）' if m else ch["chara"])
+        parts = []
+        if own_on:
+            parts.append(f'<p class="g-oldh"><b>以前に引いた同じバージョンの{c}</b></p>'
+                         f'<table class="g-oldt">{head}<tbody>{rows_of("own", "同じバージョン")}</tbody></table>')
+        if g.get("old_ver"):
+            parts.append(f'<p class="g-oldh"><b>旧バージョンの{per(old_name_of)}</b></p>'
+                         f'<table class="g-oldt">{head}<tbody>{rows_of("old", "旧バージョン")}</tbody></table>')
+        title = (f'以前に引いた{c}を持っている場合はこちら（枚数を入れる）' if own_on
+                 else f'旧バージョンの{e(g.get("old_name") or c)}を持っている場合はこちら（枚数を入れる）')
+        old_box = (f'<details class="g-dj g-old" data-nb><summary class="g-h">{title}<span class="g-chev">▼</span></summary>'
+                   + "".join(parts) +
                    '<p class="g-oldb"><button type="button" id="g-oldgo">計算する</button><button type="button" id="g-oldclr" class="ghost">クリア</button></p>'
                    '<p class="g-olds" id="g-olds" aria-live="polite"></p>'
-                   '<p class="muted">+0〜+5は上限開放の段階です。2種類以上あるときはまとめて入れてください。<br>'
+                   '<p class="muted">+0〜+5は上限開放の段階です。' + ("旧バージョンが2種類以上あるときはまとめて入れてください。" if g.get("old_ver") else "")
+                   + ("キャラごとに入れてください（キャラを切り替えると、そのキャラの分に変わります）。" if multi else "") + '<br>'
                    '<b><span class="cp-nw">少し低めに</span><span class="cp-nw">出ることがあります</span></b><span class="cp-nw">（くわしくは下の</span><span class="cp-nw">「計算のしかた」）。</span></p></details>')
-        old_notes = "".join("\n    <li>" + x + "</li>" for x in [
+        notes = []
+        if own_on:
+            notes += [
+                "<b>以前に引いた同じバージョンの手持ちを入れたとき</b>：同じバージョン・同じレアリティ同士の合成は、素材が上限開放済みでも100%で+1として計算します。"
+                "PSR Lv50は、手持ちのPSRで一番上限開放が進んだものをベースにし、残りのPSR（手持ち・ガチャで出た分）を合成します。SR Lv45も同じく、手持ちのSRで一番進んだものをベースにします。",
+                "<b>上限開放済みの手持ちのPSRは、SRの素材にしない前提です</b>（上のランクの素材が上限開放済みのときの確率は未検証のため）。手持ちにPSRがあれば、Lv40は達成済みとして表示します。",
+                "手持ちのPR・R（PSR Lv50では手持ちのSRも）は、旧バージョンと同じ方法で使い方を調べています（素材にする・先に育ててから素材にするなど）。"]
+        if g.get("old_ver"):
+            notes += [
             "<b>旧バージョンの手持ちを入れたとき</b>：旧バージョンのカードは素材として使います（完成させるのは今回のバージョンのカードです）。旧バージョンが2種類以上あっても、まとめて1つの旧バージョンとして計算します。",
             "旧バージョンを同じレアリティに合成するときの確率（+0で50%〜+4で100%、+5は75%で+3・25%で+2）のうち、<b>+5素材の「75%で+3」は推測値です</b>（ゲーム内で確認できないため、運営者の過去の調査によるおおよその値）。",
             "<b>上限開放済みの旧バージョンのPSRは、今回のバージョンのSRには合成しない前提です</b>（上のランクの素材が上限開放済みのときの確率は未検証のため。+0の旧PSRは、SRに合成すると必ず+1として計算します）。",
-            "旧バージョン同士を先に合成して育ててから素材にする手順（同じバージョン同士は100%で+1）や、上限開放が途中の旧バージョンのカードに今回のバージョンのカードを合成して育てる手順も、計算に入れています。",
-            "<b>旧バージョン込みの確率は、合成の順番を全パターン調べた値ではありません</b>（組み合わせが多すぎて、その場では計算できないため）。「旧バージョンのカードを先に使い、残りを今までどおり一番成功率が高い順番で合成する」方法の中で一番良い手順の確率なので、本当に一番良い手順の確率より少し低く出ることがあります（時間をかけた計算と比べた範囲では、周回ごとの確率で最大1ポイントほど）。そのため1%きざみで表示しています。",
-            "旧バージョン込みの計算では、ダイジョーブ博士像は旧バージョンのカードには使いません（今回のバージョンのカードに使います）。"])
+            "旧バージョン同士を先に合成して育ててから素材にする手順（同じバージョン同士は100%で+1）や、上限開放が途中の旧バージョンのカードに今回のバージョンのカードを合成して育てる手順も、計算に入れています。"]
+        notes += [
+            "<b>手持ち込みの確率は、合成の順番を全パターン調べた値ではありません</b>（組み合わせが多すぎて、その場では計算できないため）。「手持ちのカードを先に使い、残りを今までどおり一番成功率が高い順番で合成する」方法の中で一番良い手順の確率なので、本当に一番良い手順の確率より少し低く出ることがあります（時間をかけた計算と比べた範囲では、周回ごとの確率で最大1ポイントほど）。そのため1%きざみで表示しています。",
+            "手持ち込みの計算では、ダイジョーブ博士像は手持ちのカードには使いません（ガチャで出たカードに使います）。"]
+        old_notes = "".join("\n    <li>" + x + "</li>" for x in notes)
     picks = [(s["name"], x) for s in g["steps"] for x in s["slots"] if x["target"] == "pick"]
     pick_note = ("・".join(f'{e(n)}の{e(x["label"].replace("おまけ：", ""))}' for n, x in picks)
                  + ("は毎周もらえ、" if g.get("loop") else "は、") + "すべて" + ("表示中のキャラ" if multi else c) + "を選ぶ前提で計算しています。") if picks else ""
