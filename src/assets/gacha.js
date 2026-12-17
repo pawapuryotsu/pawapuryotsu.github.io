@@ -7,6 +7,9 @@
   const G = JSON.parse(document.getElementById("gdata").textContent);
   const root = document.body.dataset.root || "./";
   const $ = (id) => document.getElementById(id);
+  // ボタンがどれだけ使われているかを GA4 に送る（イベント名 gacha_○○、2026-12-17 管理人「需要が無さそうなら削除を検討」）。
+  // GA4 の「レポート → エンゲージメント → イベント」でイベント名ごとの回数が見られる。gacha_id はどのガチャ記事か
+  const track = (name, p) => { try { if (typeof gtag === "function") gtag("event", name, Object.assign({ gacha_id: G.id }, p || {})); } catch (e) { } };
   const RS = ["PSR", "SR", "PR", "R"];
   const NCH = G.charas.length;   // 出現率アップキャラの人数（only・share の枠は人数で等分。pick＝選択券は必ず目当てキャラ）
   let CH = G.charas[0];          // 表示中のキャラ（複数キャラのガチャはボタンで切り替え）
@@ -106,7 +109,7 @@
     runOld();
   }
   if ($("g-oldgo")) {
-    $("g-oldgo").onclick = readOld;
+    $("g-oldgo").onclick = () => { track("gacha_old_calc"); readOld(); };
     $("g-oldclr").onclick = () => { document.querySelectorAll("[data-old]").forEach((el) => { el.value = ""; }); readOld(); };
   }
 
@@ -178,7 +181,7 @@
     }
     document.querySelectorAll("[data-goal]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.goal === goal));
   }
-  document.querySelectorAll("[data-goal]").forEach((b) => (b.onclick = () => { goal = b.dataset.goal; renderTable(); }));
+  document.querySelectorAll("[data-goal]").forEach((b) => (b.onclick = () => { goal = b.dataset.goal; track("gacha_goal", { goal }); renderTable(); }));
 
   // ---- 引いてみる ----
   function pullSlot(slot) {
@@ -261,6 +264,7 @@
     $("g-log").innerHTML = log.slice(-60).reverse().join("<br>");
   }
   document.querySelectorAll("[data-pull]").forEach((b) => (b.onclick = () => {
+    track("gacha_sim_pull", { pull: b.dataset.pull });
     for (let i = 0; i < +b.dataset.pull; i++) {
       const r = pullStep(st);
       r.forEach((k) => (k[0] === "o" ? HO[k.slice(1)]++ : H[k]++));
@@ -269,7 +273,7 @@
     }
     draw();
   }));
-  $("g-reset").onclick = reset;
+  $("g-reset").onclick = () => { track("gacha_sim_reset"); reset(); };
   // キャラの切り替え（複数キャラのガチャ）。表・文・シミュレータをそのキャラの分にする
   function setChara(k) {
     CH = G.charas.find((c) => c.key === k) || G.charas[0];
@@ -281,11 +285,13 @@
     reset();
     runOld();
   }
-  document.querySelectorAll("[data-chb]").forEach((b) => (b.onclick = () => setChara(b.dataset.chb)));
+  document.querySelectorAll("[data-chb]").forEach((b) => (b.onclick = () => { track("gacha_chara", { chara: b.dataset.chb }); setChara(b.dataset.chb); }));
   document.querySelectorAll("[data-chb]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.chb === CH.key));
   // 博士像の枚数は、画面の選択欄の値をそのまま使う（ブラウザの「戻る」で選択欄だけ復元されてもずれないように）
   function syncDJ() { document.querySelectorAll("[data-dj]").forEach((el) => { DJ[el.dataset.dj] = +el.value || 0; }); renderTable(); draw(); runOld(); }
-  document.querySelectorAll("[data-dj]").forEach((el) => (el.onchange = syncDJ));
+  document.querySelectorAll("[data-dj]").forEach((el) => (el.onchange = () => { track("gacha_dj", { kind: el.dataset.dj, n: +el.value || 0 }); syncDJ(); }));
+  // 博士像・旧バージョンの開閉欄を開いた回数
+  document.querySelectorAll("details.g-dj").forEach((d) => d.addEventListener("toggle", () => { if (d.open) track(d.classList.contains("g-old") ? "gacha_old_open" : "gacha_dj_open"); }));
   window.addEventListener("pageshow", syncDJ);
   reset();
   syncDJ();
