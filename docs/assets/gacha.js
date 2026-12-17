@@ -34,10 +34,13 @@
     return (l ? '<span class="cp-nw">' + l + "周</span>" : "") + (r ? (l ? "＋" : "") + '<span class="cp-nw">' + r + "ステップ</span>" : "");
   }
 
-  // ---- 旧バージョンの手持ち（入力欄があるガチャだけ） ----
-  // OLD.pool＝計算に使う旧カード [{r（0=R 1=PR 2=SR 3=PSR）, l（+いくつ）, n（枚数）}]。OLD.res＝計算結果（まだなら null）
-  const OLD = { pool: [], res: null, job: 0, worker: null };
-  const oldOn = () => OLD.pool.length > 0 && !CH.both;
+  // ---- 旧バージョン・以前に引いた同じバージョンの手持ち（入力欄があるガチャだけ） ----
+  // OLD.pool＝計算に使う旧カード、OLD.own＝以前に引いた同じバージョンのカード。どちらも [{r（0=R 1=PR 2=SR 3=PSR）, l（+いくつ）, n（枚数）}]
+  // 複数キャラのガチャはキャラごとに覚えておく（OLD.saved[キャラのkey]）。OLD.res＝計算結果（まだなら null）
+  const OLD = { pool: [], own: [], saved: {}, res: null, job: 0, worker: null };
+  const oldOn = () => (OLD.pool.length > 0 || OLD.own.length > 0) && !CH.both;
+  const NAMES = ["R", "PR", "SR", "PSR"];
+  const poolText = (pool) => pool.map((c) => NAMES[c.r] + "+" + c.l + "×" + c.n).join("・");
   function oldStatus(t, err) { const el = $("g-olds"); if (el) { el.textContent = t; el.classList.toggle("g-err", !!err); } }
   function runOld(job) {
     if (job) { startWorker(job); return; }
@@ -46,7 +49,7 @@
     startWorker(null, id);
   }
   function startWorker(job, id) {
-    if (!job && !oldOn()) { oldStatus(OLD.pool.length ? "「2人とも」では旧バージョンの手持ちは使いません。" : ""); renderTable(); draw(); return; }
+    if (!job && !oldOn()) { oldStatus(OLD.pool.length || OLD.own.length ? "「2人とも」では手持ちは使いません。" : ""); renderTable(); draw(); return; }
     if (!job) { oldStatus("計算中…（数秒〜数十秒かかります）"); renderTable(); draw(); }
     try {
       if (!OLD.worker) {
@@ -56,10 +59,9 @@
           if (m.progress) return;
           if (typeof m.id === "string") { simDone(m); return; }   // シミュレータ用の計算（下の MIX）
           if (m.id !== OLD.job) return;
-          if (m.error) { oldStatus(m.error === "too_many" ? "旧バージョンのカードの種類・枚数が多すぎて計算できません。影響の小さいカード（Rなど）から減らしてください。" : "計算できませんでした。通信状況を確認して、もう一度「計算する」を押してください。", true); return; }
+          if (m.error) { oldStatus(m.error === "too_many" ? "手持ちのカードの種類・枚数が多すぎて計算できません。影響の小さいカード（Rなど）から減らしてください。" : "計算できませんでした。通信状況を確認して、もう一度「計算する」を押してください。", true); return; }
           OLD.res = m;
-          const names = ["R", "PR", "SR", "PSR"];
-          oldStatus("旧バージョン（" + OLD.pool.map((c) => names[c.r] + "+" + c.l + "×" + c.n).join("・") + "）を使う前提の確率を表示中です（1%きざみ）。"
+          oldStatus([OLD.own.length ? "同じバージョン（" + poolText(OLD.own) + "）" : "", OLD.pool.length ? "旧バージョン（" + poolText(OLD.pool) + "）" : ""].filter((x) => x).join("と") + "を使う前提の確率を表示中です（1%きざみ）。"
             + (m.tier[0] > 1 || m.tier[1] > 3 ? "カードが多いため、合成の順番を調べる範囲をせばめて計算しました（実際より低めに出やすくなります）。" : ""));
           renderTable(); draw();
         };
@@ -67,7 +69,7 @@
       }
       if (job) { OLD.worker.postMessage(job); return; }
       OLD.worker.postMessage({ id, base: new URL(root + "assets/", location.href).href, steps: G.steps, loop: !!G.loop, kai: KAI, share: G.share, nch: NCH,
-        extra: CH.extra || [], old: OLD.pool, dj: Object.assign({}, DJ), KL: G.tables.KL });
+        extra: CH.extra || [], old: OLD.pool, own: OLD.own, dj: Object.assign({}, DJ), KL: G.tables.KL });
     } catch (e) { if (job) { SIMX.res = false; } else oldStatus("このブラウザでは旧バージョンの計算ができません。", true); }
   }
   // ---- シミュレータで出た別バージョン（json の "mix" があるガチャだけ） ----
@@ -85,29 +87,41 @@
   function curRes() {
     if (!mixN() || CH.both) return oldOn() ? OLD.res : undefined;
     const pool = (oldOn() ? OLD.pool : []).concat([["R", 0], ["PR", 1], ["SR", 2], ["PSR", 3]].filter(([k]) => HO[k]).map(([k, r]) => ({ r, l: 0, n: HO[k] })));
-    const key = JSON.stringify([pool, DJ]);
+    const own = oldOn() ? OLD.own : [];
+    const key = JSON.stringify([pool, own, DJ]);
     if (SIMX.key !== key) {
       SIMX.key = key; SIMX.res = null;
       runOld({ id: "s" + (++SIMX.n), sim: true, base: new URL(root + "assets/", location.href).href, steps: G.steps, loop: !!G.loop, kai: KAI, share: G.share, nch: NCH,
-        extra: [], old: pool, dj: Object.assign({}, DJ), KL: G.tables.KL });
+        extra: [], old: pool, own, dj: Object.assign({}, DJ), KL: G.tables.KL });
     }
     if (SIMX.res === false) return oldOn() ? OLD.res : undefined;   // 計算できないとき（カードが多すぎる等）は、シミュレータで出た別バージョンを使わない確率
     return SIMX.res;
   }
-  function readOld() {
+  function readBox(attr) {
     const pool = [];
-    document.querySelectorAll("[data-old]").forEach((el) => {
+    document.querySelectorAll("[data-" + attr + "]").forEach((el) => {
       const n = Math.max(0, Math.min(9, Math.floor(+el.value || 0)));
       el.value = n || "";
-      const [r, l] = el.dataset.old.split("_").map(Number);
+      const [r, l] = el.dataset[attr].split("_").map(Number);
       if (n) pool.push({ r, l, n });
     });
-    OLD.pool = pool;
+    return pool;
+  }
+  function readOld() {
+    OLD.pool = readBox("old");
+    OLD.own = readBox("own");
+    OLD.saved[CH.key || ""] = { pool: OLD.pool, own: OLD.own };
     runOld();
+  }
+  function loadOld() {   // キャラを切り替えたとき：そのキャラの分を入力欄に戻す
+    const sv = OLD.saved[CH.key || ""] || { pool: [], own: [] };
+    OLD.pool = sv.pool; OLD.own = sv.own;
+    for (const [attr, pool] of [["old", sv.pool], ["own", sv.own]])
+      document.querySelectorAll("[data-" + attr + "]").forEach((el) => { const [r, l] = el.dataset[attr].split("_").map(Number); const c = pool.find((x) => x.r === r && x.l === l); el.value = c ? c.n : ""; });
   }
   if ($("g-oldgo")) {
     $("g-oldgo").onclick = readOld;
-    $("g-oldclr").onclick = () => { document.querySelectorAll("[data-old]").forEach((el) => { el.value = ""; }); readOld(); };
+    $("g-oldclr").onclick = () => { document.querySelectorAll("[data-old],[data-own]").forEach((el) => { el.value = ""; }); readOld(); };
   }
 
   // ---- 周回ごとの確率 ----
@@ -118,7 +132,7 @@
     if (!OLD.res || !t) return null;
     // 旧バージョン込み：正確な「旧カードなし」の値に、旧カードで上がる分（同じ丸めの表で計算した差）を足す
     const o = OLD.res.tables[g], b = OLD.res.base[g];
-    return o.slice(0, t.length).map((v, i) => t[i] >= 100 ? 100 : Math.min(99.99, Math.max(t[i], t[i] + v - b[i])));
+    return o.slice(0, t.length).map((v, i) => t[i] >= 100 || v >= 100 ? 100 : Math.min(99.99, Math.max(t[i], t[i] + v - b[i])));
   }
   function table0(g) {
     const i3 = (DJ.SR * KL1 + DJ.PR) * KL1 + DJ.R;
@@ -218,9 +232,14 @@
     }
     return VS[(((DJ.PR * KL1 + DJ.R) * 5 + n - 1) * (CB + 1) + Math.min(h.PR, CB)) * (DB + 1) + Math.min(h.R, DB)];
   }
-  const pSR45 = (h) => pS(h, 5, h.SR - 1 + h.PSR);
-  const pLV40 = (h) => h.PSR > 0 ? 255 : pS(h, 3, h.SR - 1);
+  // 以前に引いた同じバージョンの手持ち（計算結果の own。gacha_old.js の ownSplit）を、目標ごとにガチャで出た分へ足す
+  const ownOf = () => { const R = curRes(); return R && R.own; };
+  const withS = (h) => { const o = ownOf(); return o ? Object.assign({}, h, { SR: h.SR + o.S.SR, PSR: h.PSR + o.S.PSR }) : h; };
+  const pSR45 = (h) => { h = withS(h); return pS(h, 5, h.SR - 1 + h.PSR); };
+  const pLV40 = (h) => { const o = ownOf(); if (o && o.psr) return 255; h = withS(h); return h.PSR > 0 ? 255 : pS(h, 3, h.SR - 1); };
   function pPSR50(h) {
+    const o = ownOf();
+    if (o) h = Object.assign({}, h, { PSR: h.PSR + o.P.PSR });
     if (h.PSR === 0) return 0;
     const n = 5 - (h.PSR - 1) - DJ.PSR;
     if (n <= 0) return 255;
@@ -279,6 +298,7 @@
     document.querySelectorAll("[data-chb]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.chb === CH.key));
     renderTable();
     reset();
+    loadOld();
     runOld();
   }
   document.querySelectorAll("[data-chb]").forEach((b) => (b.onclick = () => setChara(b.dataset.chb)));

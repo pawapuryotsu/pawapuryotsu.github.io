@@ -14,7 +14,7 @@
   // r：0=R 1=PR 2=SR 3=PSR、v：0=新バージョン 1〜=旧バージョン、l：上限開放の段階
   function merge(m, t, sameUp) {
     if (m.r === t.r) {
-      if (m.v === t.v) return m.l === 0 || (m.v > 0 && sameUp) ? [[1, 1]] : null;
+      if (m.v === t.v) return m.l === 0 || sameUp ? [[1, 1]] : null;   // 同じバージョン同士は、素材が上限開放済みでも100%で+1（管理人 2026-11-12・12-17）
       return m.l < 5 ? [[DIFF[m.l], 1]] : [[.75, 3], [.25, 2]];
     }
     if (m.r === t.r - 1) return m.l < 5 ? [[LOW[m.l], 1]] : [[.45, 2], [.55, 1]];
@@ -171,11 +171,27 @@
     return rep.find((s) => s.every && n % s.every === 0) || rep.find((s) => !s.every);
   }
   // job.sim＝true のときは、手持ち→完成確率の表（Ws・Wp）だけ返す（周回ごとの確率は作らない）
-  // job：{ steps, loop, share, nch, extra, old:[{r,l,n}], dj:{PSR,SR,PR,R}, KL }。get(path)＝assets/ 以下のファイルを ArrayBuffer で返す
+  // 以前に引いた「同じバージョン」の手持ち（job.own＝[{r,l,n}]、2026-12-17 管理人）の使い方。目標ごとに分ける：
+  //   ・目標と同じレアリティ（PSR目標のPSR・SR目標のSR）：一番上限開放が進んだ1枚をベースにし、残りは1枚ずつ100%で+1。
+  //     → 「+0のカードが (一番大きい+の数＋1)＋(残りの枚数) 枚」と同じなので、ガチャで出た分に足して数える（copies）
+  //   ・SR目標のPSR：+0なら素材（100%で+1）として同じく足す。上限開放済みのPSRは未検証なのでSRの素材にしない（Lv40は達成済み扱い）
+  //   ・それ以外（PSR目標のSR・PR・R、SR目標のPR・R）：旧バージョンと同じ仕組みで、同じバージョン（v=0）のカードとして合成を調べる
+  function ownSplit(own) {
+    const copies = (r) => { const cs = own.filter((c) => c.r === r && c.n > 0); if (!cs.length) return 0;
+      return Math.max(...cs.map((c) => c.l)) + 1 + cs.reduce((a, c) => a + c.n, 0) - 1; };
+    const cards = (rs) => { const o = []; for (const c of own) if (rs.includes(c.r)) for (let i = 0; i < c.n; i++) o.push({ r: c.r, v: 0, l: c.l }); return o; };
+    return {
+      S: { SR: copies(2), PSR: own.filter((c) => c.r === 3 && c.l === 0).reduce((a, c) => a + c.n, 0), cards: cards([0, 1]) },
+      P: { PSR: copies(3), cards: cards([0, 1, 2]) },
+      psr: own.some((c) => c.r === 3 && c.n > 0),
+    };
+  }
+  // job：{ steps, loop, share, nch, extra, old:[{r,l,n}], own:[{r,l,n}], dj:{PSR,SR,PR,R}, KL }。get(path)＝assets/ 以下のファイルを ArrayBuffer で返す
   async function run(job, get, progress) {
     const old = [];
     for (const c of job.old) for (let i = 0; i < c.n; i++) old.push({ r: c.r, v: 1, l: c.l });
-    const stS = plan(2, old), stP = plan(3, old);
+    const own = ownSplit(job.own || []);
+    const stS = plan(2, own.S.cards.concat(old)), stP = plan(3, own.P.cards.concat(old));
     if (!stS || !stP) return { error: "too_many" };
     progress && progress(1);
     const KL1 = job.KL + 1, dj = job.dj;
@@ -205,7 +221,7 @@
     }
     const termP = term, Wp = solve(wasm, stP, term, dims, aux).out;
     progress && progress(3);
-    if (job.sim) return { sim: true, Ws, Wp };   // シミュレータ用（手持ち→完成確率の表だけ。ガチャで出た別バージョンのカードを足したとき）
+    if (job.sim) return { sim: true, Ws, Wp, own };   // シミュレータ用（手持ち→完成確率の表だけ。ガチャで出た別バージョンのカードを足したとき）
     // ガチャを1枠ずつ引いて、ステップごとの確率を出す（gacha_calc/build_tables.py と同じ）
     const ex = wasm.exports;
     ex.reset();
@@ -216,31 +232,39 @@
     new Float32Array(ex.memory.buffer, pWs, Ws.length).set(Ws);
     new Float32Array(ex.memory.buffer, pTp, Wp.length).set(termP);
     new Float32Array(ex.memory.buffer, pTs, Ws.length).set(termS);
-    const start = [0, 0, 0, 0], AX = { PSR: 0, SR: 1, PR: 2, R: 3 };
+    const AX = { PSR: 0, SR: 1, PR: 2, R: 3 }, start = [0, 0, 0, 0];
     for (const x of job.extra || []) start[AX[x.rarity]] += x.n;
-    new Float64Array(ex.memory.buffer, pP, NP).fill(0);
-    new Float64Array(ex.memory.buffer, pP, NP)[((Math.min(start[0], 6) * (S + 1) + Math.min(start[1], S)) * (C + 1) + Math.min(start[2], C)) * (D + 1) + Math.min(start[3], D)] = 1;
-    const L = job.kai ? 10 : job.steps.length, out = { LV40: [], SR45: [], PSR50: [] };
-    // base＝旧カードなしを同じ表（1/255きざみに丸めた値）で計算したもの。ページ側で「正確な旧カードなしの値＋（out − base）」にして、丸めの誤差を打ち消す
-    const base = { LV40: [], SR45: [], PSR50: [] };
-    for (let st = 0; st < Math.max(90, 40 * L); st++) {
-      const step = stepAt(job, st);
-      for (const slot of step.slots) {
-        const pr = [0, 0, 0, 0];
-        for (const r in slot.rarity) pr[AX[r]] = slot.rarity[r] / 100 * (slot.target === "pick" ? 1 : (slot.target === "only" ? 1 : (slot.even ? 100 / slot.even : job.share[r]) / 100) / job.nch);
-        new Float64Array(ex.memory.buffer, pPr, 4).set(pr);
-        for (let i = 0; i < slot.n; i++) ex.pull(pP, pPr);
+    const L = job.kai ? 10 : job.steps.length, NSTEP = Math.max(90, 40 * L);
+    // 最初の手持ち s0 からガチャを1枠ずつ引き、ステップごとに eval_step（表 W1・W2）の値を返す（gacha_calc/build_tables.py と同じ）
+    function series(s0, W1, W2, stopAt) {
+      new Float64Array(ex.memory.buffer, pP, NP).fill(0);
+      new Float64Array(ex.memory.buffer, pP, NP)[((Math.min(s0[0], 6) * (S + 1) + Math.min(s0[1], S)) * (C + 1) + Math.min(s0[2], C)) * (D + 1) + Math.min(s0[3], D)] = 1;
+      const res = [];
+      for (let st = 0; st < Math.min(NSTEP, stopAt); st++) {
+        const step = stepAt(job, st);
+        for (const slot of step.slots) {
+          const pr = [0, 0, 0, 0];
+          for (const r in slot.rarity) pr[AX[r]] = slot.rarity[r] / 100 * (slot.target === "pick" ? 1 : (slot.target === "only" ? 1 : (slot.even ? 100 / slot.even : job.share[r]) / 100) / job.nch);
+          new Float64Array(ex.memory.buffer, pPr, 4).set(pr);
+          for (let i = 0; i < slot.n; i++) ex.pull(pP, pPr);
+        }
+        ex.eval_step(pP, W1, W2, dj.PSR, dj.SR, pOut);
+        const o = new Float64Array(ex.memory.buffer, pOut, 3);
+        res.push([o[0] * 100, o[1] * 100, o[2] * 100]);
       }
-      ex.eval_step(pP, pWp, pWs, dj.PSR, dj.SR, pOut);
-      const o = new Float64Array(ex.memory.buffer, pOut, 3);
-      out.LV40.push(o[0] * 100); out.SR45.push(o[1] * 100); out.PSR50.push(o[2] * 100);
-      const done = o[1] >= .999 && o[2] >= .995 && (st + 1) % L === 0;
-      ex.eval_step(pP, pTp, pTs, dj.PSR, dj.SR, pOut);
-      const b = new Float64Array(ex.memory.buffer, pOut, 3);
-      base.LV40.push(b[0] * 100); base.SR45.push(b[1] * 100); base.PSR50.push(b[2] * 100);
-      if (done) break;
+      return res;
     }
-    return { tables: out, base, Ws, Wp, moves: [stS.nMoves, stP.nMoves], tier: [stS.tier, stP.tier] };
+    // SR目標（Lv40・SR Lv45）とPSR目標（PSR Lv50）は、同じバージョンの手持ちの数え方が違うので別々に引く
+    const sS = start.slice(), sP = start.slice();
+    sS[0] += own.S.PSR; sS[1] += own.S.SR; sP[0] += own.P.PSR;
+    const rS = series(sS, pWp, pWs, Infinity), rP = series(sP, pWp, pWs, Infinity);
+    let n = rS.length;
+    for (let st = 0; st < rS.length; st++) if (rS[st][1] >= 99.9 && rP[st][2] >= 99.5 && (st + 1) % L === 0) { n = st + 1; break; }
+    const out = { LV40: rS.slice(0, n).map((o) => own.psr ? 100 : o[0]), SR45: rS.slice(0, n).map((o) => o[1]), PSR50: rP.slice(0, n).map((o) => o[2]) };
+    // base＝旧カード・手持ちなしを同じ表（1/255きざみに丸めた値）で計算したもの。ページ側で「正確な旧カードなしの値＋（out − base）」にして、丸めの誤差を打ち消す
+    const rB = series(start, pTp, pTs, n);
+    const base = { LV40: rB.map((o) => o[0]), SR45: rB.map((o) => o[1]), PSR50: rB.map((o) => o[2]) };
+    return { tables: out, base, Ws, Wp, own, moves: [stS.nMoves, stP.nMoves], tier: [stS.tier, stP.tier] };
   }
   root.GachaOld = { merge, graph, solve, plan, run };
   if (typeof importScripts === "function") {   // Web Worker として動くとき
