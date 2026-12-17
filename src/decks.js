@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"捕",rank:40,date:"2026-12-17",exp:5395144,f2p:true,r:"result_koshokan_8",a:"ability_koshokan_8",d:"main_koshokan_8",s:"sub_koshokan_8",u:"base_koshokan_8",
+       main:[["[エアギター]志藤玲美","SR",39],["響良牙","PSR",50],["[サンタ]神良美砂","PSR",46],["曙緋緒","SR",35],["[キャプテン]御幸一也","SR",35],["[わんこだよ！]パーちゃん","PSR",50]],
+       sub:[["本谷静人","SR",35],["久留米美加","SR",37],["神埼こりす","PSR",40]],
+       tips:["{赤太:シナリオキャラLv35だとコツイベントボーナスが低すぎるので今回は不採用。}コツボナが高いキャラでデッキを構築。"],memo:["セクション3で不眠症","魔物of甲子園0冊","肩力コツ取れず","最終盤の本の運×"],video:"vcDXWjSOnrE"},
       {pos:"三",rank:57,date:"2026-12-16",exp:6496796,r:"result_koshokan_7",a:"ability_koshokan_7",d:"main_koshokan_7",s:"sub_koshokan_7",u:"base_koshokan_7",
        main:[["[わんこだよ！]パーちゃん","PSR",50],["天道あかね","PSR",40],["[サンタ]神良美砂","PSR",50],["[キャプテン]御幸一也","PSR",50],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
        sub:[["本谷静人","SR",45],["[復活の二刀流]大谷翔平","PSR",50],["星烈明","SR",45]],
