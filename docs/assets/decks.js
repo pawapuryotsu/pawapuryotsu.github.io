@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"外",rank:40,date:"2026-12-21",exp:5418072,f2p:true,r:"result_koshokan_9",a:"ability_koshokan_9",d:"main_koshokan_9",s:"sub_koshokan_9",u:"base_koshokan_9",
+       main:[["[エアギター]志藤玲美","SR",39],["立野創史","SR",35],["[サンタ]神良美砂","PSR",46],["曙緋緒","SR",35],["[キャプテン]御幸一也","SR",35],["[わんこだよ！]パーちゃん","PSR",50]],
+       sub:[["本谷静人","SR",35],["[CUTIE]DJB-K","SR",35],["桜羽竜騎","SR",35]],
+       tips:["走力110まで伸ばすため敏捷の本を多めに獲得する","筋力は余りやすいので筋力の本は極力取らず、Lv0の筋力の本もセクション2以降で除外していく。"],memo:["魔物of甲子園2冊","試行回数1回"]},
       {pos:"捕",rank:40,date:"2026-12-17",exp:5395144,f2p:true,r:"result_koshokan_8",a:"ability_koshokan_8",d:"main_koshokan_8",s:"sub_koshokan_8",u:"base_koshokan_8",
        main:[["[エアギター]志藤玲美","SR",39],["響良牙","PSR",50],["[サンタ]神良美砂","PSR",46],["曙緋緒","SR",35],["[キャプテン]御幸一也","SR",35],["[わんこだよ！]パーちゃん","PSR",50]],
        sub:[["本谷静人","SR",35],["久留米美加","SR",37],["神埼こりす","PSR",40]],
