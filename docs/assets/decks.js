@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"一",rank:37,date:"2026-12-22",exp:5575308,f2p:true,r:"result_koshokan_12",a:"ability_koshokan_12",d:"main_koshokan_12",s:"sub_koshokan_12",u:"base_koshokan_12",
+       main:[["立野創史","SR",35],["[超銀河☆ブルーム]上下沙優","SR",35],["[サンタ]神良美砂","PSR",46],["天道あかね","SR",35],["[キャプテン]御幸一也","SR",35],["[わんこだよ！]パーちゃん","PSR",50]],
+       sub:[["本谷静人","SR",35],["蔦枝心音","PSR",40],["紋別青葉","SR",37]],
+       tips:["捕球とパワーを限界まで上げるために精神と筋力の本を多めに獲得する。"],memo:["試行回数2回","魔物of甲子園1冊","肩力コツなし","友情特殊能力1欠け"],video:"なし"},
       {pos:"遊",rank:37,date:"2026-12-22",exp:5456893,f2p:true,r:"result_koshokan_11",a:"ability_koshokan_11",d:"main_koshokan_11",s:"sub_koshokan_11",u:"base_koshokan_11",
        main:[["本谷静人","SR",35],["[エアギター]志藤玲美","SR",39],["[サンタ]神良美砂","PSR",46],["天道あかね","SR",35],["[キャプテン]御幸一也","SR",35],["[わんこだよ！]パーちゃん","PSR",50]],
        sub:[["柳瀬カリカ","SR",35],["曙緋緒","SR",35],["神埼こりす","PSR",40]],
