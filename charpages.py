@@ -1010,7 +1010,8 @@ def generate(chars_path, src, decks, noindex=True):
                      f"title: {full}{'（' + alias + '）' if alias else ''}の評価とイベント・金特｜パワプロアプリ攻略ベース\n")
                     + f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} の評価（シナリオ別ランキング）、ボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
         else:
-            meta = (f"title: {full}のデータ・イベントまとめ｜パワプロアプリ攻略ベース\n"
+            alias = config.get("タイトルに入れる別の呼び方", {}).get(name)   # 評価が無いキャラにも別の呼び方を入れる（ゴクゥ→ゴクウ、2026-12-23 管理人）
+            meta = (f"title: {full}{'（' + alias + '）' if alias else ''}のデータ・イベントまとめ｜パワプロアプリ攻略ベース\n"
                     f"description: パワプロアプリ（サクセス・パワクエ共通）のイベキャラ {full}{yomi_paren(c)} のボーナス、金特、イベント選択肢、選手能力をまとめています。\n")
         # トップ「最近の更新」での名前（管理人指示 2026-11-12）
         meta += f"recent_title: {full}のイベント{'・評価' if has_eval(c, text) else ''}\n"
@@ -1039,8 +1040,9 @@ def generate(chars_path, src, decks, noindex=True):
         c["_icon"] = find_icon(chars_path, c, pid)
         c["_rt"] = f"{full}のデータ"
         items.append((pid, c, full))
-        meta = (f"title: {full}のデータ・イベントまとめ｜パワプロアプリ攻略ベース\n"
-                f"description: パワプロアプリのイベキャラ {full}{yomi_paren(c)} のページです。データは準備中です。\n"
+        alias = config.get("タイトルに入れる別の呼び方", {}).get(full)   # 準備中のページにも別の呼び方（ゴクゥ→ゴクウ、2026-12-23 管理人）
+        meta = (f"title: {full}{'（' + alias + '）' if alias else ''}のデータ・イベントまとめ｜パワプロアプリ攻略ベース\n"
+                f"description: パワプロアプリのイベキャラ {full}{'（' + alias + '）' if alias else ''}{yomi_paren(c)} のページです。データは準備中です。\n"
                 + (f"recent_title: {full}のデータ\npublished: {st['公開日時'][:10]}\n" if public else "")
                 + f"path: chars/{pid}/\nnav: none\ncrumb: {full}\n" + ("" if public else "noindex: yes\n"))   # データ未入力（準備中だけ）のページは、公開日時までは検索に出さない
         body = (head_html(full, c, pid)
