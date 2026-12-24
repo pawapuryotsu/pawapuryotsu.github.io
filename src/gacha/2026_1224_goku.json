@@ -1,0 +1,357 @@
+{
+ "id": "2026_1224_goku",
+ "title": "12周年記念 超パワフルスペシャルステップアップガチャ",
+ "chara": "ゴクゥ",
+ "char_page": "chars/0057/",
+ "period": "2026年12月24日(木)14:00〜1月14日(木)8:59",
+ "checked": "2026-12-24",
+ "loop": false,
+ "sources": [
+  {
+   "label": "ガチャのお知らせ",
+   "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1224_Gacha_r5N9JXm-e.php?set_user_id=0"
+  },
+  {
+   "label": "提供割合",
+   "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/gacha_probs/event_6671_LmFRXPic.php?set_user_id=0"
+  },
+  {
+   "label": "出現キャラ一覧",
+   "url": "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/gacha_list.php?gacha_id=6671&set_user_id=0"
+  }
+ ],
+ "kai": true,
+ "steps": [
+  {
+   "name": "購入1回目",
+   "pulls": 6,
+   "cost": 25,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「PR」以上の「ゴクゥ」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 96.5
+     },
+     "target": "only"
+    },
+    {
+     "n": 5,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入2回目",
+   "pulls": 10,
+   "cost": 40,
+   "slots": [
+    {
+     "n": 10,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入3回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "share",
+     "even": 7
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入4回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 10,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入5回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「ゴクゥ / 曙 緋緒 / 潮来 美霊」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "share",
+     "even": 3
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入6回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「ゴクゥ」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 99.5
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入7回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 10,
+     "label": "「ゴクゥ / 曙 緋緒 / 潮来 美霊」のみ",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 3
+    }
+   ]
+  },
+  {
+   "name": "購入8回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「SR」以上の「ゴクゥ」1枚確定枠",
+     "rarity": {
+      "PSR": 10,
+      "SR": 90
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入9回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 2,
+     "label": "「PSR」2枚確定枠",
+     "rarity": {
+      "PSR": 100
+     },
+     "target": "share",
+     "even": 7
+    },
+    {
+     "n": 8,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入10回目",
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「PSR」の「ゴクゥ」1枚確定枠",
+     "rarity": {
+      "PSR": 100
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 20.95,
+      "R": 75.55
+     },
+     "target": "share",
+     "even": 7
+    }
+   ]
+  },
+  {
+   "name": "購入11回目以降（20回ごとを除く）",
+   "from": 11,
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「PR」以上の「ゴクゥ / 曙 緋緒 / 潮来 美霊」1枚確定枠",
+     "rarity": {
+      "PSR": 0.5,
+      "SR": 3,
+      "PR": 96.5
+     },
+     "target": "share",
+     "even": 3
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 3
+    }
+   ]
+  },
+  {
+   "name": "購入20回ごと（20回目・40回目など）",
+   "from": 11,
+   "every": 20,
+   "pulls": 10,
+   "cost": 50,
+   "slots": [
+    {
+     "n": 1,
+     "label": "「PSR」の「ゴクゥ」1枚確定枠",
+     "rarity": {
+      "PSR": 100
+     },
+     "target": "only"
+    },
+    {
+     "n": 9,
+     "label": "上記以外",
+     "rarity": {
+      "PSR": 1,
+      "SR": 6,
+      "PR": 20.95,
+      "R": 72.05
+     },
+     "target": "share",
+     "even": 3
+    }
+   ]
+  }
+ ],
+ "comment": [
+  "結論：ゴクゥPSR50またはSR45を作れるだけの余裕があるのなら回すべきでしょう。中途半端に回すのはよくないです。",
+  "{青太:PSR50のボーナスは圧倒的ですし、例年の年末キャラやパワプロの日のキャラと比較してLv45とPSR50の性能差にそこまで大きな差がないのが特徴です。}（全く差がない訳ではないですが）",
+  "SR45は、ガチャステップ10+ダイジョーブ博士+PSRをSRに混ぜる事でそこそこの確率で完成可能です。",
+  "他の6キャラクターも優秀ですが、注意が必要です。",
+  {
+   "box": [
+    "[わんこだよ！]パーちゃん・・・現在野手テンプレですが、{赤太:PSR42未満だと性能がガクっと落ちます。このガチャだけで上限開放するのは難しいため、1からPSR42以上にするのは非現実的です。}",
+    "曙緋緒・潮来美霊・・・{赤太:PSR50未満だと性能がかなり落ちます。}最低でもLv45に出来ないと活躍は厳しいかもしれません。",
+    "[エアギター]志藤玲美・・・至高の外野手を所持していますが、{赤太:ボーナスがやや弱めなため、外野手必須ではなくなる可能性が高いです。}{青太:一方、Lv35で完成形なうえ、貴重なメンタル練習持ちなので無課金や新規にとっては嬉しいキャラと言えるでしょう。}",
+    "[バス停前]田中山太郎・・・{青太:PSR覚醒をすればLv40でも扱いやすくなるので無課金や新規向けのキャラと言えます。}{赤太:逆にSRだとサクセスで全く使えません。}過去のPSR選択ガチャ券を所持していれば、そちらで選択する事も可能です。",
+    "[闇の貴公子]暗黒スバル・・・現在の先発育成で非常に強力ですが、{赤太:次期環境(例年通りなら2月)は戦力外になると予想しています。}"
+   ]
+  }
+ ],
+ "comment_date": "2026/12/24"
+}

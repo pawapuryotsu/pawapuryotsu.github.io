@@ -37,20 +37,28 @@ def _rate_table(g):
             who = (f'<wbr><span class="cp-nw">（{e(g["chara"])}のみ）</span>' if x["target"] == "only"
                    else '<wbr><span class="cp-nw">（目当てのキャラを選ぶ）</span>' if x["target"] == "pick" else "")
             rows.append(f'<tr class="g-s{i % 4 + 1}"><td class="g-l">{e(s["name"])}<br><small><span class="cp-nw">{kind}{x["n"]}枚</span>{who}</small></td>{cells}</tr>')
-    share = "・".join(f'<span class="cp-nw">{r} {_pct(g["share"][r])}</span>' for r in RS if r in g["share"])
+    share = "・".join(f'<span class="cp-nw">{r} {_pct(g["share"][r])}</span>' for r in RS if r in g.get("share", {}))
     ev = sorted({x["even"] for s in g["steps"] for x in s["slots"] if x.get("even")})
     ev_steps = [s["name"] for s in g["steps"] if any(x.get("even") for x in s["slots"])]
     ev_note = (f'<p>{e("・".join(ev_steps[:1] + ev_steps[-1:]) if len(ev_steps) < 3 else e(ev_steps[0]) + "〜" + e(ev_steps[-1]))}の{e(g["chara"])}のみの枠以外は出現率アップがなく、'
                f'そのレアリティの{ev[0]}人（{e(g["chara"])}を含む）で均一として計算しています（1人あたり約{100 / ev[0]:.2f}%）。下の割合は、それ以外の回の枠です。</p>') if len(ev) == 1 else ""
+    if len(ev) > 1 and not g.get("share"):   # 出現キャラの人数が回・枠で変わり、出現率アップが無いガチャ（例 2026_1224_goku：7人の回と3人の回、2026-12-24）
+        ev_note = (f'<p>{e(g["chara"])}のみの枠以外は出現率アップがなく、出現キャラ（{e(g["chara"])}を含む）で均一として計算しています。'
+                   + "1人あたり、" + "、".join(f'{n}人の枠は約{100 / n:.2f}%' for n in sorted(ev, reverse=True)) + 'です。</p>')
     return ('<div class="bt-wrap"><table class="bt g-t"><thead><tr><th scope="col">枠</th>' + "".join(f'<th scope="col">{r}</th>' for r in RS)
             + "</tr></thead><tbody>" + "".join(rows) + "</tbody></table></div>"
             + (f'<p>{e(g["chara"])}のみの枠以外で、そのレアリティが出たときに{e(g["chara"])}の{"どちらか" if len(g["charas"]) == 2 else "いずれか"}になる割合（{len(g["charas"])}人合計。1人あたりはこの{len(g["charas"])}分の1）：{share}</p>'
-               if g.get("charas") else ev_note + f'<p>{e(g["chara"])}のみの枠以外で、そのレアリティが出たときに{e(g["chara"])}になる割合：{share}</p>'))
+               if g.get("charas") else ev_note + (f'<p>{e(g["chara"])}のみの枠以外で、そのレアリティが出たときに{e(g["chara"])}になる割合：{share}</p>' if share else "")))
 
 
 def gw(g):
     """タイトル・見出しでの呼び方。イベキャラ復刻のガチャ（json の "revival": true）は「復刻ガチャ」（管理人 2026-11-17）"""
     return "復刻ガチャ" if g.get("revival") else "ガチャ"
+
+
+def _com_html(com):
+    """評価文の段落。{"box": [段落…]} は緑の枠で囲む（管理人 2026-12-24）"""
+    return "".join(f'<div class="g-gbox">{charpages.paras(x["box"])}</div>' if isinstance(x, dict) else charpages.paras([x]) for x in com)
 
 
 def _eval_html(g, src_dir):
@@ -68,7 +76,7 @@ def _eval_html(g, src_dir):
         chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if fixed_evals(g, ch["chara"]))
     if not com and not chara_eval:
         return ""
-    out = '<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
+    out = '<h2 id="eval">管理人の評価</h2>' + _com_html(com)
     if com and g.get("comment_date"):
         out += f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>'
     if chara_eval:
@@ -161,7 +169,7 @@ def _body(g, root_icon, src_dir):
         return f'<span data-ch="both" hidden>{t}</span>' if both else ""
 
     c = per(lambda ch: e(ch["chara"]))
-    data = {k: g[k] for k in ("id", "chara", "loop", "share", "steps")}
+    data = {k: g.get(k, {}) if k == "share" else g[k] for k in ("id", "chara", "loop", "share", "steps")}
     kai = bool(g.get("kai"))   # 購入回数で中身が変わるガチャ（例 2026_1210_kiril）。「周」の代わりに「購入○回」で数える
     data["kai"] = kai
     data["charas"] = [{"key": ch["key"], "chara": ch["chara"], "extra": ch.get("extra", []), "tables": ch["tables"], "both": ch.get("both", False)} for ch in views]
@@ -343,7 +351,7 @@ def _list_eval(g):
     com = g.get("comment") or []
     if not com:
         return ""
-    return ('<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
+    return ('<h2 id="eval">管理人の評価</h2>' + _com_html(com)
             + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>' if g.get("comment_date") else ""))
 
 
