@@ -1,5 +1,5 @@
 # パワプロアプリ攻略ベース：src/ の部品から公開用の docs/ を作る
-#   python3 build.py [chars.json の場所]
+#   python3 build.py [chars.json の場所] [--allow-old]
 # chars.json を省くと ../pawa-data/event-chars/chars.json を使う。
 import json, pathlib, re, shutil, sys
 from datetime import date
@@ -24,7 +24,58 @@ NAV = [("koshokan", "success/koshokan/", "古書館高校<small>野手</small>")
 
 here = pathlib.Path(__file__).parent
 src, out = here / "src", here / "docs"
+# --allow-old を付けると、下の「古いデータ」チェックで止まらずに続ける（わざと古いデータで作る時だけ）
+ALLOW_OLD = "--allow-old" in sys.argv
+if ALLOW_OLD:
+    sys.argv.remove("--allow-old")
 chars = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here.parent / "pawa-data" / "event-chars" / "chars.json"
+
+
+def check_chars_fresh(chars_path):
+    """古いキャラデータで作り直さないためのチェック（2026-12-24 管理人）。
+    ① pawa-data の main に、手元に無い event-chars の変更（新キャラ・アイコンなど）があれば止める
+    ② 今公開している docs/data/chars.json にいるキャラが、渡した chars.json にいなければ止める"""
+    import subprocess
+    problems = []
+    repo_dir = pathlib.Path(chars_path).resolve().parent
+
+    def git(*a, timeout=60):
+        return subprocess.run(["git", "-C", str(repo_dir), *a], capture_output=True, text=True, timeout=timeout)
+    try:
+        top = git("rev-parse", "--show-toplevel")
+        if top.returncode == 0:
+            f = git("fetch", "-q", "origin", "main")
+            if f.returncode != 0:
+                print("※注意：pawa-data の最新（origin/main）を取れませんでした。最新かどうかは確かめていません。")
+            else:
+                behind = git("-c", "core.quotepath=false", "diff", "--name-only", "HEAD...FETCH_HEAD", "--", ".").stdout.splitlines()
+                if behind:
+                    problems.append("pawa-data の main に、手元に無い変更があります（" + "、".join(behind[:5])
+                                    + (" ほか" if len(behind) > 5 else "") + "）。\n"
+                                    "  → pawa-data で git fetch origin main して main を取り込む（または main を取り出す）と直ります。")
+    except (OSError, subprocess.TimeoutExpired):
+        print("※注意：git が使えないため、pawa-data が最新かは確かめていません。")
+    pub_json = out / "data" / "chars.json"
+    if pub_json.exists():
+        try:
+            old_names = {c.get("name") for c in json.loads(pub_json.read_text(encoding="utf-8"))}
+            new_names = {c.get("name") for c in json.loads(pathlib.Path(chars_path).read_text(encoding="utf-8"))}
+            lost = sorted(n for n in old_names - new_names if n)
+            if lost:
+                problems.append("今公開しているキャラが、渡した chars.json にいません：" + "、".join(lost[:10])
+                                + (" ほか" if len(lost) > 10 else ""))
+        except (ValueError, OSError):
+            pass
+    if problems:
+        print("【止めました】古いキャラデータで作り直そうとしています。")
+        for x in problems:
+            print("・" + x)
+        print("わざと古いデータで作る時だけ、最後に --allow-old を付けて実行してください。")
+        sys.exit(1)
+
+
+if not ALLOW_OLD:
+    check_chars_fresh(chars)
 pub = ADSENSE_CLIENT.replace("ca-", "")
 
 
