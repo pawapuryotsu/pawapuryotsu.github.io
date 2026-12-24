@@ -379,13 +379,13 @@ def _item(i):
 def _choice_name(t):
     """選択肢の名前。（イベント継続）（成功）（彼女になる）は青、（イベント終了）（失敗）は赤で、改行して出す。
     成功・失敗の表記は「（成功）」「（失敗）」に統一（「成功時」「失敗時」と書いても同じ表示）"""
-    m = re.match(r"^(.*?)\s*[（(](イベント継続|イベント終了|彼女になる|彼女にならない|金特2個ルート|金特1個ルート|成功時|失敗時|成功|失敗[0-9０-９]*)[）)]$", t, re.S)
+    m = re.match(r"^(.*?)\s*[（(](イベント継続|イベント終了|彼女になる|彼女にならない|金特2個ルート|金特1個ルート|成功時|失敗時|大成功|成功|失敗[0-9０-９]*)[）)]$", t, re.S)
     if not m and t.strip() in ("成功時", "失敗時", "成功", "失敗"):
         m = re.match(r"^()(.+)$", t.strip())
     if not m:
         return e(t).replace("\n", "<br>")
     lab = m.group(2).rstrip("時")
-    cls = "cp-cont" if lab in ("イベント継続", "成功", "彼女になる", "金特2個ルート") else "cp-end"   # 「失敗1」「失敗2」のように失敗が複数ある時も赤（枢木スザク、2026-12-05）   # 金特2個ルート＝青・金特1個ルート＝赤（どちらも継続、[サンタ]神良美砂、2026-12-04 管理人）。 告白の（彼女になる）は青・（彼女にならない）は赤（2026-11-26 管理人）
+    cls = "cp-cont" if lab in ("イベント継続", "成功", "大成功", "彼女になる", "金特2個ルート") else "cp-end"   # 「失敗1」「失敗2」のように失敗が複数ある時も赤（枢木スザク、2026-12-05）   # 金特2個ルート＝青・金特1個ルート＝赤（どちらも継続、[サンタ]神良美砂、2026-12-04 管理人）。 告白の（彼女になる）は青・（彼女にならない）は赤（2026-11-26 管理人）
     return (f'{e(m.group(1))}<br>' if m.group(1) else "") + f'<span class="{cls}">（{lab}）</span>'
 
 
@@ -949,6 +949,8 @@ def head_html(full, c, pid=None, evaluated=False):
 
 def generate(chars_path, src, decks, noindex=True):
     config = json.loads((src / "chars" / "config.json").read_text(encoding="utf-8"))
+    global NEW_EXTRA
+    NEW_EXTRA = config.get("新キャラクター欄に出す追加", {})
     # 「重要ボーナスの予約」：日時（日本時間）を過ぎたビルドから、書いた種別の重要ボーナス・タップ欄の並びに切り替える（2026-11-25 管理人「11/26 14時に自動で変更」）
     for r in config.get("重要ボーナスの予約", []):
         if _now_jst() >= r["日時"]:
@@ -1201,12 +1203,22 @@ def top_new_icons(items):
     return f'<span class="gc-icons">{"".join(out)}</span>' if out else ""
 
 
+NEW_EXTRA = {}
+
+
 def new_chars_html(items):
     """イベキャラ一覧の上の「新キャラクター」欄（2026-11-26 管理人）。見た目はトップの「最近の更新」と同じ。
     初登場日（実装日）から3週間の日の14時（日本時間）に外す。サイトを更新しない日でも消えるように、ページの中でも日時を見て消す"""
     now, rows = _now_jst(), []
-    for pid, c, full in sorted(items, key=lambda t: (t[1].get("実装日") or "", t[0]), reverse=True):
-        d = c.get("実装日") or ""
+    # 昔のキャラでも覚醒追加などで新キャラクター欄に出すキャラ（config「新キャラクター欄に出す追加」：番号→{"日付","表記"}、2026-12-24 管理人 [バス停前]田中山太郎）
+    extra = NEW_EXTRA
+    def _start(t):
+        x = extra.get(t[0])
+        return (x or {}).get("日付") or t[1].get("実装日") or ""
+    for pid, c, full in sorted(items, key=lambda t: (_start(t), t[0]), reverse=True):
+        x = extra.get(pid) or {}
+        d = _start((pid, c))
+        lab = x.get("表記", "初登場") if x else "初登場"
         try:
             start = datetime.strptime(d, "%Y/%m/%d")
         except ValueError:
@@ -1215,8 +1227,8 @@ def new_chars_html(items):
         if until <= now or start.strftime("%Y-%m-%d") > now[:10]:
             continue
         img = f'<img class="news-icon" src="../img/chars/{pid}.png" alt="" width="44" height="44" loading="lazy">' if c.get("_icon") else ""
-        rows.append(f'<li{"" if img else " class=rc-noimg"} data-until="{until}"><a href="{pid}/">{img}<span><small class="rc-meta">{e(d)} 初登場</small>'
-                    f'<b>{_nice_name(c.get("_rt") or full)}</b></span></a></li>')
+        rows.append(f'<li{"" if img else " class=rc-noimg"} data-until="{until}"><a href="{pid}/">{img}<span><small class="rc-meta">{e(d)} {e(lab)}</small>'
+                    f'<b>{_nice_name(c.get("_rt") or full)}{"<span class=cp-nw>（" + e(lab) + "）</span>" if x else ""}</b></span></a></li>')
     if not rows:
         return ""
     return ('<div class="cl-new"><h2 class="sec"><span class="mk red"><i>新キャラクター</i></span></h2>'
