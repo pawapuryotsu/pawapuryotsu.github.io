@@ -5,6 +5,7 @@
 ## しくみ
 - `src/` … 元の部品（`layout.html`＝ヘッダー・フッター共通、`pages/*.html`＝各ページの本文、`decks.js`＝デッキのデータ、`assets/`、`img/decks/`）
 - `build.py` … `src/` から公開用の `docs/` を作る。`python3 build.py <chars.json>`
+  - 古いキャラデータで作り直さないよう、最初に自動チェックする（2026-12-24 管理人）：①渡した chars.json の pawa-data に、main の event-chars の変更（新キャラ・アイコンなど）で手元に無いものがある ②今公開中の docs/data/chars.json にいるキャラが渡した chars.json にいない、のどちらかなら【止めました】と出して止まる。わざと古いデータで作る時だけ `--allow-old` を付ける。
 - `docs/` … 公開されるファイル（自動で作るので手で直さない）
 
 ## よく変える設定（build.py の上のほう）
