@@ -83,7 +83,7 @@
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_rtm/26win/rank_26win_overview_cpU6hSPw.php": {
    "題": "リアルタイム対戦　段位戦「冬ノ弐」　開催！",
    "扱い": "載せている",
-   "指紋": "5cba59ba19c93f17",
+   "指紋": "fd956d60842349c7",
    "載せ先": "event/campaign/#dan_fuyu2"
   },
   "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_hasya/overview.php": {
@@ -202,6 +202,22 @@
    "題": "ループガチャ　TVアニメ『ダイヤのA actⅡ-SS-』　コラボ記念",
    "扱い": "載せない",
    "指紋": "cb49fb5ac77e8c88"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_gacha/2026_1224_Gacha_r5N9JXm-e.php": {
+   "題": "12周年記念 超パワフルスペシャルステップアップガチャ",
+   "扱い": "載せない",
+   "指紋": "80c6783c49cbd808"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12424": {
+   "題": "ゴクゥ登場記念セール!!【期間中1回限り】パワストーン52個 2400円で販売！",
+   "扱い": "載せない",
+   "指紋": "5520534abd8daf9a"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/event_timeknockout/overview.php": {
+   "題": "タイムノックアウト ～ゴクゥのパワフル現代漫遊記～",
+   "扱い": "載せている",
+   "指紋": "2847d6a3776b45aa",
+   "載せ先": "event/timeknockout_goku/"
   }
  }
 }
