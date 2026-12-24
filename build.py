@@ -352,7 +352,8 @@ try:
     _CHAR_FROM = _hu.get("最近の更新に出すイベキャラの実装日", "2026/11/01")
     for _pid, _nm in _cfg.get("公開するキャラ", {}).items():
         _CHAR_PAGES.add(f"chars/{_pid}/")
-        if ((_cj.get(_nm) or {}).get("実装日") or "") < _CHAR_FROM:
+        # 実装日が古くても覚醒追加などで出したいキャラは「実装日が古くても出すイベキャラ」に番号を書く（2026-12-24 管理人、[バス停前]田中山太郎）
+        if ((_cj.get(_nm) or {}).get("実装日") or "") < _CHAR_FROM and _pid not in _hu.get("実装日が古くても出すイベキャラ", []):
             HOME_SKIP.add(f"chars/{_pid}/")
     for _pid, _st in _cfg.get("準備中のキャラ", {}).items():   # 公開日時のある準備中キャラも、公開後は新イベキャラとして2週間出す（noindex の間は出ない）
         if _st.get("公開日時"):
