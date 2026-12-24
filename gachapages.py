@@ -56,6 +56,11 @@ def gw(g):
     return "復刻ガチャ" if g.get("revival") else "ガチャ"
 
 
+def _com_html(com):
+    """評価文の段落。{"box": [段落…]} は緑の枠で囲む（管理人 2026-12-24）"""
+    return "".join(f'<div class="g-gbox">{charpages.paras(x["box"])}</div>' if isinstance(x, dict) else charpages.paras([x]) for x in com)
+
+
 def _eval_html(g, src_dir):
     """「管理人の評価」。comment＝管理人の考え（文字の色指定 {太:…} などはキャラページと同じ）。
     イベキャラとしての評価は、ランキングでのランクだけ出す（評価文は長くなるので載せない。管理人 2026-11-12）"""
@@ -71,7 +76,7 @@ def _eval_html(g, src_dir):
         chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if fixed_evals(g, ch["chara"]))
     if not com and not chara_eval:
         return ""
-    out = '<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
+    out = '<h2 id="eval">管理人の評価</h2>' + _com_html(com)
     if com and g.get("comment_date"):
         out += f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>'
     if chara_eval:
@@ -346,7 +351,7 @@ def _list_eval(g):
     com = g.get("comment") or []
     if not com:
         return ""
-    return ('<h2 id="eval">管理人の評価</h2>' + charpages.paras(com)
+    return ('<h2 id="eval">管理人の評価</h2>' + _com_html(com)
             + (f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>' if g.get("comment_date") else ""))
 
 
