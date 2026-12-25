@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 # --full：キャラ別スライドの下を空けず、Tier表と重要ボーナスの枠を画面の下まで伸ばす版（出力は <キー>_full/。2026-11-30 管理人「試しに」）
 FULL = "--full" in sys.argv
-_args = [a for a in sys.argv[1:] if a != "--full"]
+_args = [a for i, a in enumerate(sys.argv[1:], 1)
+         if a not in ("--full", "--new", "--down") and sys.argv[i - 1] not in ("--new", "--down")]
 KEY = _args[0] if _args else "roman"
 DEST = Path(_args[1]) if len(_args) > 1 else HERE / "out"
 CH_H = 942 if FULL else 740
@@ -84,6 +85,10 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .ic img+span{margin-top:6px}
 .ic em{font-style:normal;font-weight:800;font-size:var(--sm);white-space:nowrap;letter-spacing:-.5px}
 .rk-school{color:#1565c0}.rk-supreme{color:#c62828}
+.ic.new::before,.ic.down::before{content:"";position:absolute;left:-6px;right:-6px;top:-6px;bottom:-6px;border-radius:8px;z-index:-1}
+.ic.new::before{background:#fff6c4;box-shadow:0 0 0 5px #ffe066}   /* 今回の新規ランクイン＝薄い黄色の枠（2026-12-25 管理人） */
+.ic.down::before{background:#ffe3e3;box-shadow:0 0 0 5px #ffa8a8}   /* 今回ランクダウン＝薄い赤の枠 */
+.ic{z-index:0}
 .ic.sel::after{content:"";position:absolute;left:-7px;right:-7px;top:-8px;bottom:-10px;border:7px solid #e8000b;border-radius:4px}
 .panel{position:absolute;left:""" + str(TT_W + 30) + """px;top:118px;width:""" + str(1900 - TT_W - 30) + """px;height:""" + str(CH_H) + """px;background:#fff;border-radius:6px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:26px 34px;overflow:hidden}
 .panel h2{font-weight:900;font-size:46px;line-height:1.2;padding-left:22px;border-left:12px solid #2e7d32;margin-bottom:18px;white-space:nowrap}
@@ -94,6 +99,7 @@ body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'
 .panel tr:first-child{border-top:0}
 .panel td .awk{white-space:nowrap;font-size:.62em;font-weight:800;color:#555;margin-left:4px}
 .panel td .step{display:block;white-space:nowrap;color:#d62828;font-size:.88em}
+.panel td .step.psr-awk,.panel td .psr-awk{color:#1a3d8f}   /* PSR覚醒は濃い青（キャラページと同じ） */
 .panel td .step small{font-size:.62em;font-weight:800;margin-left:2px}
 .panel td{white-space:nowrap}
 .panel .gx{margin-top:22px;padding-top:20px;border-top:4px solid #33415c}   /* 上の線で基礎上限などと区切る（2026-11-30 管理人） */.panel .gx h3{font-weight:900;font-size:36px;padding-left:18px;border-left:10px solid #1a5fd0;margin-bottom:8px}
@@ -113,8 +119,11 @@ window.fit=()=>{
     if(need<tw.offsetWidth){tw.style.width=need+'px';const p2=document.querySelector('.panel');if(p2){const l=tw.offsetLeft+need+22;p2.style.left=l+'px';p2.style.width=(1900-l)+'px'}}}
   // ボーナス欄：はみ出すなら全体を小さくする
   const pn=document.querySelector('.panel');
-  if(pn){const h=pn.querySelector('h2');let s=46;while(h.scrollWidth>h.clientWidth&&s>26){s-=2;h.style.fontSize=s+'px'}
-    let z=tw?2.4:1;const tg=pn.querySelector('.pz')||pn.querySelector('table');if(tw){tg.style.zoom=z;const h2=pn.querySelector('h2');let hs=46;while(h2.scrollWidth<=h2.clientWidth&&hs<64){hs+=2;h2.style.fontSize=hs+'px'}if(h2.scrollWidth>h2.clientWidth){hs-=2;h2.style.fontSize=hs+'px'}}
+  if(pn){const h=pn.querySelector('h2');let s=46;while(h.scrollWidth>h.clientWidth&&s>34){s-=2;h.style.fontSize=s+'px'}
+    if(h.scrollWidth>h.clientWidth){h.style.whiteSpace='normal';h.style.fontSize='44px'}   // 長い名前は見出しだけ2行にする（表を小さくしない。2026-12-25）
+    let z=tw?2.4:1;const tg=pn.querySelector('.pz')||pn.querySelector('table');if(tw){tg.style.zoom=z;const h2=pn.querySelector('h2');let hs=parseInt(h2.style.fontSize)||46;if(h2.style.whiteSpace==='normal')hs=64;while(h2.scrollWidth<=h2.clientWidth&&hs<64){hs+=2;h2.style.fontSize=hs+'px'}if(h2.scrollWidth>h2.clientWidth){hs-=2;h2.style.fontSize=hs+'px'}}
+    // 横にはみ出す時は、まず（SR覚醒含む）などの注記を下の行に回す（表ごと小さくしない。2026-12-25）
+    if(pn.scrollWidth>pn.clientWidth+1){pn.querySelectorAll('td .awk').forEach(a=>{a.style.display='block';a.style.marginLeft='0'})}
     while((pn.scrollHeight>pn.clientHeight+1||pn.scrollWidth>pn.clientWidth+1)&&z>0.5){z-=0.03;tg.style.zoom=z}}
 };
 </script>"""
@@ -122,6 +131,14 @@ window.fit=()=>{
 
 def e(s):
     return H.escape(H.unescape(s))
+
+
+# 今回の新規ランクイン（薄い黄色の枠）・ランクダウン（薄い赤の枠）：--new "名前,名前" --down "名前,名前"（2026-12-25 管理人）
+def _opt(k):
+    return [x for x in (sys.argv[sys.argv.index(k) + 1].split(",") if k in sys.argv else []) if x]
+MARK_NEW, MARK_DOWN = set(_opt("--new")), set(_opt("--down"))
+_all = {x["name"] for v in rank["ランク"].values() for x in v}
+assert (MARK_NEW | MARK_DOWN) <= _all, (MARK_NEW | MARK_DOWN) - _all
 
 
 def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont, nm, sm, pad, center=False, lines=None):
@@ -134,6 +151,8 @@ def tier_html(sel=None, *, left, top, width, height, icon, w, tiercol, tierfont,
             small = f"<small>{c['small']}</small>" if c["small"] else ""
             marks = "".join(f'<em class="{k}">{v}</em>' for k, v in c["marks"])
             cls = "ic sel" if c is sel else "ic"
+            if H.unescape(c["full"]) in MARK_NEW: cls += " new"
+            elif H.unescape(c["full"]) in MARK_DOWN: cls += " down"
             nm = "".join("<b>" + x + "</b>" for x in c["segs"])
             ln = ' class="ln"' if len(c["segs"]) > 1 or len(H.unescape(c["name"])) > 8 else ""
             ics += f'<div class="{cls}">{img}{small}<span{ln}>{nm}</span>{marks}</div>'
@@ -180,7 +199,9 @@ def bonus_rows(full):
 def page_rows(pid):
     """確認用：作成済みのキャラページから取り出した表"""
     p = (SITE / f"docs/chars/{pid}/index.html").read_text()
-    i = p.find("の重要ボーナス</span></h2>")
+    i = p.find("の重要ボーナス・テーブル</span></h2>")
+    if i < 0:
+        i = p.find("の重要ボーナス</span></h2>")
     return re.search(r'<table class="cp-bonus"><tbody>(.*?)</tbody></table>', p[i:], re.S).group(1)
 
 

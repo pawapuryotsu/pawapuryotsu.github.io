@@ -11,7 +11,7 @@ g = {"__file__": str(HERE / "koshokan_exp_slides.py")}
 exec(src.split("def shot(")[0].replace("DEST = Path(sys.argv[1])", "DEST = Path('/tmp')"), g)   # CSS と page() だけ使う
 # ロゴを大きく（2026-11-30 管理人「もう少し大きく」）
 g["CSS"] += ".cover .logo{top:135px;height:470px}.cover .panel{padding-bottom:60px}.cover p{margin-top:36px}"
-html = g["page"]('<h1><small>パワプロアプリ 古書館高校</small>イベキャラランキング</h1><p>11月ランキング・ギミック貢献度</p>', cls="cover")
+html = g["page"]('<h1><small>パワプロアプリ 古書館高校</small>イベキャラランキング</h1><p>12月ランキング・ギミック貢献度</p>', cls="cover")
 WORK = Path(tempfile.mkdtemp())
 OUT = DEST / "koshokan_guide"
 OUT.mkdir(parents=True, exist_ok=True)
