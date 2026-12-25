@@ -1,6 +1,6 @@
 """古書館ランキングの「ギミック貢献度」の2つの値（デッキに入れるだけで付く分・練習に来た時の分）を説明するスライド5枚（式2枚・練習画面2枚・全体1枚）（2026-12-25 管理人）。
 文章・式はギミック経験点解説ページ（src/pages/success-koshokan-gimmick-detail.html）と
-ランキングの計算式（src/ranking/parts/koshokan_gimmick.html）の言い方そのまま。例の数字は曙緋緒 PSR50（基礎30・コツ260%、表の +18.3%・+23.7%）。
+ランキングの計算式（src/ranking/parts/koshokan_gimmick.html）の言い方そのまま。例の数字は曙緋緒 PSR50（コツ260%・基礎30、表の +18.3%・+23.7%）。
 使い方：python3 youtube-slides/gx_explain_slides.py [出力先フォルダ] → <出力先>/koshokan_guide/gx_explain_1〜5.png
 """
 import json, subprocess, shutil, sys, tempfile
@@ -42,7 +42,7 @@ h2{font-weight:900;font-size:62px;line-height:1.2;padding-left:24px;border-left:
 """
 def ex(rows, total):
     tr = "".join(f'<tr><td>{a}</td><td class="v">{b}</td></tr>' for a, b in rows)
-    return (f'<div class="ex"><img src="{ICON}"><div><p class="nm">例：曙緋緒 PSR50<small>基礎ボーナス30・コツイベントボーナス260%</small></p>'
+    return (f'<div class="ex"><img src="{ICON}"><div><p class="nm">例：曙緋緒 PSR50<small>コツイベントボーナス260%・基礎ボーナス30</small></p>'
             f'<table>{tr}<tr class="sum"><td>合計</td><td class="v">{total}</td></tr></table></div></div>')
 
 CSS += """
@@ -81,7 +81,7 @@ S3 = ('<h2>2.練習に来た時の分</h2>'
       '<p class="note">※コツイベントボーナス125%以下・基礎ボーナス19以下の分は0です。<br>※いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。</p>')
 S3b = ('<h2>2.練習に来た時の分（練習画面）</h2>'
       '<div class="row"><div class="shot"><img src="'+IMG("deck_one")+'" style="max-height:640px"><p>曙が来ている守備（8冊・5人）</p></div>'
-      '<div class="side"><p class="cap">上と同じデッキで、<b>曙（基礎30・コツ260%）</b>が練習に来ている時</p>'
+      '<div class="side"><p class="cap">コツ平均約231%・基礎平均28のデッキで、<b>曙（コツ260%・基礎30）</b>が練習に来ている時</p>'
       '<div class="calc">曙の分：<br>練習に来た時の分 約+23.7%<br>＋ いるだけで付く分 +0.6%<br>＝ <span class="o">約+24%</span></div>'
       '<div class="calc">ギミック分が何倍になるか：<br>誰も来ていない練習 … 約1.80倍<br>曙が来た練習 … 約1.80 ＋ 0.24 ＝ <b>約2.04倍</b></div></div></div>')
 FIT = "<script>window.fit=()=>{const p=document.querySelector('.panel'),t=document.querySelector('.ex table');let f=46;t&&(t.style.fontSize=f+'px');while(t&&p.scrollHeight>p.clientHeight+1&&f>30){f-=1;t.style.fontSize=f+'px'}}</script>"
