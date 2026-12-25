@@ -218,6 +218,18 @@
    "扱い": "載せている",
    "指紋": "2847d6a3776b45aa",
    "載せ先": "event/timeknockout_goku/"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12233": {
+   "題": "12周年記念！ファンアート選手権　投票期間中！",
+   "扱い": "載せている",
+   "指紋": "671e259a07779952",
+   "載せ先": "event/campaign/#fanart_vote"
+  },
+  "https://asc.s.konaminet.jp/asc/pawasma/webpage/news/news_detail.php&id=12393": {
+   "題": "NPBジュニアトーナメント KONAMI CUP 2026 開催記念キャンペーン",
+   "扱い": "載せている",
+   "指紋": "d10d69af28e0d14d",
+   "載せ先": "event/campaign/#konami_cup"
   }
  }
 }

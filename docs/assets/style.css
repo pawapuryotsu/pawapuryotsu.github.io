@@ -351,6 +351,12 @@ table.slots th:not(:first-child):not(:last-child),table.slots td:not(.name):not(
 .cl-bat{background:#f1faf3;border-color:#a9d9b5!important}
 .cl-bat .cl-chip{border-color:#a9d9b5}
 .cl-bat .cl-chip.on{background:#1f7a3d;border-color:#1f7a3d;color:#fff}
+.cl-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1;max-width:420px}   /* 投手練習キャラ・野手練習キャラの1ボタン（2026-12-25 管理人） */
+.cl-all{padding:6px 8px;font-size:13.5px;font-weight:700;text-align:center;white-space:nowrap}
+.cl-all-pit{background:#fff3f5;border-color:#c62f4f;color:#c62f4f}
+.cl-all-pit.on{background:#c62f4f;border-color:#c62f4f;color:#fff}
+.cl-all-bat{background:#f1faf3;border-color:#1f7a3d;color:#1f7a3d}
+.cl-all-bat.on{background:#1f7a3d;border-color:#1f7a3d;color:#fff}
 .cl-chip[data-v="彼女"].on{background:#ec5f9c;border-color:#ec5f9c;color:#fff}
 .cl-chip[data-v="相棒"].on{background:#f6c623;border-color:#e0ad00;color:#3a2c00}
 .cl-count{display:flex;align-items:center;gap:10px}

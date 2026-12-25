@@ -442,6 +442,13 @@ for _m, _ in _parsed:
         _SK_UPDATED[_m["path"]] = max(_ds)
 
 
+# ランキング（ranking.json から作るページ）は各ランキングの "sk_updated" を更新日として出し、並び順もその日にする（2026-12-25 管理人「トップページに更新したというのを表示したい」）
+for _r in json.loads((src / "ranking" / "ranking.json").read_text(encoding="utf-8"))["ranking"].values():
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", _r.get("sk_updated") or "") and _r.get("path"):
+        _SK_UPDATED[_r["path"]] = max(_SK_UPDATED.get(_r["path"], ""), _r["sk_updated"])
+        _RECENT_SORT[_r["path"]] = _r["sk_updated"]
+
+
 def sk_updated_of(path):
     _ds = [d for p, d in _SK_UPDATED.items() if p.startswith(path)]
     return max(_ds) if _ds else None
