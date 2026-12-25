@@ -16,6 +16,10 @@ for sid in ("deck", "here"):
     head = re.search(r">(.*?)</h3>", part[i:]).group(1)
     formula = re.search(r'<div class="xr-f">(.*?)</div>', part[i:], re.S).group(1)
     note = re.search(r'<p class="gx-note">(.*?)</p>', part[i:], re.S).group(1)
+    if sid == "here":   # コツイベントボーナスを先に（「デッキに入れるだけで付く分」とそろえる。2026-12-25 管理人）
+        parts = formula.split("<br>")
+        if len(parts) == 3 and "基礎" in parts[1] and "コツ" in parts[2]:
+            formula = parts[0] + "<br>" + parts[2].replace("＋", "", 1) + "<br>＋" + parts[1]
     secs.append((head, formula, note))
 foot = re.findall(r'<p class="gx-note">(.*?)</p>', part)[-1]
 
