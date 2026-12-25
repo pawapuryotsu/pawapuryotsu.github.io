@@ -32,6 +32,7 @@ const CSS = `
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1920px;height:1080px;overflow:hidden;background:#eaeeea;font-family:'M PLUS 1p',sans-serif;color:#14233a;position:relative}
 .abs{position:absolute}
+.tbl a,.tbl a:visited,table a,table a:visited{color:#14233a !important;text-decoration:none !important}
 .result{left:48px;top:37px;height:146px;display:block}
 .label{font-weight:900;font-size:82px;line-height:1;letter-spacing:2px;color:#fff;-webkit-text-stroke:14px var(--c);paint-order:stroke fill;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
 .lmain{left:56px;top:215px;--c:#1a3cff}
