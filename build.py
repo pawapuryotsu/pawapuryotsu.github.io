@@ -238,6 +238,57 @@ def static_decks(school):
     return "\n".join(parts)
 
 
+# デッキの入口ページ /decks/（2026-12-26 管理人「改良したい」）。「パワプロアプリ デッキ」などシナリオ名なしの検索の受け皿。
+# 中身は decks.js から自動：今のシナリオ（DECK_HUB_PAST 以外、新しいデッキがあるシナリオが先）と過去のシナリオのカード、最近追加したデッキ。
+# 新しいシナリオのデッキを decks.js に足せば自動で増える。シナリオが終わったら DECK_HUB_PAST に足す
+DECK_HUB_PAST = ["andromeda"]
+DECK_HUB_RECENT = 6
+POS_NAME = {"先": "先発", "中": "中継ぎ", "抑": "抑え", "捕": "捕手", "一": "一塁手", "二": "二塁手", "三": "三塁手", "遊": "遊撃手", "外": "外野手"}
+
+
+def _deck_latest(k):
+    return max((x.get("date", "") for x in DECKS[k]["list"]), default="")
+
+
+def _deck_hub_now():
+    return sorted((k for k in DECKS if k not in DECK_HUB_PAST), key=_deck_latest, reverse=True)
+
+
+def _deck_hub_card(k):
+    d = DECKS[k]
+    best = max(d["list"], key=lambda x: (x["rank"], x["exp"]))
+    last = _deck_latest(k).replace("-", "/")
+    return (f'  <a class="scard" href="{{{{root}}}}decks/{k}/"><span class="tag">{_e(d["kind"])}</span>'
+            f'<h3>{_e(d["title"])}の<span class="cp-nw">おすすめデッキ</span></h3>'
+            f'<p>{len(d["list"])}デッキ・最新の育成日 {last}</p>'
+            f'<p>最高は選手ランク{best["rank"]}<span class="cp-nw">（総経験点 {best["exp"]:,}）</span></p><span class="go" aria-hidden="true">→</span></a>')
+
+
+def decks_hub():
+    now = _deck_hub_now()
+    names = "・".join(DECKS[k]["title"] for k in now)
+    parts = [f'<p>パワプロアプリのサクセスで、管理人が実際に育成したデッキをシナリオごとにまとめています。今のシナリオは{_e(names)}です。'
+             'カードを押すと、そのシナリオのデッキ一覧（メイン・サポートデッキ、育成結果、育成のポイント）が開きます。</p>',
+             '<h2 class="sec"><span class="mk"><i>今のシナリオのデッキ</i></span></h2>', '<div class="grid2">']
+    parts += [_deck_hub_card(k) for k in now]
+    parts.append('</div>')
+    recent = sorted(((x, k) for k in now for x in DECKS[k]["list"]), key=lambda t: t[0].get("date", ""), reverse=True)[:DECK_HUB_RECENT]
+    parts.append('<h2 class="sec"><span class="mk"><i>最近追加したデッキ</i></span></h2>')
+    for x, k in recent:
+        mains = "、".join(char_link(n) for n, *_ in x["main"])
+        f2p = '・無課金' if x.get("f2p") else ""
+        parts.append(f'<section class="cp-sec"><h3><a href="{{{{root}}}}decks/{k}/">{_e(DECKS[k]["title"])}・{_e(POS_NAME.get(x["pos"], x["pos"]))}'
+                     f'（選手ランク{x["rank"]}{f2p}）</a></h3>'
+                     f'<p><img src="{{{{root}}}}img/decks/{x["r"]}.jpg" width="242" height="52" loading="lazy" alt="選手ランク{x["rank"]}・総経験点{x["exp"]:,}"></p>'
+                     f'<p>育成日：{x["date"].replace("-", "/")}</p><p>メインデッキ：{mains}</p></section>')
+    past = [k for k in DECK_HUB_PAST if k in DECKS]
+    if past:
+        parts += ['<h2 class="sec"><span class="mk"><i>過去のシナリオのデッキ</i></span></h2>', '<div class="grid2">']
+        parts += [_deck_hub_card(k) for k in past]
+        parts.append('</div>')
+    return "\n".join(parts)
+
+
 layout = (src / "layout.html").read_text(encoding="utf-8")
 urls = []
 import charpages
@@ -492,6 +543,11 @@ for meta, body in _parsed:
            "contact_block": contact_block(), "policy_date": POLICY_DATE, "ad": "", "gacha_cards": _gacha_cards, "event_cards": _event_cards, "pawaque_cards": pq_cards(with_img=True), "chars_new_icons": charpages.TOP_NEW_ICONS, "pawaque_tips_cards": pq_cards(True),
            "og_image": og_image(meta, path)}
     # トップのランキングカードの評価日は、ランキングページ（src/ranking/ranking.json）の評価日を自動で使う（管理人指示 2026-11-10）。{{rk_date_roman}} など
+    _hub_now = _deck_hub_now()   # デッキの入口ページ /decks/ の中身・title（2026-12-26）
+    _hub_m = max((_deck_latest(k) for k in _hub_now), default="")
+    rep["decks_hub"] = decks_hub() if path == "decks/" else ""
+    rep["deck_hub_names"] = "・".join(DECKS[k]["title"] for k in _hub_now)
+    rep["deck_hub_month"] = f"【{int(_hub_m[5:7])}月最新】" if _hub_m else ""
     for _k, _d in DECKS.items():   # デッキページの title の「○選」（デッキの数。自動）
         rep["deck_count_" + _k] = str(len(_d["list"]))
         # title の「【○月最新】」：いちばん新しいデッキの日付（date）の月（自動。2026-11-20 管理人OK）
