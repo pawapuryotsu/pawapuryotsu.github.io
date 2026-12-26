@@ -74,9 +74,9 @@ def _eval_html(g, src_dir):
     # キャラごとにアイコン＋名前を付けて出す（復刻で複数キャラのガチャもあるため、1人でも付ける。2026-12-26 管理人）
     # 一緒に出る（復刻の）イベキャラの評価も載せる：json の "eval_others" に [{"chara", "char_page", "icon"}]（確率の計算はしない、2026-12-26 管理人）
     chara_eval = "".join(
-        '<div class="g-evch">' + (f'<img src="{{{{root}}}}{e(ch["icon"])}" alt="" width="40" height="40" loading="lazy">' if ch.get("icon") else "")
+        '<div class="g-evcard"><div class="g-evch">' + (f'<img src="{{{{root}}}}{e(ch["icon"])}" alt="" width="40" height="40" loading="lazy">' if ch.get("icon") else "")
         + f'<span>{e(ch["chara"])}</span></div>' + rows(ch["chara"])
-        + f'<p><a href="{{{{root}}}}{e(ch["char_page"])}">{e(ch["chara"])}の<span class="cp-nw">ページを見る</span></a></p>'
+        + f'<p class="g-evlink"><a href="{{{{root}}}}{e(ch["char_page"])}">{e(ch["chara"])}の<span class="cp-nw">ページを見る</span></a></p></div>'
         for ch in chs + g.get("eval_others", []) if fixed_evals(g, ch["chara"]))
     if not com and not chara_eval:
         return ""
