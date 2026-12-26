@@ -354,5 +354,13 @@
    ]
   }
  ],
- "comment_date": "2026/12/24"
+ "comment_date": "2026/12/24",
+ "eval_others": [
+  {"chara": "[わんこだよ！]パーちゃん", "char_page": "chars/0005/", "icon": "img/chars/0005.png"},
+  {"chara": "曙緋緒", "char_page": "chars/0013/", "icon": "img/chars/0013.png"},
+  {"chara": "潮来美霊", "char_page": "chars/0011/", "icon": "img/chars/0011.png"},
+  {"chara": "[エアギター]志藤玲美", "char_page": "chars/0010/", "icon": "img/chars/0010.png"},
+  {"chara": "[バス停前]田中山太郎", "char_page": "chars/0058/", "icon": "img/chars/0058.png"},
+  {"chara": "[闇の貴公子]暗黒スバル", "char_page": "chars/0007/", "icon": "img/chars/0007.png"}
+ ]
 }

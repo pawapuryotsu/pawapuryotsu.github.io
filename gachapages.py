@@ -63,7 +63,7 @@ def _com_html(com):
 
 def _eval_html(g, src_dir):
     """「管理人の評価」。comment＝管理人の考え（文字の色指定 {太:…} などはキャラページと同じ）。
-    イベキャラとしての評価は、ランキングでのランクだけ出す（評価文は長くなるので載せない。管理人 2026-11-12）"""
+    イベキャラ評価は、ランキングでのランクだけ出す（評価文は長くなるので載せない。管理人 2026-11-12）"""
     com = g.get("comment") or []
     if isinstance(com, str):
         com = [com] if com else []
@@ -71,17 +71,20 @@ def _eval_html(g, src_dir):
     def rows(name):   # ガチャ実装時の評価で固定（2026-12-05 管理人）。評価日の新しい順
         return "".join(f'<div class="rk-box"><div class="rk-head"><span class="tier tier-{x["ランク"]}">{x["ランク"]}</span>'
                        f'{_rk_name(x)}{charpages.date_label(x)}</div></div>' for x in fixed_evals(g, name))
-    chara_eval = "".join(rows(ch["chara"]) for ch in chs)
-    if len(chs) > 1:   # キャラごとに分けて出す
-        chara_eval = "".join(f'<p class="g-h">{e(ch["chara"])}</p>' + rows(ch["chara"]) for ch in chs if fixed_evals(g, ch["chara"]))
+    # キャラごとにアイコン＋名前を付けて出す（復刻で複数キャラのガチャもあるため、1人でも付ける。2026-12-26 管理人）
+    # 一緒に出る（復刻の）イベキャラの評価も載せる：json の "eval_others" に [{"chara", "char_page", "icon"}]（確率の計算はしない、2026-12-26 管理人）
+    chara_eval = "".join(
+        '<div class="g-evch">' + (f'<img src="{{{{root}}}}{e(ch["icon"])}" alt="" width="40" height="40" loading="lazy">' if ch.get("icon") else "")
+        + f'<span>{e(ch["chara"])}</span></div>' + rows(ch["chara"])
+        + f'<p><a href="{{{{root}}}}{e(ch["char_page"])}">{e(ch["chara"])}の<span class="cp-nw">ページを見る</span></a></p>'
+        for ch in chs + g.get("eval_others", []) if fixed_evals(g, ch["chara"]))
     if not com and not chara_eval:
         return ""
     out = '<h2 id="eval">管理人の評価</h2>' + _com_html(com)
     if com and g.get("comment_date"):
         out += f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>'
     if chara_eval:
-        out += f'<h3>イベキャラとしての評価</h3>{chara_eval}' + "".join(
-            f'<p><a href="{{{{root}}}}{e(ch["char_page"])}">{e(ch["chara"])}の<span class="cp-nw">ページを見る</span></a></p>' for ch in chs)
+        out += f'<h2 id="chara_eval">イベキャラ評価</h2>{chara_eval}'   # 見出しは「イベキャラ評価」、管理人の評価と同じ緑の見出し（2026-12-26 管理人、今後のガチャ記事も全部この形）
     return out
 
 
@@ -290,7 +293,7 @@ def _body(g, root_icon, src_dir):
   <div class="g-info">{metas}</div>
   {comment}
 
-  <h2 id="result">{"何回で" if kai else "何周で"}完成する？</h2>
+  <h2 id="result">{e(g["chara"])}は<wbr><span class="cp-nw">{"何回で" if kai else "何周で"}完成する？</span></h2>
   {ch_btns}
   <div class="g-dj" data-nb><p class="g-h">ダイジョーブ博士像を使う場合（枚数を選ぶ）</p><div class="g-djs">{dj}</div>
   <p class="muted">選んだ枚数で下の確率とシミュレータが変わります（PSR像はPSR Lv50だけに使います）。</p></div>
