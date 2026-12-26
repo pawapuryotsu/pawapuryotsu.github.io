@@ -76,6 +76,11 @@ def check_chars_fresh(chars_path):
 
 if not ALLOW_OLD:
     check_chars_fresh(chars)
+
+# ランキングの「ギミック貢献度」の表は、ビルドのたびに chars.json と ranking.json から作り直す（2026-12-26 管理人「ランキングに新キャラを入れた場合、ギミック貢献度も自動的に更新」）
+import subprocess as _gx_sp
+for _gx in ("success_exp_ranking.py", "success_roman_gimmick.py"):
+    _gx_sp.run([sys.executable, str(here / "tools" / _gx), str(chars)], check=True, stdout=_gx_sp.DEVNULL)
 pub = ADSENSE_CLIENT.replace("ca-", "")
 
 

@@ -25,7 +25,10 @@ ALL = "全部"   # PSR50・SR45・SR35 をまぜたランキングのボタン�
 LVS = [("PSR50", "PSR", 50), ("SR45", "SR", 45), ("SR35", "SR", 35)]
 # PSR覚醒で基礎・コツが付くキャラだけ、「全部」に PSR46・PSR40 も入れる（2026-11-29 管理人）
 AWAKE_LVS = [("PSR46", "PSR", 46), ("PSR40", "PSR", 40)]
-LV_ORDER = ["PSR50", "PSR46", "PSR40", "SR45", "SR35"]
+# 全キャラ：PSR46・PSR42 のボーナスが、そのキャラのほかのLv（PSR50・SR45・SR35 など）と違う時だけ「全部」に足す
+# （2026-12-26 管理人「PSR42・PSR46がSR45などとボーナスが異なるのであれば計算して入れて」。パーちゃんの PSR42 がきっかけ）
+EXTRA_LVS = [("PSR46", "PSR", 46), ("PSR42", "PSR", 42)]
+LV_ORDER = ["PSR50", "PSR46", "PSR42", "PSR40", "SR45", "SR35"]
 TOP = 9999     # 古書館ランキングに載っているキャラは全員出す（2026-11-30 管理人）
 TOP_ALL = 9999
 # 表に出すのは古書館ランキング（src/ranking/ranking.json の koshokan）に載っているキャラだけ（2026-11-30 管理人「ランキングに乗ってるキャラ全員分」）
@@ -107,6 +110,17 @@ def ranking(score_of):
             ko = at(b.get("コツイベントボーナス"), rare, lv)
             if ki or ko:
                 every.append((round(score_of(ki, ko), 1), c, ki, ko, label))
+    for c in chars:
+        if c["name"] not in RANKED:
+            continue
+        b = c.get("bonus") or {}
+        for label, rare, lv in EXTRA_LVS:
+            ki = sum(at(b.get(k), rare, lv) for k in BASE)
+            ko = at(b.get("コツイベントボーナス"), rare, lv)
+            if any(r[1] is c and (r[4] == label or (r[2], r[3]) == (ki, ko)) for r in every):
+                continue
+            if ki or ko:
+                every.append((round(score_of(ki, ko), 1), c, ki, ko, label))
     # PSR50・SR45・SR35 を全部まぜたランキング（同じキャラがLv違いで何度も出る。2026-11-29 管理人）
     every.sort(key=lambda r: (-r[0], -r[3], -r[2], r[1]["読み"] or "", LV_ORDER.index(r[4])))
     # 同じキャラでボーナスが同じLvは1行にまとめて、Lvだけ並べる（2026-11-29 管理人）
@@ -139,7 +153,7 @@ def section(sid, title, lead, formula, notes, data, kind, notes_under_formula=Fa
 html_out = f"""<!-- 中身は tools/success_exp_ranking.py が作る（手で書き換えない）。 -->
 <style>.xr-tabs{{display:flex;gap:6px;margin:8px 0}}.xr-tab{{flex:1;padding:8px 0;border:2px solid #1f6f3a;background:#fff;color:#1f6f3a;font-weight:700;border-radius:6px;font-size:15px}}.xr-tab.on{{background:#1f6f3a;color:#fff}}
 .xr-tbl td,.xr-tbl th{{text-align:center;vertical-align:middle;padding-left:3px;padding-right:3px}}.xr-tbl tbody th{{text-align:left}}.xr-nm{{display:flex;align-items:center;gap:6px}}.xr-nm img,.xr-noicon{{width:36px;height:36px;flex:none;border-radius:6px}}.xr-noicon{{display:inline-block;background:#e5e7eb}}
-.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-sc.xr-neg{{color:#d22}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
+.xr-nm small{{display:block;font-size:11px;color:#555;line-height:1.2}}.xr-nm span{{font-weight:700;line-height:1.3}}.xr-rk{{font-weight:700;width:2.5em}}.xr-sc{{font-weight:700;color:#1e5bd8;white-space:nowrap}}.xr-sc.xr-neg{{color:#d22}}.xr-lv{{display:inline-block;padding:1px 3px;border:2px solid;border-radius:5px;font-size:11px;font-weight:700;white-space:nowrap;background:#fff}}.xr-f{{border:2px solid #1a5fd0;border-radius:8px;padding:8px 12px;margin:8px 0 12px;background:#fff;line-height:1.6}}.xr-f b{{color:#1a5fd0}}.xr-f small{{font-size:12px;color:#555}}.xr-lvs{{display:flex;flex-direction:column;align-items:center;gap:3px}}.xr-lv-PSR50{{border-color:#c48a00;color:#8a6100}}.xr-lv-PSR46{{border-color:#d2691e;color:#a24f12}}.xr-lv-PSR42{{border-color:#b5652a;color:#8a4a1a}}.xr-lv-PSR40{{border-color:#8b5a2b;color:#6e4520}}.xr-lv-SR45{{border-color:#7a3fc0;color:#5b2d94}}.xr-lv-SR35{{border-color:#1f6f3a;color:#1f6f3a}}</style>
 <section class="cp-sec" id="gimmick"><h2>ギミック貢献度</h2>
 <div class="prose">
 {section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス※−150）</span><span class='cp-nw'>×0.81%÷6</span><br><span class='cp-nw'>＋（基礎ボーナス※−23）</span><span class='cp-nw'>×2.95%÷6</span>", "※コツイベントボーナスは125%、基礎ボーナスは19より低いキャラは、その値（125%・19）として計算します。デッキの平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ", True)}
