@@ -88,6 +88,10 @@ window.DECKS={
     ]},
   koshokan:{title:"古書館高校",kind:"野手向け",sub:"野手向けデッキ。カードをタップすると編成の詳細が開きます。",tool:false,
     list:[
+      {pos:"捕",rank:53,date:"2026-12-26",exp:6070846,f2p:true,r:"result_koshokan_15",a:"ability_koshokan_15",d:"main_koshokan_15",s:"sub_koshokan_15",u:"base_koshokan_15",
+       main:[["ゴクゥ","SR",35],["[サンタ]神良美砂","PSR",46],["曙緋緒","SR",35],["[バス停前]田中山太郎","PSR",40],["[キャプテン]御幸一也","SR",35],["シャンプー","PSR",50]],
+       sub:[["本谷静人","SR",35],["神埼こりす","PSR",40],["響良牙","PSR",50]],
+       tips:["肩力と捕球を限界まで上げる","御幸の肩力コツを狙う","体力回復イベントがやや少ないのでスイーツ紀行を要所で獲得する"],memo:["試行回数約10回(全てサクセス1,2で退部)","肩力コツ7月4週獲得","魔物of甲子園3冊","スイーツ紀行2冊獲得"],video:"vAftCbcofZc"},
       {pos:"遊",rank:63,date:"2026-12-24",exp:7031203,r:"result_koshokan_14",a:"ability_koshokan_14",d:"main_koshokan_14",s:"sub_koshokan_14",u:"base_koshokan_14",
        main:[["ゴクゥ","PSR",50],["[バス停前]田中山太郎","PSR",48],["[サンタ]神良美砂","PSR",50],["[キャプテン]御幸一也","PSR",50],["曙緋緒","PSR",50],["シャンプー","PSR",50]],
        sub:[["本谷静人","SR",45],["[復活の二刀流]大谷翔平","PSR",50],["星烈明","SR",45]],
