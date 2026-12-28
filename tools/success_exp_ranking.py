@@ -159,6 +159,7 @@ html_out = f"""<!-- 中身は tools/success_exp_ranking.py が作る（手で書
 {section("deck", "1.デッキに入れるだけで付く分", "デッキ全体の分（デッキ6人の平均で決まる分）のうち、そのキャラ1人分です。6人分を足すと、デッキ全体の分になります。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス※−150）</span><span class='cp-nw'>×0.81%÷6</span><br><span class='cp-nw'>＋（基礎ボーナス※−23）</span><span class='cp-nw'>×2.95%÷6</span>", "※コツイベントボーナスは125%、基礎ボーナスは19より低いキャラは、その値（125%・19）として計算します。デッキの平均がコツイベントボーナス150%・基礎ボーナス23以下の時は、その分は付きません。基礎ボーナスの平均は小数点以下切り捨てなので、実際の値は少しずれることがあります。", deck, "上乗せ", True)}
 {section("here", "2.練習に来た時の分", "そのキャラが練習に来た時に足される分です。", "<b>計算式</b><br><span class='cp-nw'>（コツイベントボーナス−125）</span><span class='cp-nw'>×約0.134%</span><br><span class='cp-nw'>＋（基礎ボーナス−19）</span><span class='cp-nw'>×約0.51%</span>", "※コツイベントボーナス125%以下・基礎ボーナス19以下の分は0です。いるだけで付く分（1人目+0.6%など）は全員同じなので入れていません。2人以上そろうと、1人ずつ足した計算より少し下がります。", here_, "上乗せ")}
   <p class="gx-note">※基礎ボーナスは筋力・敏捷・技術・精神・変化球ボーナスの合計です。</p>
+  <p class="gx-note">※表の％は、ギミック分の倍率に足される量（倍率を掛ける前の量に対する割合）です。デッキ全体の倍率に足し算で加わるので、実際の経験点の伸び率はデッキ全体の倍率によって変わります。例：倍率1.80のデッキで、表の値が9.1%高いキャラに入れ替えると倍率は1.891になり、実際の伸びは約5%です。増えるのはギミック分だけで、素点（黄色い数字）は変わりません。</p>
 </div>
 </section>
 <script>document.querySelectorAll('.xr-box').forEach(function(b){{b.querySelectorAll('.xr-tab').forEach(function(t){{t.addEventListener('click',function(){{b.querySelectorAll('.xr-tab').forEach(function(x){{x.classList.toggle('on',x===t)}});b.querySelectorAll('.xr-pane').forEach(function(p){{p.hidden=p.getAttribute('data-lv')!==t.getAttribute('data-lv')}})}})}})}})</script>

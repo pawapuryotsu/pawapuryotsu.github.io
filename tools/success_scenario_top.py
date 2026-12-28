@@ -4,12 +4,13 @@
 使い方： python3 tools/success_scenario_top.py [src/success_data/new_scenario.json] → python3 build.py
 - 子ページの「準備OK」が false のカードは出さない（中身が入ったら true に。そのページの noindex: yes も消す）。
 - おすすめデッキ（decks/<キー>/）とイベキャラランキング（ranking/<キー>/）は、ロマン開花・アンドロメダと同じ仕組みのページにリンクする。
+- カードは更新日（sk_updated、デッキまとめは一番新しい育成日も）か公開日の新しい方が新しいページから左上に並ぶ（2026-12-27 管理人）。サイトの外のリンクは一番後ろ。
 - ページの先頭に sk_updated: YYYY-MM-DD を書くと、カードに緑太字「※○/○更新!」が出て7日後14時に消える（西球記と同じ）。
 - ランキングのカードは ranking.json の各ランキングに "sk_updated": "YYYY-MM-DD" を書くと同じ緑太字が出る。
 - カードの文字の途中で折り返したくない時は「表示名」に HTML（cp-nw の span）で書く。
 - json の「概要」（実装日・空きイベント数・金特・所持経験点上限・所属キャラ）から、トップの <!-- SCABOUT:START/END --> に概要の表を作る。空欄は「調査中」。
 - ページの <!-- SCTOP:START/END -->（トップ）と <!-- SKNAV:START/END -->（子ページ）の間を書き換える。"""
-import datetime as _dt, html, json, re, sys
+import datetime as _dt, html, json, re, subprocess, sys
 from pathlib import Path
 
 here = Path(__file__).resolve().parent.parent
@@ -22,12 +23,22 @@ page = here / f"src/pages/success-{KEY}.html"
 
 JST = _dt.timezone(_dt.timedelta(hours=9))
 UPD = {}
+PUB = {}   # ページ先頭の published: （公開日を指定したページ）
 for _f in (here / "src/pages").glob("*.html"):
     _h = _f.read_text(encoding="utf-8")[:1500]
     _p = re.search(r"^path: *(\S+)", _h, re.M)
     _u = re.search(r"^sk_updated: *(\d{4}-\d{2}-\d{2})", _h, re.M)
+    _pb = re.search(r"^published: *(\d{4}-\d{2}-\d{2})", _h, re.M)
     if _p and _u:
         UPD[_p.group(1)] = _u.group(1)
+    if _p and _pb:
+        PUB[_p.group(1)] = _pb.group(1)
+# デッキまとめ（decks/<キー>/）はデッキを足した日（いちばん新しい育成日）も更新日として並び順に使う（build.py の「最近の更新」と同じ）
+DECK_DATE = {}
+for _school, _block in re.findall(r"^  (\w+):\{title:(.*?)(?=^  \w+:\{title:|\Z)", (here / "src/decks.js").read_text(encoding="utf-8"), re.S | re.M):
+    _d = re.findall(r'date:"(\d{4}-\d{2}-\d{2})"', _block)
+    if _d:
+        DECK_DATE[f"decks/{_school}/"] = max(_d)
 # ランキング（ranking.json から作るページ）は各ランキングの "sk_updated": "YYYY-MM-DD" で同じ緑太字を出す（2026-12-10 管理人「12/10更新を入れて」）
 for _r in json.loads((here / "src/ranking/ranking.json").read_text(encoding="utf-8"))["ranking"].values():
     if _r.get("sk_updated") and _r.get("path"):
@@ -57,6 +68,28 @@ def href_of(c):
     if c["キー"] == "ranking":
         return f"ranking/{KEY}/"
     return f"success/{KEY}/{c['キー']}/"
+
+
+def pub_date(href):
+    """公開日：published: があればその日、無ければ docs/<path>index.html を最初にコミットした日（build.py と同じ）。まだコミットしていないページは今日"""
+    if href in PUB:
+        return PUB[href]
+    r = subprocess.run(["git", "log", "--diff-filter=A", "--format=%cs", "--", f"docs/{href}index.html"],
+                       cwd=here, capture_output=True, text=True).stdout.split()
+    return min(r) if r else _dt.date.today().isoformat()
+
+
+def sort_date(c):
+    """並び順に使う日：更新日（sk_updated）か公開日の新しい方。サイトの外のリンク（コスト計算ツールなど）は日付が無いので一番後ろ"""
+    href = href_of(c)
+    if href.startswith("http"):
+        return ""
+    return max(UPD.get(href, ""), DECK_DATE.get(href, ""), pub_date(href))
+
+
+def ordered(cs):
+    # リンク欄のカードは、更新日（無ければ公開日）が新しいページから左上に並べる。同じ日は json の順（2026-12-27 管理人、古書館・ロマン・今後のシナリオ全部）
+    return sorted(cs, key=sort_date, reverse=True)
 
 
 CUR = None
@@ -91,8 +124,8 @@ def grid(cs):
 
 def nav(bottom=False):
     # 「過去」: true の子ページ（役目を終えたページ。例：実装前の有能キャラ予想）は、一覧の下の「過去のまとめページ」ボタンを押すと開く欄に入れる（2026-11-30 管理人）
-    cs = [x for x in (card(c) for c in C["子ページ"] if not c.get("過去")) if x]
-    old = [x for x in (card(c) for c in C["子ページ"] if c.get("過去")) if x]
+    cs = [x for x in (card(c) for c in ordered([c for c in C["子ページ"] if not c.get("過去")])) if x]
+    old = [x for x in (card(c) for c in ordered([c for c in C["子ページ"] if c.get("過去")])) if x]
     if not cs and not old:
         return '  <p class="muted">攻略ページは配信後に順に追加します。</p>' if not bottom else ""
     cls = "sk-nav sk-nav-btm" if bottom else "sk-nav"
