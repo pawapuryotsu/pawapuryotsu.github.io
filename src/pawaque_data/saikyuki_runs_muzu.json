@@ -1,5 +1,5 @@
 {
- "取得日": "2026-11-25",
+ "取得日": "2026-12-30",
  "元": "パワクエ周回カウンター",
  "クエスト": "むずクエ",
  "記録対象外": [
@@ -6749,6 +6749,408 @@
      "slot": 6
     }
    ]
+  },
+  {
+   "no": 431,
+   "date": "2026-12-30",
+   "area": "3/3 むずクエ",
+   "result": "クリア",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2,
+    3
+   ],
+   "boss": {
+    "1": 0,
+    "2": 2,
+    "3": -1
+   },
+   "prayers": [
+    {
+     "after": [
+      "コーチ人数+4"
+     ],
+     "area": 0,
+     "before": [
+      "コーチ人数+3"
+     ],
+     "gained": [
+      "コーチ人数+4"
+     ],
+     "lost": [
+      "コーチ人数+3"
+     ],
+     "name": "[ビター&スイート]佐渡至皇理",
+     "rarity": "銀",
+     "result": "成功"
+    }
+   ],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "[ビター&スイート]佐渡至皇理",
+     "rarity": "銀",
+     "skills": [
+      "コーチ人数+4"
+     ],
+     "slot": 0
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "東雲翔也",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "skills": [
+      "コーチ人数+3",
+      "総合練習2"
+     ],
+     "slot": 3
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "戸草鏡",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 4
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "敷上マニィ",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    }
+   ]
+  },
+  {
+   "no": 432,
+   "date": "2026-12-30",
+   "area": "2/3 むずクエ",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 1,
+    "2": 2
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "高木幸子",
+     "rarity": "金",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "神成尊",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "小平陽向",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "金",
+     "skills": [],
+     "slot": 4
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 433,
+   "date": "2026-12-30",
+   "area": "3/3 むずクエ",
+   "result": "クリア",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2,
+    3
+   ],
+   "boss": {
+    "1": 0,
+    "2": 1,
+    "3": -1
+   },
+   "prayers": [
+    {
+     "after": [
+      "コーチ人数+3",
+      "上限突破1"
+     ],
+     "area": 0,
+     "before": [
+      "コーチ人数+3"
+     ],
+     "gained": [
+      "上限突破1"
+     ],
+     "lost": [],
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "result": "成功"
+    }
+   ],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "異世界のカバン",
+     "rarity": "金",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "幸運の金丹",
+     "rarity": "金",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "skills": [
+      "コーチ人数+3",
+      "上限突破1"
+     ],
+     "slot": 2
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "キリル・フォスター",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    }
+   ]
+  },
+  {
+   "no": 434,
+   "date": "2026-12-30",
+   "area": "2/3 むずクエ",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 0,
+    "2": 1
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "高木幸子",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "神成尊",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "小平陽向",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 435,
+   "date": "2026-12-30",
+   "area": "2/3 むずクエ",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 0,
+    "2": 1
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "呼び寄せの香",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "幸運の金丹",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 1
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 436,
+   "date": "2026-12-30",
+   "area": "3/3 むずクエ",
+   "result": "クリア",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2,
+    3
+   ],
+   "boss": {
+    "1": 0,
+    "2": 2,
+    "3": -1
+   },
+   "prayers": [
+    {
+     "after": [
+      "コーチ人数+3",
+      "上限突破1"
+     ],
+     "area": 0,
+     "before": [
+      "コーチ人数+3"
+     ],
+     "gained": [
+      "上限突破1"
+     ],
+     "lost": [],
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "result": "成功"
+    }
+   ],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "宮田良哉",
+     "rarity": "金",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "ランスロット",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "skills": [
+      "コーチ人数+3",
+      "上限突破1"
+     ],
+     "slot": 3
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "[大筒]冴木創",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 4
+    }
+   ]
+  },
+  {
+   "no": 437,
+   "date": "2026-12-30",
+   "area": "2/3 むずクエ",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 0,
+    "2": 1
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": true,
+     "name": "幸運の金丹",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "東雲翔也",
+     "rarity": "金",
+     "skills": [],
+     "slot": 1
+    }
+   ],
+   "endArea": 2
   }
  ]
 }
