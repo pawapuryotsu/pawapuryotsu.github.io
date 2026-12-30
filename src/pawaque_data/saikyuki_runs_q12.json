@@ -1,5 +1,5 @@
 {
- "取得日": "2026-11-24",
+ "取得日": "2026-12-30",
  "元": "パワクエ周回カウンター",
  "クエスト": "⑫旅は続く",
  "記録対象外": [
@@ -3173,6 +3173,69 @@
      "slot": 14
     }
    ]
+  },
+  {
+   "no": 429,
+   "date": "2026-11-24",
+   "area": "1/4 ⑫旅は続く",
+   "result": "途中終了",
+   "period": "らんま1/2コラボ期間(11/4 14時~ 11/26 9時)",
+   "areaNums": [
+    1
+   ],
+   "boss": {},
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "夜神極",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "深見和仁",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "真黒綱寛",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "小平陽向",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "獅乃木琢磨",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 4
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "[野球マン5号]小山雅",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    }
+   ],
+   "endArea": 1
   }
  ]
 }
