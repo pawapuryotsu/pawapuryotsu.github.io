@@ -1,6 +1,7 @@
 {
   "id": "2026_1126_koshokan",
   "title": "ループガチャ 古書館高校デビュー",
+  "eval_heading": "ガチャ実装時のイベキャラ評価",
   "chara": "本谷静人・立野創史・柳瀬カリカ",
   "charas": [
     {"key": "motoya", "chara": "本谷静人", "short": "本谷", "char_page": "chars/0043/", "icon": "img/chars/0043.png", "extra": []},
