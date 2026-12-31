@@ -546,6 +546,8 @@ for meta, body in _parsed:
             _lm = _dd
         urls.append((_u, _lm))
         _pub = meta.get("published") or first_published(path)   # 「最近の更新」で更新日が同じページは公開日が新しい順。published: 2026-11-26 で公開日を指定できる（noindex を日時で外すページ用）
+        if meta.get("published_min") and _pub < meta["published_min"]:   # 実装前に先に作ったイベキャラページは、公開日を実装日にそろえる（2027-01-01 管理人、[巫女]太刀川広巳）
+            _pub = meta["published_min"]
         if _lm:
             _icon = meta.get("og_icon") or (f"img/chars/{path.split('/')[1]}.png" if re.fullmatch(r"chars/\d{4}/", path) else None)
             # 新イベキャラは公開日から2週間、新シナリオのトップ（ページ先頭 recent_scenario: yes）は公開日から3週間（2026-11-17 管理人）

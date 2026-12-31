@@ -1032,6 +1032,8 @@ def generate(chars_path, src, decks, noindex=True):
         meta += f"recent_title: {full}のイベント{'・評価' if has_eval(c, text) else ''}\n"
         body = (head_html(full, c, pid, has_eval(c, text))   # 評価があるキャラは大見出しも「評価・イベントまとめ」（2026-11-12 管理人 案A）
                 + build_page(c, text, config, decks, kinds))
+        if c.get("実装日"):   # 実装前に作ったページは「最近の更新」の公開日を実装日にする（build.py published_min、2027-01-01 管理人）
+            meta += f"published_min: {c['実装日'].replace('/', '-')}\n"
         hidden = pid in hide or (pid not in keep and events_wip(body))
         if pid in keep and events_wip(body):   # イベント未記入で検索に出すキャラ：名前は「○○のデータ」、公開日は実装日（2026-11-26）
             c["_rt"] = f"{full}のデータ"
