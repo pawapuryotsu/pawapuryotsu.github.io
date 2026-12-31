@@ -84,7 +84,7 @@ def _eval_html(g, src_dir):
     if com and g.get("comment_date"):
         out += f'<p class="cp-evdate"><span class="rk-date">【記入日{e(g["comment_date"])}】</span></p>'
     if chara_eval:
-        out += f'<h2 id="chara_eval">イベキャラ評価</h2>{chara_eval}'   # 見出しは「イベキャラ評価」、管理人の評価と同じ緑の見出し（2026-12-26 管理人、今後のガチャ記事も全部この形）
+        out += f'<h2 id="chara_eval">{e(g.get("eval_heading") or "ガチャ実装時のイベキャラ評価")}</h2>{chara_eval}'   # 見出しは「ガチャ実装時のイベキャラ評価」、管理人の評価と同じ緑の見出し（2026-12-31 管理人、今後のガチャ記事も全部この形。前は「イベキャラ評価」）。json の "eval_heading" で記事ごとに変えられる
     return out
 
 

@@ -1,6 +1,7 @@
 {
   "id": "2026_1217_diamond_a",
   "title": "ループガチャ TVアニメ『ダイヤのA actⅡ-SS-』 コラボ記念",
+  "eval_heading": "イベキャラ評価",
   "chara": "[エース]沢村栄純・[キャプテン]御幸一也",
   "charas": [
     {"key": "sawamura", "chara": "[エース]沢村栄純", "short": "沢村", "char_page": "chars/0006/", "icon": "img/chars/0006.png", "extra": []},
