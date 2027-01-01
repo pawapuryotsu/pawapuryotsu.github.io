@@ -1,5 +1,5 @@
 {
- "取得日": "2026-12-31",
+ "取得日": "2027-01-01",
  "元": "パワクエ周回カウンター",
  "クエスト": "⑲道中3",
  "記録対象外": [
@@ -3590,6 +3590,850 @@
      "rarity": "銅",
      "skills": [],
      "slot": 5
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 440,
+   "date": "2026-12-31",
+   "area": "3/3 ⑲道中3",
+   "result": "クリア",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2,
+    3
+   ],
+   "boss": {
+    "1": 1,
+    "2": 3,
+    "3": -1
+   },
+   "prayers": [
+    {
+     "after": [
+      "コーチ人数+4",
+      "捕球特訓1",
+      "総合練習1"
+     ],
+     "area": 0,
+     "before": [
+      "コーチ人数+3",
+      "捕球特訓1",
+      "総合練習1"
+     ],
+     "gained": [
+      "コーチ人数+4"
+     ],
+     "lost": [
+      "コーチ人数+3"
+     ],
+     "name": "[たゆたう水月]清江留萌",
+     "rarity": "金",
+     "result": "成功"
+    }
+   ],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "特能ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "幸運の金丹",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "清本和重",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "金ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[たゆたう水月]清江留萌",
+     "rarity": "金",
+     "skills": [
+      "コーチ人数+4",
+      "捕球特訓1",
+      "総合練習1"
+     ],
+     "slot": 4
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[たゆたう水月]清江留萌",
+     "rarity": "金",
+     "skills": [
+      "コーチ人数+4",
+      "捕球特訓1",
+      "総合練習1"
+     ],
+     "slot": 5
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "シュバリエ",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 6
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "銀",
+     "skills": [
+      "コーチ人数+3",
+      "守備力特訓1"
+     ],
+     "slot": 7
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "[求道者]才賀侑人",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 8
+    }
+   ]
+  },
+  {
+   "no": 441,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 3,
+    "2": 4
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "特能ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "織部実留",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "美多村知秋",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "袋ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "呼び寄せの香",
+     "rarity": "金",
+     "skills": [],
+     "slot": 4
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "宮田良哉",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 5
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "佐渡摩智",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 6
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 442,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 2,
+    "2": 4
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "幸運の金丹",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "納見新造",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "呼応ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "金ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 4
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "真開彩葉",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[挑戦！]泡瀬満里南",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 6
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 443,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 1,
+    "2": 2
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "呼び寄せの香",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "幸運の金丹",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "呼応ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 2
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 444,
+   "date": "2026-12-31",
+   "area": "3/3 ⑲道中3",
+   "result": "クリア",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2,
+    3
+   ],
+   "boss": {
+    "1": 3,
+    "2": 4,
+    "3": -1
+   },
+   "prayers": [
+    {
+     "after": [
+      "回復の術 投訓",
+      "5カード投手特訓",
+      "投手特訓マス強化1"
+     ],
+     "area": 0,
+     "before": [
+      "回復の術 投訓",
+      "5カード投手特訓",
+      "投手特訓マス強化1"
+     ],
+     "gained": [],
+     "lost": [],
+     "name": "投訓ノ書",
+     "rarity": "銀",
+     "result": "失敗"
+    }
+   ],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "ゴクゥ",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "納見新造",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "鋼毅",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "特能ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "投訓ノ書",
+     "rarity": "銀",
+     "skills": [
+      "回復の術 投訓",
+      "5カード投手特訓",
+      "投手特訓マス強化1"
+     ],
+     "slot": 4
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[CUTIE]DJB-K",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[CUTIE]DJB-K",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 6
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[野球マン3号]六道聖",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 7
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "軍導英雄",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 8
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "宮田良哉",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 9
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "佐渡摩智",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 10
+    }
+   ]
+  },
+  {
+   "no": 445,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 2,
+    "2": 3
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "金ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "金ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "特能ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 3
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 446,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 1,
+    "2": 3
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "空白ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "投訓ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "金ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[白轟]北斗八雲",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 4
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 447,
+   "date": "2026-12-31",
+   "area": "3/3 ⑲道中3",
+   "result": "クリア",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2,
+    3
+   ],
+   "boss": {
+    "1": 1,
+    "2": 3,
+    "3": 5
+   },
+   "prayers": [
+    {
+     "after": [
+      "コーチ人数+1",
+      "熟練の守備1",
+      "熟練の打撃1"
+     ],
+     "area": 0,
+     "before": [
+      "コーチ人数+1",
+      "熟練の守備1",
+      "熟練の打撃1"
+     ],
+     "gained": [],
+     "lost": [],
+     "name": "曹槍",
+     "rarity": "銀",
+     "result": "失敗"
+    }
+   ],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "袋ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "特能ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "斬金半馬",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "金ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "曹槍",
+     "rarity": "銀",
+     "skills": [
+      "コーチ人数+1",
+      "熟練の守備1",
+      "熟練の打撃1"
+     ],
+     "slot": 4
+    },
+    {
+     "area": 3,
+     "boss": true,
+     "name": "星井スバル",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "塚見巴",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 6
+    },
+    {
+     "area": 3,
+     "boss": false,
+     "name": "オーランド・ディクソン",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 7
+    }
+   ]
+  },
+  {
+   "no": 448,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 1,
+    "2": 4
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "呼応ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "特能ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "部長",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "久里武尊",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "野訓ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 4
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "宮田良哉",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "シュバリエ",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 6
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 449,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 2,
+    "2": 4
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "特能ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": false,
+     "name": "織部実留",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "特能ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "[二刀流]十六夜瑠菜",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "袋ノ書",
+     "rarity": "銀",
+     "skills": [],
+     "slot": 4
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "軍導英雄",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 5
+    }
+   ],
+   "endArea": 2
+  },
+  {
+   "no": 450,
+   "date": "2026-12-31",
+   "area": "2/3 ⑲道中3",
+   "result": "途中終了",
+   "period": "ゴクゥ追加後（12/30～）",
+   "areaNums": [
+    1,
+    2
+   ],
+   "boss": {
+    "1": 1,
+    "2": 2
+   },
+   "prayers": [],
+   "drops": [
+    {
+     "area": 1,
+     "boss": false,
+     "name": "呼応ノ書",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 0
+    },
+    {
+     "area": 1,
+     "boss": true,
+     "name": "金ノ書",
+     "rarity": "金",
+     "skills": [],
+     "slot": 1
+    },
+    {
+     "area": 2,
+     "boss": true,
+     "name": "幸運の金丹",
+     "rarity": "金",
+     "skills": [],
+     "slot": 2
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "塚見巴",
+     "rarity": "銅",
+     "skills": [],
+     "slot": 3
+    },
+    {
+     "area": 2,
+     "boss": false,
+     "name": "塚見リフター",
+     "rarity": "金",
+     "skills": [],
+     "slot": 4
     }
    ],
    "endArea": 2
