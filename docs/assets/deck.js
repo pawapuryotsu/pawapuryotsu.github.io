@@ -90,11 +90,13 @@ function lvValue(shown,rar,lv){
   Object.keys(t).map(Number).sort((a,b)=>a-b).forEach(k=>{if(k<=lv)v=t[k]});
   return v;
 }
-function colValue(c,col,rar,lv){
+/* noAwake：覚醒していないキャラ（decks.js の行の4つ目に {noAwake:true}）。表示値から SR覚醒の分（bonus の「覚醒」）を引く */
+const bonusVal=(c,key,rar,lv,noAwake)=>{const b=c.bonus?.[key]; const v=lvValue(b?.表示,rar,lv); return v!=null&&noAwake&&b?.覚醒?v-b.覚醒:v;};
+function colValue(c,col,rar,lv,noAwake){
   const sc=c.シナリオ別?.[SCHOOL_NAME[state.school]];
   if(col.src==="得意練習") return lvValue(sc?.得意練習?.表示,rar,lv) ?? (c.得意練習?.length?c.得意練習.join("・"):null);
-  if(col.src==="bonus") return lvValue(c.bonus?.[col.key]?.表示,rar,lv);
-  if(col.src==="bonusSum"){const v=col.keys.map(k=>lvValue(c.bonus?.[k]?.表示,rar,lv)).filter(x=>x!=null); return v.length?v.reduce((x,y)=>x+y,0):null;}
+  if(col.src==="bonus") return bonusVal(c,col.key,rar,lv,noAwake);
+  if(col.src==="bonusSum"){const v=col.keys.map(k=>bonusVal(c,k,rar,lv,noAwake)).filter(x=>x!=null); return v.length?v.reduce((x,y)=>x+y,0):null;}
   if(col.src==="シナリオ") return lvValue(sc?.[col.key]?.表示,rar,lv);
   return null;
 }
@@ -111,7 +113,7 @@ function slotTable(rows,deckPos){
   const body=rows.map(([name,rar,lv,opt])=>{
     const c=CHAR[name]; const hit=ts.some(t=>matchesTerm(name,t));
     const cells=cols.map(col=>{
-      const v=col.src==="deck"?(opt?.[col.key]??null):c?colValue(c,col,rar,lv):null;
+      const v=col.src==="deck"?(opt?.[col.key]??null):c?colValue(c,col,rar,lv,opt?.noAwake):null;
       if(v==null) return `<td class="${col.unit?"num":""}">―</td>`;
       if(typeof v==="number") return `<td class="num">${v}${col.unit||""}</td>`;
       return `<td>${esc(col.src==="得意練習"?abbrPractice(v):v)}</td>`;}).join("");
