@@ -361,12 +361,19 @@ _gd = gold_table()
 if _gd is not None:
     assert "<!-- SCGOLD:START -->" in s, "SCGOLD の目印が見つからない"
     s = re.sub(r"(<!-- SCGOLD:START -->).*?(<!-- SCGOLD:END -->)", lambda m: m.group(1) + "\n" + _gd + "\n  " + m.group(2), s, flags=re.S)
-    _h2 = '  <h2 id="gold">シナリオ金特取得条件</h2>\n'   # 表が無い時は見出しともくじの行を消し、表がある時は戻す（2026-11-29）
-    _li = '    <li><a href="#gold">シナリオ金特取得条件</a></li>\n'
-    s = s.replace(_h2, "").replace(_li, "")
+    # 表が無い時は見出しともくじの行を消し、表がある時は戻す（2026-11-29）
+    # 2027-01-02 管理人「古書館高校を参考に」：見出しは「金特取得条件」、ページの SCGOLD の位置（ロマンは概要のすぐ下）に合わせて、もくじも概要の次に入れる
+    _h2 = '  <h2 id="gold">金特取得条件</h2>\n'
+    _li = '    <li><a href="#gold">金特取得条件</a></li>\n'
+    for _o in (_h2, _li, '  <h2 id="gold">シナリオ金特取得条件</h2>\n', '    <li><a href="#gold">シナリオ金特取得条件</a></li>\n'):
+        s = s.replace(_o, "")
     if _gd:
         s = s.replace("  <!-- SCGOLD:START -->", _h2 + "  <!-- SCGOLD:START -->", 1)
-        s = s.replace("  </ol>\n  </nav>", _li + "  </ol>\n  </nav>", 1)
+        _ab = '    <li><a href="#about">シナリオの概要（入手できる金特）</a></li>\n'
+        if s.find("<!-- SCGOLD:START -->") < s.find('<h2 id="merit"') and _ab in s:
+            s = s.replace(_ab, _ab + _li, 1)
+        else:
+            s = s.replace("  </ol>\n  </nav>", _li + "  </ol>\n  </nav>", 1)
 _mr = merit_html()
 if _mr is not None:
     assert "<!-- SCMERIT:START -->" in s, "SCMERIT の目印が見つからない"
