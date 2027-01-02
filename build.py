@@ -243,6 +243,12 @@ def static_decks(school):
     return "\n".join(parts)
 
 
+# サクセスのシナリオ（古書館・ロマン・今後のシナリオ）のリンク欄は、build のたびに作り直す（2027-01-02 管理人「デッキ・ランキングを更新しても更新日が出ない・順番も変わらない」）。
+# デッキ追加・ランキングの sk_updated・子ページの sk_updated を変えただけでも、カードの「※○/○更新!」と並び順が自動で変わる
+for _sc in sorted((src / "success_data").glob("*.json")):
+    _r = subprocess.run([sys.executable, str(here / "tools/success_scenario_top.py"), str(_sc)], cwd=here, capture_output=True, text=True)
+    if _r.returncode:
+        sys.exit(f"リンク欄の作り直しで止まりました（{_sc.name}）：\n{_r.stdout}{_r.stderr}")
 layout = (src / "layout.html").read_text(encoding="utf-8")
 urls = []
 import charpages

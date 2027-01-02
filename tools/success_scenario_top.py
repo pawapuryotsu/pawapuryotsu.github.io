@@ -46,7 +46,8 @@ for _r in json.loads((here / "src/ranking/ranking.json").read_text(encoding="utf
 
 
 def upd_tag(href):
-    d = UPD.get(href)
+    # デッキまとめは、デッキを足した日（一番新しい育成日）も更新日として「※○/○更新!」を出す（2027-01-02 管理人「デッキ更新しても更新日が出てない」）
+    d = max(UPD.get(href, ""), DECK_DATE.get(href, ""))
     if not d:
         return ""
     day = _dt.date.fromisoformat(d)
